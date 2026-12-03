@@ -9,7 +9,9 @@ rd = lambda n: open(SRC + n, encoding='utf-8').read()
 idx = rd('index.body.html')
 idx = idx.replace('<a href="#lead" class="btn btn-light">Вызвать замерщика</a>', '<a href="#" class="btn btn-light" data-modal="measure">Вызвать замерщика</a>')
 calc_end = idx.index('</section>', idx.index('id="calc"')) + len('</section>')
-if 'id="prices"' not in idx:
+# Таблица «Сколько стоит под ключ» временно скрыта. Чтобы вернуть, поставьте True.
+SHOW_PRICE_TABLE = False
+if SHOW_PRICE_TABLE and 'id="prices"' not in idx:
     idx = idx[:calc_end] + '\n' + PRICE_TABLE + idx[calc_end:]
 idx = idx.replace('<a href="#" class="btn btn-outline">Все работы</a>', '')
 
