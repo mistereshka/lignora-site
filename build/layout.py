@@ -17,16 +17,6 @@ HEAD = """<!doctype html>
 </head>
 <body class="has-mobile-bar">
 
-<div class="topbar">
-  <div class="container">
-    <span class="hide-sm">Бесплатный замер с образцами · Пн–Вс 9:00–21:00</span>
-    <div class="topbar-right">
-      <div class="messengers"><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="#">MAX</a></div>
-      <a href="tel:+70000000000" class="topbar-phone">+7 (000) 000-00-00</a>
-    </div>
-  </div>
-</div>
-
 <header class="header">
   <div class="container">
     <a href="index.html" class="logo" title="%%BRAND%% — на главную"><img class="logo-img" src="assets/logo.svg" alt="%%BRAND%%" width="146" height="24"></a>
@@ -39,6 +29,7 @@ HEAD = """<!doctype html>
       </div>
     </nav>
     <div class="header-right">
+      <a href="tel:+70000000000" class="phone">+7 (000) 000-00-00</a>
       <a href="#" class="btn btn-outline btn-sm header-cta" data-modal="measure">Вызвать замерщика</a>
       <a href="tel:+70000000000" class="icon-btn phone-icon" aria-label="Позвонить">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
