@@ -23,6 +23,16 @@ calc = prod[s:e].rstrip()
 calc = calc.replace(' id="calc-box" data-name="Деревянные жалюзи «Натуральный»"', ' id="calc-box" data-name="Деревянные жалюзи"')
 calc = calc.replace('<button class="chip" data-val="cord">Шнур</button><button class="chip active" data-val="tape">', '<button class="chip active" data-val="cord">Шнур</button><button class="chip" data-val="tape">')
 
+prod = prod.replace('''        <div class="product-actions">
+          <button class="btn btn-outline" data-measure>Заказать с замером</button>
+          <button class="btn btn-outline" data-oneclick>Купить в 1 клик</button>
+          <a href="#" class="btn btn-ghost wa" data-wa-calc target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a>
+        </div>''', '''        <div class="alt-actions">
+          <button type="button" class="text-link" data-measure>Заказать с замером</button>
+          <button type="button" class="text-link" data-oneclick>Купить в 1 клик</button>
+          <a href="#" class="text-link" data-wa-calc target="_blank" rel="noopener">Расчёт в WhatsApp</a>
+        </div>''')
+
 pages = {
   'index.html': page(idx, 'Ламель — деревянные жалюзи по вашим размерам', 'Деревянные жалюзи на заказ. Точная цена онлайн, бесплатный замер, монтаж за 1 день.'),
   'catalog.html': page(rd('catalog.body.html'), 'Деревянные жалюзи на заказ — каталог | Ламель', 'Каталог деревянных жалюзи: ламели 25, 35 и 50 мм, шесть оттенков дерева.', 'catalog'),

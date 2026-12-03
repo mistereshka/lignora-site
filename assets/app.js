@@ -217,13 +217,12 @@ function initCards() {
 
 /* ===== Фото ===== */
 const IMG = 'assets/img/';
+// Один чистый снимок ламелей на каждый цвет (assets/img/slat-*.jpg)
 const PHOTOS = {
-  natural: ['detail-1.jpg', 'wood-light.jpg'], oak: ['wood-light.jpg', 'detail-1.jpg'], honey: ['detail-2.jpg', 'wood-light.jpg'],
-  walnut: ['own-walnut.jpg', 'own-walnut-detail.jpg', 'wood-dark.jpg'], white: ['wood-light.jpg', 'detail-1.jpg'], graphite: ['wood-dark.jpg']
+  natural: ['slat-natural.jpg'], oak: ['slat-oak.jpg'], honey: ['slat-honey.jpg'],
+  walnut: ['slat-walnut.jpg'], white: ['slat-white.jpg'], graphite: ['slat-graphite.jpg']
 };
-// оттенок фото под цвет дерева, пока нет снимков каждого цвета
-const PHOTO_FILTER = { natural: '', oak: 'brightness(1.08) saturate(.9)', honey: 'saturate(1.15) sepia(.12)', walnut: '',
-  white: 'saturate(.3) brightness(1.3) contrast(.9)', graphite: 'grayscale(.85) brightness(.72)' };
+const PHOTO_FILTER = {};
 const colorOf = el => (el.className.match(/wood-(\w+)/) || [])[1];
 function setPhoto(el, file, filter, alt) {
   let img = el.querySelector(':scope > img.photo');
@@ -490,7 +489,7 @@ function initCookie() {
   if (store('cookie-ok')) return;
   const b = document.createElement('div');
   b.className = 'cookie';
-  b.innerHTML = `<p>Сайт использует cookie, чтобы запоминать корзину. <a href="privacy.html">Подробнее</a></p><button type="button" class="btn btn-outline btn-sm">Хорошо</button>`;
+  b.innerHTML = `<p>Используем cookie для корзины. <a href="privacy.html">Подробнее</a></p><button type="button" class="btn btn-outline btn-sm">Ок</button>`;
   b.querySelector('button').addEventListener('click', () => { store('cookie-ok', 1); b.remove(); });
   document.body.appendChild(b);
 }
