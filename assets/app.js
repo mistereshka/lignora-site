@@ -1,9 +1,9 @@
 // Примерные ставки. Заменить на прайс поставщика.
 const RATES = {
-  slat: { 25: 4200, 35: 4800, 50: 5400 },          // ₽ за м²
+  slat: { 25: 4700, 35: 5300, 50: 6000 },          // ₽ за м²
   color: { natural: 0, oak: 0, honey: 0, walnut: 0.05, white: 0.1, graphite: 0.1 },
   ladder: { cord: 0, tape: 0.15 },                 // тесьма +15%
-  control: { cord: 0, wand: 600, motor: 9000 },    // ₽ за изделие
+  control: { cord: 0, wand: 600, motor: 12300, alice: 14300 },    // ₽ за изделие
   minArea: 0.6,                                    // м², меньше считаем как 0,6
   install: 600,                                    // ₽ за изделие
   limits: { w: [30, 240], h: [40, 300], qty: [1, 50] },
@@ -15,7 +15,7 @@ const CONTACT = { phone: '+70000000000', wa: '70000000000', tg: 'lamel_shop' };
 
 const COLOR_NAMES = { natural: 'Натуральный', oak: 'Светлый дуб', honey: 'Мёд', walnut: 'Орех', white: 'Белёный', graphite: 'Графит' };
 const SLAT_NAMES = { 25: '25 мм', 35: '35 мм', 50: '50 мм' };
-const CONTROL_NAMES = { cord: 'шнур', wand: 'трость', motor: 'электропривод' };
+const CONTROL_NAMES = { cord: 'шнур', wand: 'трость', motor: 'электропривод', alice: 'электропривод + Алиса' };
 const MOUNT_NAMES = { opening: 'в проём', sash: 'на створку', wall: 'на стену', ceiling: 'на потолок' };
 const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
 
@@ -54,6 +54,7 @@ function describe(o) {
 }
 function productUrl(o) {
   const q = new URLSearchParams({ color: o.color, slat: o.slat, ladder: o.ladder });
+  if (o.control && o.control !== 'cord') q.set('control', o.control);
   if (o.w) { q.set('w', o.w); q.set('h', o.h); }
   return 'product.html?' + q.toString();
 }
@@ -72,13 +73,14 @@ function readParams() {
   if (COLOR_NAMES[p.get('color')]) o.color = p.get('color');
   if (SLAT_NAMES[p.get('slat')]) o.slat = p.get('slat');
   if (['cord', 'tape'].includes(p.get('ladder'))) o.ladder = p.get('ladder');
+  if (CONTROL_NAMES[p.get('control')]) o.control = p.get('control');
   const w = parseInt(p.get('w')), h = parseInt(p.get('h'));
   if (w) o.w = w; if (h) o.h = h;
   return o;
 }
 function applyParams(root) {
   const o = readParams();
-  ['color', 'slat', 'ladder'].forEach(k => {
+  ['color', 'slat', 'ladder', 'control'].forEach(k => {
     if (!o[k]) return;
     const g = root.querySelector(`[data-opt=${k}]`); if (!g) return;
     g.querySelectorAll('[data-val]').forEach(b => b.classList.toggle('active', b.dataset.val === String(o[k])));
