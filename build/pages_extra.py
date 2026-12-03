@@ -1,0 +1,210 @@
+CALCULATOR = """<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Калькулятор</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Калькулятор цены</h1>
+    <p class="lead">Введите размеры окна и выберите параметры. Цена на экране и есть итог, без звонка менеджеру.</p>
+  </div>
+  <div class="product" style="padding-top:0">
+    <div class="gallery">
+      <div class="blinds main wood-natural slat-50" data-preview><span class="tape l"></span><span class="tape r"></span><span class="label">Пример цвета</span></div>
+      <p class="muted" style="font-size:15px;margin-top:16px">Пока в калькуляторе деревянные жалюзи. Рулонные шторы, плиссе и вертикальные жалюзи посчитает замерщик или менеджер.</p>
+    </div>
+    <div>{calc}</div>
+  </div>
+</div>
+"""
+
+MEASURE = """<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Бесплатный замер</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Бесплатный замер с образцами</h1>
+    <p class="lead">Замерщик приедет в удобное время, привезёт образцы дерева, снимет точные размеры и посчитает цену на месте. Ни к чему не обязывает.</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="info-grid info-grid-2" style="margin-bottom:32px">
+        <div class="info-card"><span class="big">0 ₽</span><p>Замер и консультация бесплатно</p></div>
+        <div class="info-card"><span class="big">1 день</span><p>Приезжаем в день заявки или на следующий</p></div>
+      </div>
+      <h3 style="margin-bottom:16px">Что входит в замер</h3>
+      <div class="howto">
+        <div><span>1</span><p>Точные размеры каждого окна и советы по креплению.</p></div>
+        <div><span>2</span><p>Образцы всех оттенков дерева и ширины ламелей.</p></div>
+        <div><span>3</span><p>Расчёт цены на месте и договор, если всё устроит.</p></div>
+      </div>
+      <p class="muted" style="margin-top:24px;font-size:15px">Замерщики работают ежедневно с 9:00 до 21:00.</p>
+    </div>
+    <div class="calc">
+      <h3 style="margin-bottom:20px">Заявка на замер</h3>
+      <form class="form-grid" data-lead>
+        <input class="input" placeholder="Ваше имя" required>
+        <input class="input" type="tel" placeholder="Телефон" required>
+        <input class="input full" placeholder="Адрес">
+        <input class="input" type="date" aria-label="Дата замера">
+        <select class="select" aria-label="Время"><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select>
+        <select class="select full" aria-label="Количество окон"><option>1 окно</option><option>2 окна</option><option>3 окна</option><option>4 и больше</option></select>
+        <textarea class="input full" placeholder="Комментарий: тип окон, пожелания"></textarea>
+        <button class="btn btn-primary full">Вызвать замерщика</button>
+        <label class="consent full" style="color:var(--ink-2)"><input type="checkbox" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
+      </form>
+    </div>
+  </div>
+</div>
+"""
+
+DELIVERY = """<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Доставка, монтаж и оплата</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Доставка, монтаж и оплата</h1>
+    <p class="lead">Все условия в одном месте. Цифры ниже пока примерные и будут заменены на ваши.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><h3>Изготовление</h3><span class="big">5 дней</span><p>Рабочих дней после подтверждения заказа и предоплаты.</p></div>
+    <div class="info-card"><h3>Монтаж</h3><span class="big">600 ₽</span><p>За одно изделие. 30–60 минут на окно, мастер уберёт за собой.</p></div>
+    <div class="info-card"><h3>Гарантия</h3><span class="big">2 года</span><p>На изделие и монтаж. Договор и гарантийный талон.</p></div>
+  </div>
+  <section class="section" style="padding-bottom:0">
+    <div class="two-col">
+      <div>
+        <h2>Доставка</h2>
+        <table class="specs">
+          <tr><td>По городу</td><td>Бесплатно при заказе с монтажом</td></tr>
+          <tr><td>Без монтажа</td><td>Курьером, стоимость уточнить</td></tr>
+          <tr><td>По России</td><td>Транспортной компанией или СДЭК</td></tr>
+          <tr><td>Самовывоз</td><td>Из шоурума, адрес уточнить</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Оплата</h2>
+        <table class="specs">
+          <tr><td>Онлайн</td><td>Карта Мир, Visa, Mastercard, СБП, SberPay</td></tr>
+          <tr><td>С замером и монтажом</td><td>Предоплата 50%, остаток после монтажа</td></tr>
+          <tr><td>Для организаций</td><td>Счёт по реквизитам</td></tr>
+          <tr><td>Чек</td><td>Электронный чек на почту или телефон</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-bottom:0">
+    <h2>Возврат и обмен</h2>
+    <p class="lead">Жалюзи делаются по индивидуальным размерам, поэтому возврат проходит по особым правилам. Текст условий нужно согласовать с юристом.</p>
+  </section>
+</div>
+"""
+
+CONTACTS = """<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Контакты</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Контакты</h1>
+  </div>
+  <div class="two-col">
+    <div>
+      <table class="specs">
+        <tr><td>Телефон</td><td><a href="tel:+70000000000"><b>+7 (000) 000-00-00</b></a></td></tr>
+        <tr><td>Мессенджеры</td><td><a href="#">WhatsApp</a> · <a href="#">Telegram</a> · <a href="#">MAX</a></td></tr>
+        <tr><td>Почта</td><td>hello@example.ru</td></tr>
+        <tr><td>Шоурум</td><td>Город, улица, дом (уточнить)</td></tr>
+        <tr><td>Часы работы</td><td>Пн–Вс 9:00–21:00</td></tr>
+        <tr><td>Реквизиты</td><td>ИП Фамилия И. О.<br>ИНН 000000000000<br>ОГРНИП 000000000000000</td></tr>
+      </table>
+      <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
+        <a href="#" class="btn btn-primary" data-modal="callback">Заказать звонок</a>
+        <a href="#" class="btn btn-outline" data-modal="measure">Вызвать замерщика</a>
+      </div>
+    </div>
+    <div class="map">Здесь будет карта шоурума</div>
+  </div>
+</div>
+"""
+
+CART = """<div class="container" data-cart-page>
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Корзина</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Корзина</h1>
+  </div>
+  <div data-cart-empty hidden class="thanks" style="padding-top:24px">
+    <p class="lead" style="margin:0 auto 24px">Корзина пока пуста. Рассчитайте жалюзи по своим размерам и добавьте их сюда.</p>
+    <a href="calculator.html" class="btn btn-primary">Рассчитать цену</a>
+  </div>
+  <form class="cart" data-cart data-checkout hidden novalidate>
+    <div>
+      <div data-cart-list></div>
+      <h2 style="margin-top:48px">Оформление</h2>
+      <div class="form-grid" style="margin-top:16px">
+        <input class="input" name="name" placeholder="Имя" required autocomplete="name">
+        <input class="input" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+        <input class="input full" name="email" type="email" placeholder="Почта для чека" autocomplete="email">
+        <input class="input full" name="address" placeholder="Адрес доставки и монтажа" data-address autocomplete="street-address">
+      </div>
+      <h3 class="form-h">Получение</h3>
+      <div class="radio-list">
+        <label class="radio"><input type="radio" name="dl" value="install" checked><div><b>Доставка и монтаж мастером</b><span>Доставка бесплатно, монтаж 600 ₽ за изделие</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="courier"><div><b>Курьером по городу</b><span>Без монтажа, стоимость уточнит менеджер</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="russia"><div><b>Доставка по России</b><span>Транспортной компанией или СДЭК, без монтажа. Стоимость по тарифу перевозчика</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="pickup"><div><b>Самовывоз из шоурума</b><span>Бесплатно, без монтажа</span></div></label>
+      </div>
+      <h3 class="form-h">Оплата</h3>
+      <div class="radio-list">
+        <label class="radio"><input type="radio" name="pay" value="card" checked><div><b>Картой или СБП онлайн</b><span>Мир, Visa, Mastercard, SberPay</span></div></label>
+        <label class="radio"><input type="radio" name="pay" value="pre"><div><b>Предоплата 50%</b><span>Остаток после монтажа или при получении</span></div></label>
+        <label class="radio"><input type="radio" name="pay" value="invoice"><div><b>Счёт для организации</b><span>Пришлём счёт на почту</span></div></label>
+      </div>
+      <div class="form-grid" data-company hidden style="margin-bottom:16px">
+        <input class="input" name="company" placeholder="Название организации">
+        <input class="input" name="inn" placeholder="ИНН" inputmode="numeric" maxlength="12">
+      </div>
+      <textarea class="input" name="comment" placeholder="Комментарий к заказу"></textarea>
+    </div>
+    <aside class="summary">
+      <h3>Ваш заказ</h3>
+      <div class="row"><span>Изделий</span><span data-sum-items>0</span></div>
+      <div class="row"><span>Жалюзи</span><span data-sum-goods>0 ₽</span></div>
+      <div class="row" data-row-install><span>Монтаж</span><span data-sum-install>0 ₽</span></div>
+      <div class="row" data-row-ship hidden><span>Доставка</span><span>по тарифу</span></div>
+      <div class="row total"><span>Итого</span><span data-sum-total>0 ₽</span></div>
+      <div class="row muted" data-row-pre hidden><span>Сейчас к оплате 50%</span><span data-sum-pre>0 ₽</span></div>
+      <label class="consent" style="margin-top:20px"><input type="checkbox" name="offer" required><span>Принимаю условия <a href="offer.html">оферты</a></span></label>
+      <label class="consent" style="margin-top:8px"><input type="checkbox" name="pd" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
+      <button class="btn btn-primary btn-block" style="margin-top:18px">Оформить заказ</button>
+      <div class="form-error" data-form-error></div>
+    </aside>
+  </form>
+</div>
+"""
+
+NOTFOUND = """<div class="container notfound">
+  <div class="code">404</div>
+  <h1 style="font-size:40px;margin:16px 0 12px">Такой страницы нет</h1>
+  <p class="lead" style="margin:0 auto 32px">Возможно, ссылка устарела. Зато калькулятор на месте.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="index.html" class="btn btn-outline">На главную</a><a href="calculator.html" class="btn btn-primary">Рассчитать цену</a></div>
+</div>
+"""
+
+PRICE_TABLE = """
+<section class="section section-alt" id="prices" style="padding-top:0;background:var(--bg)">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Типовые цены</span><h2>Сколько стоит под ключ</h2><p class="muted">Ламель 50 мм, натуральный цвет. С замером, доставкой и монтажом.</p></div></div>
+    <div class="table-scroll reveal">
+      <table class="ptable">
+        <tr><th>Окно</th><th>Размер</th><th>Только изделие</th><th>Под ключ</th></tr>
+        <tr><td>Окно на кухню</td><td>80×120 см</td><td class="num">5 184 ₽</td><td class="num">5 784 ₽</td></tr>
+        <tr><td>Двустворчатое окно</td><td>130×140 см</td><td class="num">9 828 ₽</td><td class="num">10 428 ₽</td></tr>
+        <tr><td>Трёхстворчатое окно</td><td>180×140 см</td><td class="num">13 608 ₽</td><td class="num">14 208 ₽</td></tr>
+        <tr><td>Балконная дверь</td><td>70×220 см</td><td class="num">8 316 ₽</td><td class="num">8 916 ₽</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+"""
+
+LEGAL = """<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / {title}</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">{title}</h1>
+    <p class="lead">Текст документа готовит юрист. Здесь будет полная редакция с реквизитами ИП.</p>
+  </div>
+  <div class="prose">{body}</div>
+</div>
+"""
+PRIVACY_BODY = "<h3>Что мы собираем</h3><p>Имя, телефон, адрес и почту, которые вы оставляете в формах на сайте.</p><h3>Зачем</h3><p>Чтобы связаться с вами, провести замер, изготовить и доставить заказ.</p><h3>Как долго храним</h3><p>Срок хранения и порядок отзыва согласия будут указаны в итоговой редакции.</p>"
+OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам, доставка и монтаж.</p><h3>Оплата и сроки</h3><p>Условия оплаты, сроки изготовления и гарантия будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"

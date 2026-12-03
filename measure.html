@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бесплатный замер с образцами | Lignora</title>
+<meta name="description" content="Замерщик приедет с образцами дерева и посчитает цену на месте.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-mobile-bar">
+
+<div class="topbar">
+  <div class="container">
+    <span class="hide-sm">Бесплатный замер с образцами · Пн–Вс 9:00–21:00</span>
+    <div class="topbar-right">
+      <div class="messengers"><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="#">MAX</a></div>
+      <a href="tel:+70000000000" class="topbar-phone">+7 (000) 000-00-00</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo" title="Lignora — на главную"><img class="logo-img" src="assets/logo.svg" alt="Lignora" width="146" height="24"></a>
+    <nav class="nav" id="site-nav">
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="index.html#works">Наши работы</a>
+      <a href="delivery.html">Доставка и оплата</a>
+      <a href="contacts.html">Контакты</a>
+      <div class="nav-extra">
+        <a href="tel:+70000000000" class="nav-phone">+7 (000) 000-00-00</a>
+        <span class="muted">Пн–Вс 9:00–21:00</span>
+        <a href="#" class="btn btn-primary btn-block" data-modal="measure">Вызвать замерщика</a>
+      </div>
+    </nav>
+    <div class="header-right">
+      <a href="#" class="btn btn-outline btn-sm header-cta" data-modal="measure">Вызвать замерщика</a>
+      <a href="tel:+70000000000" class="icon-btn phone-icon" aria-label="Позвонить">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      </a>
+      <a href="cart.html" class="icon-btn cart-link" aria-label="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="burger" aria-label="Меню" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Бесплатный замер</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Бесплатный замер с образцами</h1>
+    <p class="lead">Замерщик приедет в удобное время, привезёт образцы дерева, снимет точные размеры и посчитает цену на месте. Ни к чему не обязывает.</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="info-grid info-grid-2" style="margin-bottom:32px">
+        <div class="info-card"><span class="big">0 ₽</span><p>Замер и консультация бесплатно</p></div>
+        <div class="info-card"><span class="big">1 день</span><p>Приезжаем в день заявки или на следующий</p></div>
+      </div>
+      <h3 style="margin-bottom:16px">Что входит в замер</h3>
+      <div class="howto">
+        <div><span>1</span><p>Точные размеры каждого окна и советы по креплению.</p></div>
+        <div><span>2</span><p>Образцы всех оттенков дерева и ширины ламелей.</p></div>
+        <div><span>3</span><p>Расчёт цены на месте и договор, если всё устроит.</p></div>
+      </div>
+      <p class="muted" style="margin-top:24px;font-size:15px">Замерщики работают ежедневно с 9:00 до 21:00.</p>
+    </div>
+    <div class="calc">
+      <h3 style="margin-bottom:20px">Заявка на замер</h3>
+      <form class="form-grid" data-lead>
+        <input class="input" placeholder="Ваше имя" required>
+        <input class="input" type="tel" placeholder="Телефон" required>
+        <input class="input full" placeholder="Адрес">
+        <input class="input" type="date" aria-label="Дата замера">
+        <select class="select" aria-label="Время"><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select>
+        <select class="select full" aria-label="Количество окон"><option>1 окно</option><option>2 окна</option><option>3 окна</option><option>4 и больше</option></select>
+        <textarea class="input full" placeholder="Комментарий: тип окон, пожелания"></textarea>
+        <button class="btn btn-primary full">Вызвать замерщика</button>
+        <label class="consent full" style="color:var(--ink-2)"><input type="checkbox" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="cols">
+      <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="Lignora" width="158" height="26"></div><p>Деревянные жалюзи и шторы по вашим размерам.</p></div>
+      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html">Рулонные шторы</a><a href="catalog.html">Плиссе</a><a href="catalog.html">Вертикальные</a></div>
+      <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Бесплатный замер</a><a href="delivery.html">Доставка, монтаж и оплата</a><a href="product.html#howto">Как замерить окно</a><a href="privacy.html">Политика конфиденциальности</a></div>
+      <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
+    </div>
+    <div class="legal"><span>ИП Фамилия И. О. · ИНН 000000000000 · ОГРНИП 000000000000000</span><span><a href="offer.html" style="display:inline">Оферта</a> · <a href="privacy.html" style="display:inline">Политика конфиденциальности</a></span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar"><a href="tel:+70000000000" class="mb-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Позвонить</span></a><a href="#" class="mb-item" data-wa><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><span>WhatsApp</span></a><a href="#" class="mb-item" data-tg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span>Telegram</span></a><a href="#" class="mb-item mb-accent" data-modal="measure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg><span>Замер</span></a></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

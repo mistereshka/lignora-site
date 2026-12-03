@@ -1,0 +1,20 @@
+Фото для сайта — источник: Pexels (https://www.pexels.com)
+Лицензия всех фото: Pexels License — https://www.pexels.com/license/
+(бесплатно для коммерческого использования, указание автора не обязательно, но желательно;
+нельзя продавать фото без изменений и использовать их так, будто люди/бренды на фото одобряют товар)
+
+Файл                | Страница фото                                                                                          | Автор
+--------------------|--------------------------------------------------------------------------------------------------------|----------------------
+hero.jpg            | https://www.pexels.com/photo/wooden-furniture-and-rattan-chairs-in-living-room-interior-design-18707990/ | Gustavo Galeano Maz
+detail-1.jpg        | https://www.pexels.com/photo/close-up-of-wooden-window-blinds-in-argentina-33980196/                   | Tomás Asurmendi
+detail-2.jpg        | https://www.pexels.com/photo/close-up-of-brown-mesh-blinds-in-warm-light-36116931/                     | Anastasiia De Oliveira
+detail-3.jpg        | https://www.pexels.com/photo/abstract-light-patterns-on-wooden-surface-36040204/                       | Joerg Hartmann
+room-living.jpg     | https://www.pexels.com/photo/modern-living-room-with-wooden-blinds-and-decor-34538313/                 | HONG SON
+room-bedroom.jpg    | https://www.pexels.com/photo/bed-near-window-blinds-and-lighted-desk-lamps-3555618/                    | Curtis Adams
+room-kitchen.jpg    | https://www.pexels.com/photo/cozy-rustic-kitchen-interior-design-29136418/                             | Igor La Prado
+room-office.jpg     | https://www.pexels.com/photo/window-near-a-table-11163174/                                             | Yusuf P
+wood-light.jpg      | https://www.pexels.com/photo/warm-light-through-window-blinds-30682989/                                | Eline Spee
+wood-dark.jpg       | https://www.pexels.com/photo/window-blinds-in-close-up-shot-11312207/                                  | Pew Nguyen
+other-roller.jpg    | https://www.pexels.com/photo/wooden-dining-table-with-chairs-in-spacious-elegant-living-room-7534552/  | Max Vakhtbovych
+other-pleated.jpg   | https://www.pexels.com/photo/warm-sunlight-casting-shadows-on-window-blinds-35649562/                  | Steppe Walker
+other-vertical.jpg  | https://www.pexels.com/photo/urban-view-through-modern-blinds-in-washington-dc-36486514/               | Brent Singleton

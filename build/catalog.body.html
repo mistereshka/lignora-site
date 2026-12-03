@@ -1,0 +1,56 @@
+<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Деревянные жалюзи</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Деревянные жалюзи</h1>
+    <p class="lead">Натуральное дерево, ламели 25, 35 и 50 мм, шесть оттенков. Цены за окно 100×150 см без монтажа.</p>
+  </div>
+
+  <div class="tabs" data-tabs>
+    <button class="chip active" data-tab="all">Все</button><button class="chip" data-tab="slat:25">Ламель 25 мм</button><button class="chip" data-tab="slat:35">Ламель 35 мм</button><button class="chip" data-tab="slat:50">Ламель 50 мм</button><button class="chip" data-tab="tape:1">С тесьмой</button>
+  </div>
+
+  <div class="catalog">
+    <aside class="filters">
+      <div class="filter"><h4>Цвет</h4>
+        <label><input type="checkbox" data-f="color" value="natural"><span class="swatch sw-natural"></span>Натуральный</label>
+        <label><input type="checkbox" data-f="color" value="oak"><span class="swatch sw-oak"></span>Светлый дуб</label>
+        <label><input type="checkbox" data-f="color" value="honey"><span class="swatch sw-honey"></span>Мёд</label>
+        <label><input type="checkbox" data-f="color" value="walnut"><span class="swatch sw-walnut"></span>Орех</label>
+        <label><input type="checkbox" data-f="color" value="white"><span class="swatch sw-white"></span>Белёный</label>
+        <label><input type="checkbox" data-f="color" value="graphite"><span class="swatch sw-graphite"></span>Графит</label>
+      </div>
+      <div class="filter"><h4>Ширина ламели</h4>
+        <label><input type="checkbox" data-f="slat" value="25">25 мм</label><label><input type="checkbox" data-f="slat" value="35">35 мм</label><label><input type="checkbox" data-f="slat" value="50">50 мм</label>
+      </div>
+      <div class="filter"><h4>Лестница</h4>
+        <label><input type="checkbox" data-f="tape" value="0">Шнур</label><label><input type="checkbox" data-f="tape" value="1">Декоративная тесьма</label>
+      </div>
+            <div class="filter"><h4>Цена за окно</h4>
+        <div class="calc-row" style="margin:0"><input class="input" data-price="min" type="number" placeholder="от" style="height:44px"><input class="input" data-price="max" type="number" placeholder="до" style="height:44px"></div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <button class="btn btn-outline filter-toggle">Фильтры</button>
+        <span class="muted" data-count>12 моделей</span>
+        <select class="select" data-sort><option>Сначала популярные</option><option>Сначала дешевле</option><option>Сначала дороже</option></select>
+      </div>
+      <div class="empty" data-empty hidden>Ничего не нашлось. <button class="link" data-reset>Сбросить фильтры</button></div>
+      <div class="grid grid-3" data-products>
+        <a href="product.html" class="card" data-color="natural" data-slat="50" data-tape="1" data-price="9300"><div class="blinds wood-natural slat-50"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-natural"></span></div><h3>Натуральный, тесьма</h3><div class="meta">Ламель 50 мм</div><div class="price">от 9 300 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="natural" data-slat="50" data-tape="0" data-price="8100"><div class="blinds wood-natural slat-50"></div><div class="swatches"><span class="swatch sw-natural"></span></div><h3>Натуральный</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 100 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="oak" data-slat="50" data-tape="0" data-price="8100"><div class="blinds wood-oak slat-50"></div><div class="swatches"><span class="swatch sw-oak"></span></div><h3>Светлый дуб</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 100 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="oak" data-slat="35" data-tape="1" data-price="8300"><div class="blinds wood-oak slat-35"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-oak"></span></div><h3>Светлый дуб, тесьма</h3><div class="meta">Ламель 35 мм</div><div class="price">от 8 300 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="honey" data-slat="50" data-tape="0" data-price="8100"><div class="blinds wood-honey slat-50"></div><div class="swatches"><span class="swatch sw-honey"></span></div><h3>Мёд</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 100 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="walnut" data-slat="50" data-tape="1" data-price="9700"><div class="blinds wood-walnut slat-50"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-walnut"></span></div><h3>Орех, тесьма</h3><div class="meta">Ламель 50 мм</div><div class="price">от 9 700 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="walnut" data-slat="35" data-tape="0" data-price="7600"><div class="blinds wood-walnut slat-35"></div><div class="swatches"><span class="swatch sw-walnut"></span></div><h3>Орех</h3><div class="meta">Ламель 35 мм</div><div class="price">от 7 600 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="white" data-slat="35" data-tape="0" data-price="7900"><div class="blinds wood-white slat-35"></div><div class="swatches"><span class="swatch sw-white"></span></div><h3>Белёный</h3><div class="meta">Ламель 35 мм</div><div class="price">от 7 900 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="white" data-slat="25" data-tape="0" data-price="6900"><div class="blinds wood-white slat-25"></div><div class="swatches"><span class="swatch sw-white"></span></div><h3>Белёный мини</h3><div class="meta">Ламель 25 мм</div><div class="price">от 6 900 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="graphite" data-slat="50" data-tape="0" data-price="8900"><div class="blinds wood-graphite slat-50"></div><div class="swatches"><span class="swatch sw-graphite"></span></div><h3>Графит</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 900 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="graphite" data-slat="50" data-tape="1" data-price="10100"><div class="blinds wood-graphite slat-50"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-graphite"></span></div><h3>Графит, тесьма</h3><div class="meta">Ламель 50 мм</div><div class="price">от 10 100 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-color="natural" data-slat="25" data-tape="0" data-price="6300"><div class="blinds wood-natural slat-25"></div><div class="swatches"><span class="swatch sw-natural"></span></div><h3>Натуральный мини</h3><div class="meta">Ламель 25 мм</div><div class="price">от 6 300 ₽ <small>/ окно</small></div></a>
+      </div>
+    </div>
+  </div>
+</div>
