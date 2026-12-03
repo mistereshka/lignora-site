@@ -3,7 +3,7 @@ const RATES = {
   slat: { 25: 4700, 35: 5300, 50: 6000 },          // ₽ за м²
   color: { natural: 0, oak: 0, honey: 0, walnut: 0.05, white: 0.1, graphite: 0.1 },
   ladder: { cord: 0, tape: 0.15 },                 // тесьма +15%
-  control: { cord: 0, wand: 600, motor: 12300, alice: 14300 },    // ₽ за изделие
+  control: { cord: 0, wand: 600, motor: 12300, alice: 18800 },    // ₽ за изделие
   minArea: 0.6,                                    // м², меньше считаем как 0,6
   install: 600,                                    // ₽ за изделие
   limits: { w: [30, 240], h: [40, 300], qty: [1, 50] },
