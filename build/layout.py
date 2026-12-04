@@ -26,12 +26,12 @@ HEAD = """<!doctype html>
       <div class="nav-extra">
         <a href="tel:+70000000000" class="nav-phone">+7 (000) 000-00-00</a>
         <span class="muted">Пн–Вс 9:00–21:00</span>
-        <a href="#" class="btn btn-primary btn-block" data-modal="measure">Вызвать замерщика</a>
+        <a href="measure.html" class="btn btn-primary btn-block">Как измерить окно</a>
       </div>
     </nav>
     <div class="header-right">
       <a href="tel:+70000000000" class="phone">+7 (000) 000-00-00</a>
-      <a href="#" class="btn btn-outline btn-sm header-cta" data-modal="measure">Вызвать замерщика</a>
+      <a href="measure.html" class="btn btn-outline btn-sm header-cta">Как измерить окно</a>
       <a href="tel:+70000000000" class="icon-btn phone-icon" aria-label="Позвонить">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
       </a>
@@ -59,7 +59,7 @@ FOOT = """
     <div class="cols">
       <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="%%BRAND%%" width="158" height="26"></div><p>Деревянные жалюзи и шторы по вашим размерам.</p></div>
       <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html#others">Рулонные шторы</a><a href="catalog.html#others">Плиссе</a><a href="catalog.html#others">Вертикальные</a></div>
-      <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Бесплатный замер</a><a href="delivery.html">Доставка, монтаж и оплата</a><a href="product.html#howto">Как замерить окно</a><a href="privacy.html">Политика конфиденциальности</a></div>
+      <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
     </div>
     <div class="legal"><span>ИП Фамилия И. О. · ИНН 000000000000 · ОГРНИП 000000000000000</span><span><a href="offer.html" style="display:inline">Оферта</a> · <a href="privacy.html" style="display:inline">Политика конфиденциальности</a></span></div>
@@ -76,7 +76,7 @@ MOBILE_DEFAULT = (
     '<a href="tel:+70000000000" class="mb-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Позвонить</span></a>'
     '<a href="#" class="mb-item" data-wa><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><span>WhatsApp</span></a>'
     '<a href="#" class="mb-item" data-tg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span>Telegram</span></a>'
-    '<a href="#" class="mb-item mb-accent" data-modal="measure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg><span>Замер</span></a>'
+    '<a href="measure.html" class="mb-item mb-accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg><span>Замер</span></a>'
 )
 MOBILE_CALC = '<div class="mb-sum"><span>Итого</span><b data-sum-mirror>—</b></div><button class="btn btn-primary" data-add-mirror>В корзину</button>'
 

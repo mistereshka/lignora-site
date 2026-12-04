@@ -5,7 +5,7 @@ const RATES = {
   ladder: { cord: 0, tape: 0.15 },                 // тесьма +15%
   control: { cord: 0, wand: 600, motor: 12300, alice: 18800 },    // ₽ за изделие
   minArea: 0.6,                                    // м², меньше считаем как 0,6
-  install: 600,                                    // ₽ за изделие
+  install: 0,                                       // ₽ за изделие
   limits: { w: [30, 240], h: [40, 300], qty: [1, 50] },
   ref: { w: 100, h: 150 }                          // размер для «цены от» в карточках
 };
@@ -103,7 +103,7 @@ function setProductTitle(st) {
 
 function initCalc(root) {
   if (document.querySelector('[data-title]')) applyParams(root);
-  const state = { slat: '50', color: 'natural', ladder: 'cord', control: 'cord', side: 'left', install: true, mount: 'opening' };
+  const state = { slat: '50', color: 'natural', ladder: 'cord', control: 'cord', side: 'left', install: false, mount: 'opening' };
   const w = root.querySelector('[name=width]');
   const h = root.querySelector('[name=height]');
   const qty = root.querySelector('[name=qty]');
@@ -196,7 +196,6 @@ function initCalc(root) {
     toast('Добавлено в корзину');
   }
   root.querySelectorAll('[data-oneclick]').forEach(btn => btn.addEventListener('click', () => openModal('oneclick', root._summary())));
-  root.querySelectorAll('[data-measure]').forEach(btn => btn.addEventListener('click', () => openModal('measure', root._summary())));
   render();
 }
 
@@ -294,11 +293,9 @@ function setMinDates(scope) {
 
 /* ===== Модальные окна ===== */
 const MODALS = {
-  measure: { title: 'Бесплатный замер', text: 'Замерщик приедет с образцами дерева, поможет выбрать и посчитает точную цену на месте.', btn: 'Вызвать замерщика', fields: `
+  consult: { title: 'Консультация', text: 'Менеджер перезвонит, поможет выбрать изделие и проверит ваши размеры.', btn: 'Жду звонка', fields: `
       <input class="input" name="name" placeholder="Ваше имя" required autocomplete="name">
       <input class="input" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
-      <input class="input" name="address" placeholder="Адрес" autocomplete="street-address">
-      <div class="form-grid"><input class="input" type="date" name="date" aria-label="Дата замера"><select class="select" name="time" aria-label="Время"><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select></div>
       <select class="select" name="windows" aria-label="Количество окон"><option>1 окно</option><option>2 окна</option><option>3 окна</option><option>4 и больше</option></select>` },
   callback: { title: 'Перезвоним за 15 минут', text: 'Оставьте телефон, и мы ответим на любые вопросы в рабочее время.', btn: 'Жду звонка', fields: `
       <input class="input" name="name" placeholder="Ваше имя" autocomplete="name">
@@ -308,7 +305,7 @@ const MODALS = {
 };
 let lastFocus = null;
 function openModal(kind, summary) {
-  const m = MODALS[kind] || MODALS.measure;
+  const m = MODALS[kind] || MODALS.consult;
   let el = document.getElementById('modal');
   if (!el) {
     el = document.createElement('div');
@@ -422,7 +419,7 @@ function initCart() {
     store('cart', cart);
     const emptyEl = document.querySelector('[data-cart-empty]');
     form.hidden = !cart.length; emptyEl.hidden = !!cart.length;
-    const dl = val('dl') || 'install', pay = val('pay') || 'card';
+    const dl = val('dl') || 'courier', pay = val('pay') || 'card';
     const withInstall = dl === 'install';
     list.innerHTML = cart.map((i, n) => {
       const line = i.one * i.qty + (withInstall && i.install ? RATES.install * i.qty : 0);
@@ -430,7 +427,7 @@ function initCart() {
       <div class="cart-item">
         <a href="${productUrl(i)}" class="blinds wood-${i.color} slat-${i.slat}" aria-label="Открыть товар">${i.ladder === 'tape' ? '<span class="tape l"></span><span class="tape r"></span>' : ''}</a>
         <div><h3>${i.name || 'Деревянные жалюзи'}${(i.name || '').includes(COLOR_NAMES[i.color]) ? '' : ' · ' + COLOR_NAMES[i.color]}</h3>
-          <div class="opts">${i.w}×${i.h} см · ламель ${SLAT_NAMES[i.slat]} · ${i.ladder === 'tape' ? 'тесьма' : 'шнур'} · управление: ${CONTROL_NAMES[i.control] || 'шнур'}${i.side ? (i.side === 'right' ? ', справа' : ', слева') : ''}${i.mount ? ' · крепление ' + (MOUNT_NAMES[i.mount] || '') : ''}${i.install ? (withInstall ? ' · с монтажом' : ' · без монтажа') : ''}</div>
+          <div class="opts">${i.w}×${i.h} см · ламель ${SLAT_NAMES[i.slat]} · ${i.ladder === 'tape' ? 'тесьма' : 'шнур'} · управление: ${CONTROL_NAMES[i.control] || 'шнур'}${i.side ? (i.side === 'right' ? ', справа' : ', слева') : ''}${i.mount ? ' · крепление ' + (MOUNT_NAMES[i.mount] || '') : ''}</div>
           <div class="qty" role="group" aria-label="Количество">
             <button type="button" data-q="-1" data-i="${n}" aria-label="Меньше" ${i.qty <= 1 ? 'disabled' : ''}>−</button><span>${i.qty} шт.</span><button type="button" data-q="1" data-i="${n}" aria-label="Больше">+</button>
           </div></div>
@@ -454,7 +451,7 @@ function initCart() {
     form.querySelectorAll('[data-company] input').forEach(i => (i.required = pay === 'invoice'));
     const addr = form.querySelector('[data-address]');
     addr.hidden = dl === 'pickup'; addr.required = dl !== 'pickup';
-    addr.placeholder = dl === 'russia' ? 'Город и адрес или пункт выдачи' : dl === 'courier' ? 'Адрес доставки' : 'Адрес доставки и монтажа';
+    addr.placeholder = dl === 'russia' ? 'Город и адрес или пункт выдачи' : 'Адрес доставки';
     updateCartCount();
   }
   list.addEventListener('click', e => {

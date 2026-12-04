@@ -682,3 +682,8 @@ h1, h2 { overflow-wrap: break-word; }
   .cookie p { flex: 1; }
   .cookie .btn-sm { height: 32px; padding: 0 14px; font-size: 13px; }
 }
+
+/* Инструкция по замеру */
+.measure-fig { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 24px; color: var(--ink); }
+.measure-fig svg { width: 100%; max-width: 360px; display: block; margin: 0 auto 12px; }
+.measure-fig figcaption { font-size: 15px; text-align: center; }

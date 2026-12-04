@@ -7,7 +7,7 @@ CALCULATOR = """<div class="container">
   <div class="product" style="padding-top:0">
     <div class="gallery">
       <div class="blinds main wood-natural slat-50" data-preview><span class="tape l"></span><span class="tape r"></span><span class="label">Пример цвета</span></div>
-      <p class="muted" style="font-size:15px;margin-top:16px">Пока в калькуляторе деревянные жалюзи. Рулонные шторы, плиссе и вертикальные жалюзи посчитает замерщик или менеджер.</p>
+      <p class="muted" style="font-size:15px;margin-top:16px">Пока в калькуляторе деревянные жалюзи. Рулонные шторы, плиссе и вертикальные жалюзи посчитает менеджер.</p>
     </div>
     <div>{calc}</div>
   </div>
@@ -16,37 +16,57 @@ CALCULATOR = """<div class="container">
 
 MEASURE = """<div class="container">
   <div class="page-head">
-    <div class="crumbs"><a href="index.html">Главная</a> / Бесплатный замер</div>
-    <h1 style="font-size:clamp(34px,4vw,52px)">Бесплатный замер с образцами</h1>
-    <p class="lead">Замерщик приедет в удобное время, привезёт образцы дерева, снимет точные размеры и посчитает цену на месте. Ни к чему не обязывает.</p>
+    <div class="crumbs"><a href="index.html">Главная</a> / Как измерить окно</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Как измерить окно для жалюзи</h1>
+    <p class="lead">Выезд замерщика не нужен: понадобится только рулетка и 5 минут. Меряйте каждое окно отдельно, в сантиметрах, и записывайте сразу.</p>
   </div>
   <div class="two-col">
     <div>
-      <div class="info-grid info-grid-2" style="margin-bottom:32px">
-        <div class="info-card"><span class="big">0 ₽</span><p>Замер и консультация бесплатно</p></div>
-        <div class="info-card"><span class="big">1 день</span><p>Приезжаем в день заявки или на следующий</p></div>
+      <h3 style="margin-bottom:16px">1. Выберите, как будут висеть жалюзи</h3>
+      <div class="info-grid info-grid-2" style="margin-bottom:36px">
+        <div class="info-card"><h3>В проём</h3><p>Жалюзи внутри оконного проёма. Аккуратно и компактно, подоконник остаётся свободным.</p></div>
+        <div class="info-card"><h3>На стену</h3><p>Над окном, с запасом по бокам. Закрывает окно целиком и визуально делает его больше.</p></div>
       </div>
-      <h3 style="margin-bottom:16px">Что входит в замер</h3>
+      <figure class="measure-fig">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Где мерить ширину и высоту">
+          <rect x="40" y="30" width="200" height="200" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+          <line x1="140" y1="30" x2="140" y2="230" stroke="currentColor" stroke-width="2" opacity=".35"/>
+          <rect x="30" y="230" width="220" height="12" rx="2" fill="currentColor" opacity=".2"/>
+          <g stroke="var(--wood)" stroke-width="2" fill="var(--wood)">
+            <line x1="44" y1="50" x2="236" y2="50"/><line x1="44" y1="130" x2="236" y2="130" stroke-dasharray="6 5"/><line x1="44" y1="212" x2="236" y2="212" stroke-dasharray="6 5"/>
+            <line x1="270" y1="34" x2="270" y2="226"/><line x1="262" y1="34" x2="278" y2="34"/><line x1="262" y1="226" x2="278" y2="226"/>
+          </g>
+          <g font-size="13" fill="currentColor" font-family="inherit">
+            <text x="140" y="20" text-anchor="middle">ширина: 3 замера</text>
+            <text x="290" y="134" transform="rotate(90 290 134)" text-anchor="middle">высота</text>
+          </g>
+        </svg>
+        <figcaption class="muted">Ширину меряйте вверху, посередине и внизу, высоту слева, посередине и справа.</figcaption>
+      </figure>
+      <h3 style="margin:36px 0 16px">2. Если жалюзи в проём</h3>
       <div class="howto">
-        <div><span>1</span><p>Точные размеры каждого окна и советы по креплению.</p></div>
-        <div><span>2</span><p>Образцы всех оттенков дерева и ширины ламелей.</p></div>
-        <div><span>3</span><p>Расчёт цены на месте и договор, если всё устроит.</p></div>
+        <div><span>1</span><p>Измерьте ширину проёма в трёх местах: вверху, посередине и внизу. Возьмите самое маленькое число и вычтите 1 см.</p></div>
+        <div><span>2</span><p>Измерьте высоту от верха проёма до подоконника слева, посередине и справа. Возьмите самое маленькое число.</p></div>
+        <div><span>3</span><p>Проверьте, что ручка окна, откосы и подоконник не мешают ламелям опускаться.</p></div>
       </div>
-      <p class="muted" style="margin-top:24px;font-size:15px">Замерщики работают ежедневно с 9:00 до 21:00.</p>
+      <h3 style="margin:36px 0 16px">3. Если жалюзи на стену</h3>
+      <div class="howto">
+        <div><span>1</span><p>Измерьте ширину проёма и добавьте по 5–10 см с каждой стороны.</p></div>
+        <div><span>2</span><p>Высоту меряйте от места крепления над окном (обычно 5–10 см выше проёма) до нужной длины: до подоконника или ниже.</p></div>
+      </div>
+      <h3 style="margin:36px 0 16px">Чтобы не ошибиться</h3>
+      <div class="howto">
+        <div><span>✓</span><p>Не округляйте: 97,5 см лучше записать как есть.</p></div>
+        <div><span>✓</span><p>В калькулятор вводите готовые размеры изделия, уже с учётом пунктов выше.</p></div>
+        <div><span>✓</span><p>Сомневаетесь? Пришлите фото окна с размерами в WhatsApp, проверим до заказа.</p></div>
+      </div>
     </div>
-    <div class="calc">
-      <h3 style="margin-bottom:20px">Заявка на замер</h3>
-      <form class="form-grid" data-lead>
-        <input class="input" placeholder="Ваше имя" required>
-        <input class="input" type="tel" placeholder="Телефон" required>
-        <input class="input full" placeholder="Адрес">
-        <input class="input" type="date" aria-label="Дата замера">
-        <select class="select" aria-label="Время"><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select>
-        <select class="select full" aria-label="Количество окон"><option>1 окно</option><option>2 окна</option><option>3 окна</option><option>4 и больше</option></select>
-        <textarea class="input full" placeholder="Комментарий: тип окон, пожелания"></textarea>
-        <button class="btn btn-primary full">Вызвать замерщика</button>
-        <label class="consent full" style="color:var(--ink-2)"><input type="checkbox" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
-      </form>
+    <div class="calc" style="align-self:start">
+      <h3 style="margin-bottom:12px">Размеры готовы?</h3>
+      <p class="muted" style="margin-bottom:20px">Введите их в калькулятор и сразу увидите точную цену.</p>
+      <a href="calculator.html" class="btn btn-primary btn-block">Рассчитать цену</a>
+      <a href="#" class="btn btn-outline btn-block" data-wa style="margin-top:12px">Проверить размеры в WhatsApp</a>
+      <button type="button" class="text-link" data-modal="consult" style="margin-top:16px">Или заказать звонок</button>
     </div>
   </div>
 </div>
@@ -54,22 +74,21 @@ MEASURE = """<div class="container">
 
 DELIVERY = """<div class="container">
   <div class="page-head">
-    <div class="crumbs"><a href="index.html">Главная</a> / Доставка, монтаж и оплата</div>
-    <h1 style="font-size:clamp(34px,4vw,52px)">Доставка, монтаж и оплата</h1>
+    <div class="crumbs"><a href="index.html">Главная</a> / Доставка и оплата</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Доставка и оплата</h1>
     <p class="lead">Все условия в одном месте. Цифры ниже пока примерные и будут заменены на ваши.</p>
   </div>
   <div class="info-grid">
     <div class="info-card"><h3>Изготовление</h3><span class="big">5 дней</span><p>Рабочих дней после подтверждения заказа и предоплаты.</p></div>
-    <div class="info-card"><h3>Монтаж</h3><span class="big">600 ₽</span><p>За одно изделие. 30–60 минут на окно, мастер уберёт за собой.</p></div>
-    <div class="info-card"><h3>Гарантия</h3><span class="big">2 года</span><p>На изделие и монтаж. Договор и гарантийный талон.</p></div>
+    <div class="info-card"><h3>Установка</h3><span class="big">Сами</span><p>Своей службы монтажа у нас нет. Жалюзи несложно повесить самому или пригласить любого мастера.</p></div>
+    <div class="info-card"><h3>Гарантия</h3><span class="big">2 года</span><p>На изделие. Гарантийный талон в комплекте.</p></div>
   </div>
   <section class="section" style="padding-bottom:0">
     <div class="two-col">
       <div>
         <h2>Доставка</h2>
         <table class="specs">
-          <tr><td>По городу</td><td>Бесплатно при заказе с монтажом</td></tr>
-          <tr><td>Без монтажа</td><td>Курьером, стоимость уточнить</td></tr>
+          <tr><td>По городу</td><td>Курьером, стоимость уточнит менеджер</td></tr>
           <tr><td>По России</td><td>Транспортной компанией или СДЭК</td></tr>
           <tr><td>Самовывоз</td><td>Из шоурума, адрес уточнить</td></tr>
         </table>
@@ -78,7 +97,7 @@ DELIVERY = """<div class="container">
         <h2>Оплата</h2>
         <table class="specs">
           <tr><td>Онлайн</td><td>Карта Мир, Visa, Mastercard, СБП, SberPay</td></tr>
-          <tr><td>С замером и монтажом</td><td>Предоплата 50%, остаток после монтажа</td></tr>
+          <tr><td>Предоплата</td><td>50% при заказе, остаток при получении</td></tr>
           <tr><td>Для организаций</td><td>Счёт по реквизитам</td></tr>
           <tr><td>Чек</td><td>Электронный чек на почту или телефон</td></tr>
         </table>
@@ -109,7 +128,7 @@ CONTACTS = """<div class="container">
       </table>
       <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
         <a href="#" class="btn btn-primary" data-modal="callback">Заказать звонок</a>
-        <a href="#" class="btn btn-outline" data-modal="measure">Вызвать замерщика</a>
+        <a href="measure.html" class="btn btn-outline">Как измерить окно</a>
       </div>
     </div>
     <div class="map">Здесь будет карта шоурума</div>
@@ -134,19 +153,18 @@ CART = """<div class="container" data-cart-page>
         <input class="input" name="name" placeholder="Имя" required autocomplete="name">
         <input class="input" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
         <input class="input full" name="email" type="email" placeholder="Почта для чека" autocomplete="email">
-        <input class="input full" name="address" placeholder="Адрес доставки и монтажа" data-address autocomplete="street-address">
+        <input class="input full" name="address" placeholder="Адрес доставки" data-address autocomplete="street-address">
       </div>
       <h3 class="form-h">Получение</h3>
       <div class="radio-list">
-        <label class="radio"><input type="radio" name="dl" value="install" checked><div><b>Доставка и монтаж мастером</b><span>Доставка бесплатно, монтаж 600 ₽ за изделие</span></div></label>
-        <label class="radio"><input type="radio" name="dl" value="courier"><div><b>Курьером по городу</b><span>Без монтажа, стоимость уточнит менеджер</span></div></label>
-        <label class="radio"><input type="radio" name="dl" value="russia"><div><b>Доставка по России</b><span>Транспортной компанией или СДЭК, без монтажа. Стоимость по тарифу перевозчика</span></div></label>
-        <label class="radio"><input type="radio" name="dl" value="pickup"><div><b>Самовывоз из шоурума</b><span>Бесплатно, без монтажа</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="courier" checked><div><b>Курьером по городу</b><span>Стоимость уточнит менеджер</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="russia"><div><b>Доставка по России</b><span>Транспортной компанией или СДЭК. Стоимость по тарифу перевозчика</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="pickup"><div><b>Самовывоз из шоурума</b><span>Бесплатно</span></div></label>
       </div>
       <h3 class="form-h">Оплата</h3>
       <div class="radio-list">
         <label class="radio"><input type="radio" name="pay" value="card" checked><div><b>Картой или СБП онлайн</b><span>Мир, Visa, Mastercard, SberPay</span></div></label>
-        <label class="radio"><input type="radio" name="pay" value="pre"><div><b>Предоплата 50%</b><span>Остаток после монтажа или при получении</span></div></label>
+        <label class="radio"><input type="radio" name="pay" value="pre"><div><b>Предоплата 50%</b><span>Остаток при получении</span></div></label>
         <label class="radio"><input type="radio" name="pay" value="invoice"><div><b>Счёт для организации</b><span>Пришлём счёт на почту</span></div></label>
       </div>
       <div class="form-grid" data-company hidden style="margin-bottom:16px">
@@ -183,7 +201,7 @@ NOTFOUND = """<div class="container notfound">
 PRICE_TABLE = """
 <section class="section section-alt" id="prices" style="padding-top:0;background:var(--bg)">
   <div class="container">
-    <div class="section-head reveal"><div><span class="eyebrow">Типовые цены</span><h2>Сколько стоит под ключ</h2><p class="muted">Ламель 50 мм, натуральный цвет. С замером, доставкой и монтажом.</p></div></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Типовые цены</span><h2>Сколько стоит под ключ</h2><p class="muted">Ламель 50 мм, натуральный цвет. Цена изделия без доставки.</p></div></div>
     <div class="table-scroll reveal">
       <table class="ptable">
         <tr><th>Окно</th><th>Размер</th><th>Только изделие</th><th>Под ключ</th></tr>
@@ -206,5 +224,5 @@ LEGAL = """<div class="container">
   <div class="prose">{body}</div>
 </div>
 """
-PRIVACY_BODY = "<h3>Что мы собираем</h3><p>Имя, телефон, адрес и почту, которые вы оставляете в формах на сайте.</p><h3>Зачем</h3><p>Чтобы связаться с вами, провести замер, изготовить и доставить заказ.</p><h3>Как долго храним</h3><p>Срок хранения и порядок отзыва согласия будут указаны в итоговой редакции.</p>"
-OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам, доставка и монтаж.</p><h3>Оплата и сроки</h3><p>Условия оплаты, сроки изготовления и гарантия будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"
+PRIVACY_BODY = "<h3>Что мы собираем</h3><p>Имя, телефон, адрес и почту, которые вы оставляете в формах на сайте.</p><h3>Зачем</h3><p>Чтобы связаться с вами, изготовить и доставить заказ.</p><h3>Как долго храним</h3><p>Срок хранения и порядок отзыва согласия будут указаны в итоговой редакции.</p>"
+OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам и доставка.</p><h3>Оплата и сроки</h3><p>Условия оплаты, сроки изготовления и гарантия будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"

@@ -26,24 +26,22 @@ calc = calc.replace(' id="calc-box" data-name="Деревянные жалюзи
 calc = calc.replace('<button class="chip" data-val="cord">Шнур</button><button class="chip active" data-val="tape">', '<button class="chip active" data-val="cord">Шнур</button><button class="chip" data-val="tape">')
 
 prod = prod.replace('''        <div class="product-actions">
-          <button class="btn btn-outline" data-measure>Заказать с замером</button>
           <button class="btn btn-outline" data-oneclick>Купить в 1 клик</button>
           <a href="#" class="btn btn-ghost wa" data-wa-calc target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a>
         </div>''', '''        <div class="alt-actions">
-          <button type="button" class="text-link" data-measure>Заказать с замером</button>
           <button type="button" class="text-link" data-oneclick>Купить в 1 клик</button>
           <a href="#" class="text-link" data-wa-calc target="_blank" rel="noopener">Расчёт в WhatsApp</a>
         </div>''')
 
 pages = {
-  'index.html': page(idx, 'Ламель — деревянные жалюзи по вашим размерам', 'Деревянные жалюзи на заказ. Точная цена онлайн, бесплатный замер, монтаж за 1 день.'),
+  'index.html': page(idx, 'Ламель — деревянные жалюзи по вашим размерам', 'Деревянные жалюзи на заказ по вашим размерам. Точная цена онлайн, изготовление 5 дней, доставка.'),
   'catalog.html': page(rd('catalog.body.html'), 'Деревянные жалюзи на заказ — каталог | Ламель', 'Каталог деревянных жалюзи: ламели 25, 35 и 50 мм, шесть оттенков дерева.', 'catalog'),
   'product.html': page(prod, 'Деревянные жалюзи «Натуральный» — цена по размерам | Ламель', 'Рассчитайте точную цену деревянных жалюзи по вашим размерам.', 'catalog',
                        mobile=MOBILE_CALC),
   'calculator.html': page(CALCULATOR.replace('{calc}', calc), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
                        mobile=MOBILE_CALC),
-  'measure.html': page(MEASURE, 'Бесплатный замер с образцами | Ламель', 'Замерщик приедет с образцами дерева и посчитает цену на месте.'),
-  'delivery.html': page(DELIVERY, 'Доставка, монтаж и оплата | Ламель', 'Сроки изготовления, доставка, монтаж, способы оплаты и гарантия.', 'delivery'),
+  'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа деревянных жалюзи.'),
+  'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки изготовления, доставка, установка, способы оплаты и гарантия.', 'delivery'),
   'contacts.html': page(CONTACTS, 'Контакты | Ламель', 'Телефон, мессенджеры, адрес шоурума и реквизиты.', 'contacts'),
   'cart.html': page(CART, 'Корзина | Ламель', 'Оформление заказа.'),
   'privacy.html': page(LEGAL.format(title='Политика конфиденциальности', body=PRIVACY_BODY), 'Политика конфиденциальности | Ламель', 'Политика обработки персональных данных.'),
