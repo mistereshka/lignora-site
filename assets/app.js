@@ -295,7 +295,7 @@ function initOther() {
     preview.className = 'blinds main other-main' + (p.photo ? '' : ` wood-${p.wood} slat-25`);
     preview.querySelectorAll('img.photo').forEach(i => i.remove()); preview.classList.remove('has-photo', 'loaded');
     if (p.photo) { setPhoto(preview, p.photo, '', p.name); preview.classList.add('has-photo'); }
-    if (!document.querySelector('[data-kind-pane=other]').hidden) history.replaceState(null, '', `calculator.html?p=${p.id}`);
+    if (/calculator\.html$/.test(location.pathname) && !document.querySelector('[data-kind-pane=other]').hidden) history.replaceState(null, '', `calculator.html?p=${p.id}`);
     render();
   }
   const num = (el, [min, max]) => { const v = +el.value; const ok = Number.isInteger(v) && v >= min && v <= max; el.classList.toggle('error', !ok); el.nextElementSibling && (el.nextElementSibling.textContent = ok ? '' : `От ${min} до ${max}`); return ok ? v : null; };
@@ -532,6 +532,11 @@ function initCatalog() {
     const c = e.target.closest('[data-tab]'); if (!c) return;
     tab = c.dataset.tab; apply();
   });
+  const qcat = new URLSearchParams(location.search).get('cat');
+  if (qcat && document.querySelector(`[data-tab="cat:${qcat}"]`)) {
+    tab = 'cat:' + qcat;
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+  }
   document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
     inputs.forEach(i => (i.checked = false)); pmin.value = pmax.value = ''; tab = 'all';
     document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === 'all'));

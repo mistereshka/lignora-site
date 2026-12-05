@@ -49,7 +49,7 @@ HEAD = """<!doctype html>
 NAV = [
     ('catalog', 'catalog.html', 'Каталог'),
     ('calculator', 'calculator.html', 'Калькулятор'),
-    ('others', 'catalog.html#others', 'Другие изделия'),
+    
     ('delivery', 'delivery.html', 'Доставка и оплата'),
     ('contacts', 'contacts.html', 'Контакты'),
 ]
@@ -59,7 +59,7 @@ FOOT = """
   <div class="container">
     <div class="cols">
       <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="%%BRAND%%" width="158" height="26"></div><p>Деревянные жалюзи и шторы по вашим размерам.</p></div>
-      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html#others">Алюминиевые и ПВХ</a><a href="catalog.html#others">Тканевые и рулонные</a><a href="catalog.html#others">Римские шторы</a></div>
+      <div><h4>Каталог</h4><a href="catalog.html?cat=wood">Деревянные жалюзи</a><a href="catalog.html?cat=alu">Алюминиевые и ПВХ</a><a href="catalog.html?cat=fabric">Тканевые и рулонные</a><a href="catalog.html?cat=roman">Римские шторы</a></div>
       <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
     </div>

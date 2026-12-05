@@ -48,37 +48,41 @@ def fix_colors(html):
         html = html.replace(f'wood-{old}', f'wood-{new}').replace(f'sw-{old}', f'sw-{new}')
     return html
 
+CAT_IDS = {'Алюминиевые жалюзи': 'alu', 'ПВХ-жалюзи': 'pvc', 'Тканевые жалюзи': 'fabric', 'Римские шторы': 'roman', 'Рулонные шторы': 'roller', 'Бамбуковые шторы': 'bamboo'}
+CAT_SHORT = {'wood': 'Деревянные', 'alu': 'Алюминиевые', 'pvc': 'ПВХ', 'fabric': 'Тканевые', 'roman': 'Римские', 'roller': 'Рулонные', 'bamboo': 'Бамбуковые'}
 def catalog_body(src):
     n = len(WOODS)
     tabs = '<button class="chip active" data-tab="all">Все</button>' + ''.join(
-        f'<button class="chip" data-tab="mat:{MAT_ID[m]}">{m}</button>' for m in ['Липа', 'Павловния']) + ''.join(
-        f'<button class="chip" data-tab="tone:{k}">{v}</button>' for k, v in TONES)
-    filters = '<div class="filter"><h4>Материал</h4>' + ''.join(
+        f'<button class="chip" data-tab="cat:{k}">{v}</button>' for k, v in CAT_SHORT.items())
+    filters = '<div class="filter"><h4>Вид изделия</h4>' + ''.join(
+        f'<label><input type="checkbox" data-f="cat" value="{k}">{v}</label>' for k, v in CAT_SHORT.items()) + '</div>'
+    filters += '<div class="filter wood-only"><h4>Дерево: материал</h4>' + ''.join(
         f'<label><input type="checkbox" data-f="mat" value="{MAT_ID[m]}">{m}</label>' for m in ['Липа', 'Павловния']) + '</div>'
-    filters += '<div class="filter"><h4>Отделка</h4>' + ''.join(
+    filters += '<div class="filter wood-only"><h4>Дерево: отделка</h4>' + ''.join(
         f'<label><input type="checkbox" data-f="g" value="{g}">{GMAP[g][0]}, {GMAP[g][1]}</label>' for g in ORDER) + '</div>'
-    filters += '<div class="filter"><h4>Оттенок</h4>' + ''.join(
+    filters += '<div class="filter wood-only"><h4>Дерево: оттенок</h4>' + ''.join(
         f'<label><input type="checkbox" data-f="tone" value="{k}">{v}</label>' for k, v in TONES) + '</div>'
     cards = []
     for g in ORDER:
         for gg, i, c, nm, h, t in WOODS:
             if gg != g: continue
             m, f = GMAP[g]
-            cards.append(f'        <a href="product.html" class="card" data-mat="{MAT_ID[m]}" data-g="{g}" data-tone="{t}" data-price="0">'
+            cards.append(f'        <a href="product.html" class="card" data-cat="wood" data-mat="{MAT_ID[m]}" data-g="{g}" data-tone="{t}" data-price="0">'
                          f'<div class="blinds wood-{i} slat-50"></div><div class="swatches"><span class="swatch sw-{i}"></span></div>'
-                         f'<h3>{nm}</h3><div class="meta">{m}, {f}</div><div class="price"></div></a>')
-    others = ['<section class="section" id="others" style="padding-bottom:0">\n  <div class="container">',
-              '    <div class="section-head reveal"><div><span class="eyebrow">Ещё у нас</span><h2>Другие изделия</h2><p class="muted">Цена за 1 м². Точную сумму по вашим размерам покажет калькулятор.</p></div></div>']
+                         f'<h3>{nm}</h3><div class="meta">Деревянные жалюзи · {m.lower()}, {f}</div><div class="price"></div></a>')
     for title, sub, items in OTHERS:
-        others.append(f'    <h3 class="others-h">{title}</h3><p class="muted others-sub">{sub}</p>\n    <div class="others">')
+        cat = CAT_IDS[title]
         for oid, name, desc, photo, wood, rate, motor, colors in items:
-            img = (f'<div class="blinds other-img" data-photo="{photo}" data-alt="{name}"></div>' if photo
-                   else f'<div class="blinds other-img wood-{wood} slat-25 no-photo" aria-hidden="true"></div>')
-            others.append(f'      <a href="calculator.html?p={oid}" class="other reveal">{img}<b>{name}</b><span>{desc}</span><span class="other-price">от {format(rate, ",").replace(",", "\u00a0")} ₽ <small>/ м²</small></span><em class="other-cta">Рассчитать по размерам →</em></a>')
-        others.append('    </div>')
-    others.append('  </div>\n</section>')
+            img = (f'<div class="blinds" data-photo="{photo}" data-alt="{name}"></div>' if photo
+                   else f'<div class="blinds wood-{wood} slat-25 no-photo" aria-hidden="true"></div>')
+            nc = len(colors)
+            tags = ([f'{nc} ' + ('цвет' if nc % 10 == 1 and nc != 11 else 'цвета' if nc % 10 in (2, 3, 4) and nc not in (12, 13, 14) else 'цветов')] if nc else []) + (['электропривод'] if motor else [])
+            price = format(rate, ',').replace(',', '\u00a0')
+            cards.append(f'        <a href="calculator.html?p={oid}" class="card card-other" data-cat="{cat}" data-price="{rate}">{img}'
+                         f'<div class="swatches card-tag">{" · ".join(tags) or "по вашим размерам"}</div>'
+                         f'<h3>{name}</h3><div class="meta">{desc}</div><div class="price">от {price} ₽ <small>/ м²</small></div></a>')
     return (src.replace('%%NCOLORS%%', str(n)).replace('%%TABS%%', tabs).replace('%%FILTERS%%', filters)
-               .replace('%%CARDS%%', '\n'.join(cards)).replace('%%OTHERS%%', '\n'.join(others)))
+               .replace('%%CARDS%%', '\n'.join(cards)))
 
 def other_options():
     out = []
@@ -87,6 +91,14 @@ def other_options():
     return ''.join(out)
 
 idx = rd('index.body.html')
+idx = _re.sub(r'<div class="blinds (wood-\w+) slat-50" data-preview style="aspect-ratio:4/3">',
+              r'<div class="blinds other-main" data-other-preview data-kind-pane="other" hidden style="aspect-ratio:4/3"></div>\n      <div class="blinds \1 slat-50" data-preview data-kind-pane="wood" style="aspect-ratio:4/3">', idx, count=1)
+_ci = idx.index('<div class="calc reveal" data-calc>')
+idx = (idx[:_ci] + '<div class="reveal">\n      <div class="chips calc-kind" role="tablist" style="margin:0 0 16px"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>\n      <div data-kind-pane="other" hidden>' + OTHER_CALC + '</div>\n      <div data-kind-pane="wood">'
+       + idx[_ci:].replace('<div class="calc reveal" data-calc>', '<div class="calc" data-calc>', 1))
+_ce = idx.index('</section>', idx.index('id="calc"'))
+_cc = idx.rindex('</div>', 0, _ce)  # closes container
+idx = idx[:_cc] + '</div></div>\n  ' + idx[_cc:]
 idx = idx.replace('<a href="#lead" class="btn btn-light">Вызвать замерщика</a>', '<a href="#" class="btn btn-light" data-modal="measure">Вызвать замерщика</a>')
 calc_end = idx.index('</section>', idx.index('id="calc"')) + len('</section>')
 # Таблица «Сколько стоит под ключ» временно скрыта. Чтобы вернуть, поставьте True.
@@ -118,7 +130,7 @@ pages = {
   'catalog.html': page(catalog_body(rd('catalog.body.html')), 'Каталог жалюзи и штор | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые, тканевые, римские и рулонные шторы по вашим размерам.', 'catalog'),
   'product.html': page(prod, 'Деревянные жалюзи «Натуральный» — цена по размерам | Ламель', 'Рассчитайте точную цену деревянных жалюзи по вашим размерам.', 'catalog',
                        mobile=MOBILE_CALC),
-  'calculator.html': page(fix_colors(CALCULATOR).replace('{calc}', calc), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
+  'calculator.html': page(fix_colors(CALCULATOR).replace('{other_calc}', OTHER_CALC).replace('{calc}', calc), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
                        mobile=MOBILE_CALC),
   'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа деревянных жалюзи.'),
   'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки изготовления, доставка, установка, способы оплаты и гарантия.', 'delivery'),

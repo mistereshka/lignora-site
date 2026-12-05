@@ -1,23 +1,4 @@
-CALCULATOR = """<div class="container">
-  <div class="page-head">
-    <div class="crumbs"><a href="index.html">Главная</a> / Калькулятор</div>
-    <h1 style="font-size:clamp(34px,4vw,52px)">Калькулятор цены</h1>
-    <p class="lead">Выберите изделие, введите размеры окна и параметры. Цена на экране и есть итог, без звонка менеджеру.</p>
-    <div class="chips calc-kind" role="tablist"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>
-  </div>
-  <div class="product" style="padding-top:0" data-kind-pane="wood">
-    <div class="gallery">
-      <div class="blinds main wood-natural slat-50" data-preview><span class="tape l"></span><span class="tape r"></span><span class="label">Пример цвета</span></div>
-    </div>
-    <div>{calc}</div>
-  </div>
-  <div class="product" style="padding-top:0" data-kind-pane="other" hidden>
-    <div class="gallery">
-      <div class="blinds main other-main" data-other-preview></div>
-      <p class="muted" style="font-size:15px;margin-top:16px">Цена за м² примерная. Перед оплатой подтвердим её в мессенджере.</p>
-    </div>
-    <div>
-      <div class="calc" data-other-calc>
+OTHER_CALC = """      <div class="calc" data-other-calc>
         <div class="field" style="margin-bottom:20px"><label>Изделие</label>
           <div class="chips" data-other-cat></div>
         </div>
@@ -43,6 +24,28 @@ CALCULATOR = """<div class="container">
         </div>
         <div class="alt-actions"><a href="#" class="text-link" data-other-wa target="_blank" rel="noopener">Расчёт в WhatsApp</a></div>
       </div>
+"""
+
+CALCULATOR = """<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Калькулятор</div>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Калькулятор цены</h1>
+    <p class="lead">Выберите изделие, введите размеры окна и параметры. Цена на экране и есть итог, без звонка менеджеру.</p>
+    <div class="chips calc-kind" role="tablist"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>
+  </div>
+  <div class="product" style="padding-top:0" data-kind-pane="wood">
+    <div class="gallery">
+      <div class="blinds main wood-natural slat-50" data-preview><span class="tape l"></span><span class="tape r"></span><span class="label">Пример цвета</span></div>
+    </div>
+    <div>{calc}</div>
+  </div>
+  <div class="product" style="padding-top:0" data-kind-pane="other" hidden>
+    <div class="gallery">
+      <div class="blinds main other-main" data-other-preview></div>
+      <p class="muted" style="font-size:15px;margin-top:16px">Цена за м² примерная. Перед оплатой подтвердим её в мессенджере.</p>
+    </div>
+    <div>
+{other_calc}
     </div>
   </div>
 </div>
