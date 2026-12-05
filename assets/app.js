@@ -156,6 +156,7 @@ function initCalc(root) {
     document.querySelectorAll('[data-thumb=color]').forEach(t => { t.className = t.className.replace(/wood-\w+/g, '').trim() + ` wood-${state.color}`; photoForColor(t, state.color, 0); });
     const nameEl = root.querySelector('[data-color-name]');
     if (nameEl) nameEl.textContent = `${COLOR_NAMES[state.color]} · ${WOOD_INFO[state.color]}`;
+    root.querySelectorAll('[data-color-follow-name]').forEach(e => (e.textContent = COLOR_NAMES[state.color]));
     if (root.id === 'calc-box') setProductTitle(state);
     const sumEls = [...root.querySelectorAll('[data-sum]'), ...(woodActive() ? document.querySelectorAll('[data-sum-mirror]') : [])];
     if (woodActive()) document.querySelectorAll('[data-add-mirror]').forEach(b => (b.disabled = false));

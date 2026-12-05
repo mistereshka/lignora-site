@@ -31,7 +31,8 @@ with open(OUT + 'assets/woods.js', 'a', encoding='utf-8') as f:
 
 ORDER = ['lm', 'ls', 'pm', 'pt']
 def color_picker():
-    out = ['<div class="wood-groups" data-opt="color">']
+    out = ['<div class="wood-groups" data-opt="color">',
+           f'<div class="blinds color-follow wood-{DEFAULT} slat-50" data-thumb="color" data-alt="Выбранный цвет" aria-hidden="true"><span class="cf-name" data-color-follow-name></span></div>']
     for g in ORDER:
         m, f = GMAP[g]
         dots = ''.join(f'<button class="color-dot sw-{i}{" active" if i == DEFAULT else ""}" data-val="{i}" title="{n}" aria-label="{n}, {m.lower()} {f}"></button>'
