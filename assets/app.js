@@ -333,19 +333,46 @@ const IMG_V = '?v=hq1'; // поменять при замене фото, что
 const PHOTOS = Object.fromEntries(WOODS.map(w => [w.id, [`slat-${w.id}.jpg`]]));
 const PHOTO_FILTER = {};
 const colorOf = el => (el.className.match(/wood-(\w+)/) || [])[1];
+const REDUCE_MOTION = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function newPhotoImg(el) {
+  const img = document.createElement('img'); img.className = 'photo'; img.decoding = 'async';
+  img.loading = el.closest('.hero') ? 'eager' : 'lazy';
+  return img;
+}
 function setPhoto(el, file, filter, alt) {
-  let img = el.querySelector(':scope > img.photo');
+  const url = IMG + file + IMG_V;
+  const all = el.querySelectorAll(':scope > img.photo');
+  const cur = all[all.length - 1];
+  const label = alt || el.dataset.alt || '';
+  el.classList.add('has-photo');
+  if (cur && cur.dataset.url === url) { cur.style.filter = filter || ''; cur.alt = label; return; }
+  // Смена фото: новое «опускается» сверху, как жалюзи, поверх старого
+  if (cur && el.classList.contains('loaded') && !REDUCE_MOTION) {
+    const nx = newPhotoImg(el); nx.loading = 'eager';
+    nx.className = 'photo swap'; nx.dataset.url = url; nx.style.filter = filter || ''; nx.alt = label;
+    nx.addEventListener('error', () => nx.remove());
+    nx.addEventListener('load', () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => nx.classList.add('in')));
+      setTimeout(() => {
+        let p = nx.previousElementSibling;
+        while (p) { const prev = p.previousElementSibling; if (p.matches('img.photo')) p.remove(); p = prev; }
+        nx.classList.remove('swap', 'in');
+      }, 800);
+    }, { once: true });
+    nx.src = url;
+    cur.after(nx);
+    return;
+  }
+  let img = cur;
   if (!img) {
-    img = document.createElement('img'); img.className = 'photo'; img.loading = el.closest('.hero') ? 'eager' : 'lazy'; img.decoding = 'async';
+    img = newPhotoImg(el);
     img.addEventListener('error', () => { img.remove(); el.classList.remove('has-photo'); });
     img.addEventListener('load', () => el.classList.add('loaded'));
     el.prepend(img);
   }
-  const url = IMG + file + IMG_V;
-  if (!img.src.endsWith(url)) img.src = url;
+  img.dataset.url = url; img.src = url;
   img.style.filter = filter || '';
-  img.alt = alt || el.dataset.alt || '';
-  el.classList.add('has-photo');
+  img.alt = label;
 }
 function photoForColor(el, color, n) {
   color = normColor(color);
