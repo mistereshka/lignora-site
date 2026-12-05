@@ -328,6 +328,7 @@ function initOther() {
 
 /* ===== Фото ===== */
 const IMG = 'assets/img/';
+const IMG_V = '?v=hq1'; // поменять при замене фото, чтобы браузер не брал старые из кэша
 // Один снимок ламелей на каждый цвет (assets/img/slat-<id>.jpg)
 const PHOTOS = Object.fromEntries(WOODS.map(w => [w.id, [`slat-${w.id}.jpg`]]));
 const PHOTO_FILTER = {};
@@ -340,7 +341,8 @@ function setPhoto(el, file, filter, alt) {
     img.addEventListener('load', () => el.classList.add('loaded'));
     el.prepend(img);
   }
-  if (!img.src.endsWith(IMG + file)) img.src = IMG + file;
+  const url = IMG + file + IMG_V;
+  if (!img.src.endsWith(url)) img.src = url;
   img.style.filter = filter || '';
   img.alt = alt || el.dataset.alt || '';
   el.classList.add('has-photo');
