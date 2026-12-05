@@ -7,7 +7,7 @@ const RATES = {
   minArea: 0.6,                                    // м², меньше считаем как 0,6
   install: 0,                                       // ₽ за изделие
   limits: { w: [30, 240], h: [40, 300], qty: [1, 50] },
-  ref: { w: 100, h: 150 }                          // размер для «цены от» в карточках
+  ref: { w: 100, h: 100 }                          // размер для «цены от» в карточках
 };
 // Контакты: заменить на настоящие
 const BRAND = 'Lignora'; // рабочее название, меняется здесь и в build (layout.py)
@@ -214,7 +214,7 @@ function initCards() {
     card.href = productUrl({ color, slat, ladder });
     if (card.dataset.price) card.dataset.price = price;
     const pr = card.querySelector('.price');
-    if (pr) pr.innerHTML = `от ${fmt(price)} <small>/ окно 100×150</small>`;
+    if (pr) pr.innerHTML = `от ${fmt(price)} <small>/ м²</small>`;
     const h = card.querySelector('h3'); if (h) h.textContent = COLOR_NAMES[color];
     const m = card.querySelector('.meta'); if (m) m.textContent = WOOD_INFO[color][0].toUpperCase() + WOOD_INFO[color].slice(1);
   });
