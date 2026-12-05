@@ -19,9 +19,12 @@ CALCULATOR = """<div class="container">
     <div>
       <div class="calc" data-other-calc>
         <div class="field" style="margin-bottom:20px"><label>Изделие</label>
-          <select class="select" name="product">{other_options}</select>
-          <div class="hint" data-other-rate style="margin-top:8px"></div>
+          <div class="chips" data-other-cat></div>
         </div>
+        <div class="field" style="margin-bottom:20px" data-other-type-wrap><label>Тип</label>
+          <div class="chips" data-other-type></div>
+        </div>
+        <div class="hint" data-other-rate style="margin:-4px 0 20px"></div>
         <div class="calc-row">
           <div class="field"><label>Ширина, см</label><input class="input" name="width" type="number" inputmode="numeric" value="100"><div class="err"></div></div>
           <div class="field"><label>Высота, см</label><input class="input" name="height" type="number" inputmode="numeric" value="100"><div class="err"></div></div>

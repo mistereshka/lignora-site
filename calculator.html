@@ -110,9 +110,12 @@
     <div>
       <div class="calc" data-other-calc>
         <div class="field" style="margin-bottom:20px"><label>Изделие</label>
-          <select class="select" name="product"><optgroup label="Алюминиевые и ПВХ"><option value="alu-z">Алюминиевые жалюзи, Z-профиль</option><option value="alu-c">Алюминиевые жалюзи без сверления</option><option value="alu-l">Алюминиевые жалюзи, L-профиль</option><option value="alu-arc">Алюминиевые жалюзи «4 в 1»</option><option value="pvc">ПВХ-жалюзи</option><option value="pvc-l">ПВХ-жалюзи, L-профиль</option></optgroup><optgroup label="Тканевые"><option value="fabric">Тканевые горизонтальные жалюзи</option><option value="zebra">Зебра (день-ночь)</option><option value="shangrila">Шангри-ла</option><option value="roller">Рулонные шторы из хлопка и льна</option></optgroup><optgroup label="Римские шторы"><option value="roman-metal">Римские шторы из металлизированной ткани</option><option value="roman-double">Двойные римские шторы</option><option value="roman-morris">Римские шторы блэкаут с узором</option><option value="roman-linen">Льняные римские шторы</option></optgroup><optgroup label="Натуральные материалы"><option value="ramie">Рулонные шторы из рами</option><option value="bamboo">Бамбуковые шторы</option></optgroup></select>
-          <div class="hint" data-other-rate style="margin-top:8px"></div>
+          <div class="chips" data-other-cat></div>
         </div>
+        <div class="field" style="margin-bottom:20px" data-other-type-wrap><label>Тип</label>
+          <div class="chips" data-other-type></div>
+        </div>
+        <div class="hint" data-other-rate style="margin:-4px 0 20px"></div>
         <div class="calc-row">
           <div class="field"><label>Ширина, см</label><input class="input" name="width" type="number" inputmode="numeric" value="100"><div class="err"></div></div>
           <div class="field"><label>Высота, см</label><input class="input" name="height" type="number" inputmode="numeric" value="100"><div class="err"></div></div>

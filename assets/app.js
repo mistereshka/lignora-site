@@ -261,29 +261,36 @@ function initOther() {
   };
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.kind)));
   if (!root) return;
-  const sel = root.querySelector('[name=product]'), w = root.querySelector('[name=width]'), h = root.querySelector('[name=height]'), qty = root.querySelector('[name=qty]');
+  const w = root.querySelector('[name=width]'), h = root.querySelector('[name=height]'), qty = root.querySelector('[name=qty]');
   const colorsEl = root.querySelector('[data-other-colors]'), ctrlEl = root.querySelector('[data-other-control]');
+  const catEl = root.querySelector('[data-other-cat]'), typeEl = root.querySelector('[data-other-type]');
   const preview = document.querySelector('[data-other-preview]');
-  const st = { color: '', control: 'cord' };
+  const cats = [...new Set(OTHERS.map(p => p.group))];
+  const st = { pid: OTHERS[0].id, color: '', control: 'cord' };
   const pid = new URLSearchParams(location.search).get('p');
-  if (pid && OTHER_BY_ID[pid]) { sel.value = pid; show('other'); }
-  const chips = (el, items, cur, key) => {
+  if (pid && OTHER_BY_ID[pid]) { st.pid = pid; show('other'); }
+  const chips = (el, items, cur, onPick) => {
     el.innerHTML = items.map(([v, t]) => `<button type="button" class="chip${v === cur ? ' active' : ''}" data-val="${v}">${t}</button>`).join('');
-    el.onclick = e => { const b = e.target.closest('[data-val]'); if (!b) return; st[key] = b.dataset.val; el.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b)); render(); };
+    el.onclick = e => { const b = e.target.closest('[data-val]'); if (!b) return; el.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b)); onPick(b.dataset.val); };
   };
+  const catName = c => c.replace(/ (жалюзи|шторы)$/, '').replace('-жалюзи', '');
   function setup() {
-    const p = OTHER_BY_ID[sel.value];
+    const p = OTHER_BY_ID[st.pid];
+    chips(catEl, cats.map(c => [c, catName(c)]), p.group, c => { st.pid = OTHERS.find(x => x.group === c).id; setup(); });
+    const types = OTHERS.filter(x => x.group === p.group);
+    root.querySelector('[data-other-type-wrap]').hidden = types.length < 2;
+    chips(typeEl, types.map(x => [x.id, x.short]), p.id, v => { st.pid = v; setup(); });
     st.color = p.colors[0] || '';
     if (!p.motor) st.control = 'cord';
-    chips(colorsEl, p.colors.map(c => [c, c]), st.color, 'color');
+    chips(colorsEl, p.colors.map(c => [c, c]), st.color, v => { st.color = v; render(); });
     root.querySelector('[data-other-colors-wrap]').hidden = !p.colors.length;
     const ctr = [['cord', 'Ручное']].concat(p.motor ? [['motor', 'Электропривод'], ['alice', 'Электропривод + Алиса']] : []);
-    chips(ctrlEl, ctr, st.control, 'control');
-    root.querySelector('[data-other-rate]').textContent = `${fmt(p.rate)} за м²` + (p.colors.length ? '' : ' · цвет подберём вместе с вами в мессенджере');
+    chips(ctrlEl, ctr, st.control, v => { st.control = v; render(); });
+    root.querySelector('[data-other-rate]').textContent = `${p.name} · ${fmt(p.rate)} за м²`;
     preview.className = 'blinds main other-main' + (p.photo ? '' : ` wood-${p.wood} slat-25`);
     preview.querySelectorAll('img.photo').forEach(i => i.remove()); preview.classList.remove('has-photo', 'loaded');
     if (p.photo) { setPhoto(preview, p.photo, '', p.name); preview.classList.add('has-photo'); }
-    history.replaceState(null, '', `calculator.html?p=${p.id}`);
+    if (!document.querySelector('[data-kind-pane=other]').hidden) history.replaceState(null, '', `calculator.html?p=${p.id}`);
     render();
   }
   const num = (el, [min, max]) => { const v = +el.value; const ok = Number.isInteger(v) && v >= min && v <= max; el.classList.toggle('error', !ok); el.nextElementSibling && (el.nextElementSibling.textContent = ok ? '' : `От ${min} до ${max}`); return ok ? v : null; };
@@ -293,7 +300,7 @@ function initOther() {
     const sum = root.querySelector('[data-other-sum]'), bd = root.querySelector('[data-other-breakdown]'), add = root.querySelector('[data-other-add]');
     if (wv === null || hv === null || q === null) { last = null; sum.textContent = '—'; bd.innerHTML = ''; add.disabled = true; return; }
     add.disabled = false;
-    const o = { pid: sel.value, w: wv, h: hv, colorName: st.color, control: st.control };
+    const o = { pid: st.pid, w: wv, h: hv, colorName: st.color, control: st.control };
     const u = otherPrice(o);
     const small = (wv / 100) * (hv / 100) < RATES.minArea;
     sum.textContent = fmt(u.one * q);
@@ -303,7 +310,6 @@ function initOther() {
     last = { ...o, name: OTHER_BY_ID[o.pid].name, qty: q, one: u.one, total: u.one * q };
     root.querySelector('[data-other-wa]').href = waLink(`Здравствуйте. Мой расчёт на сайте: ${otherDescribe(o)}, ${q} шт. Итого ${fmt(last.total)}.`);
   }
-  sel.addEventListener('change', setup);
   [w, h, qty].forEach(i => i.addEventListener('input', render));
   root.querySelector('[data-other-add]').addEventListener('click', () => {
     render(); if (!last) return toast('Проверьте размеры');

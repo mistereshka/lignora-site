@@ -8,7 +8,7 @@ rd = lambda n: fix_colors(open(SRC + n, encoding='utf-8').read())
 
 # ===== Цвета дерева (build/woods.py) =====
 import json, re as _re
-from woods import WOODS, GROUPS, DEFAULT, LEGACY, TONES, OTHERS
+from woods import WOODS, GROUPS, DEFAULT, LEGACY, TONES, OTHERS, SHORT
 GMAP = {g: (m, f) for g, m, f in GROUPS}
 MAT_ID = {'Павловния': 'paulownia', 'Липа': 'linden'}
 def _shade(hexc, k):
@@ -24,7 +24,7 @@ css = ['/* Собирается из build/woods.py */']
 for g, i, c, n, h, t in WOODS:
     css.append(f'.wood-{i}{{--slat:{h};--slat-light:{_shade(h, 1.18)}}}.sw-{i}{{background:{h}}}')
 open(OUT + 'assets/woods.css', 'w', encoding='utf-8').write('\n'.join(css) + '\n')
-others_js = [dict(id=i, name=n, group=gt, photo=ph, wood=wd, rate=r, motor=mo, colors=cl)
+others_js = [dict(id=i, name=n, short=SHORT[i], group=gt, photo=ph, wood=wd, rate=r, motor=mo, colors=cl)
              for gt, _s, items in OTHERS for i, n, _d, ph, wd, r, mo, cl in items]
 with open(OUT + 'assets/woods.js', 'a', encoding='utf-8') as f:
     f.write(f'const OTHERS = {json.dumps(others_js, ensure_ascii=False)};\n')
@@ -117,7 +117,7 @@ pages = {
   'catalog.html': page(catalog_body(rd('catalog.body.html')), 'Каталог жалюзи и штор | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые, тканевые, римские и рулонные шторы по вашим размерам.', 'catalog'),
   'product.html': page(prod, 'Деревянные жалюзи «Натуральный» — цена по размерам | Ламель', 'Рассчитайте точную цену деревянных жалюзи по вашим размерам.', 'catalog',
                        mobile=MOBILE_CALC),
-  'calculator.html': page(fix_colors(CALCULATOR).replace('{calc}', calc).replace('{other_options}', other_options()), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
+  'calculator.html': page(fix_colors(CALCULATOR).replace('{calc}', calc), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
                        mobile=MOBILE_CALC),
   'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа деревянных жалюзи.'),
   'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки изготовления, доставка, установка, способы оплаты и гарантия.', 'delivery'),
