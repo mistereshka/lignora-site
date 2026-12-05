@@ -334,7 +334,7 @@ function initOther() {
 
 /* ===== Фото ===== */
 const IMG = 'assets/img/';
-const IMG_V = '?v=hq2'; // поменять при замене фото, чтобы браузер не брал старые из кэша
+const IMG_V = '?v=hq3'; // поменять при замене фото, чтобы браузер не брал старые из кэша
 // Один снимок ламелей на каждый цвет (assets/img/slat-<id>.jpg)
 const PHOTOS = Object.fromEntries(WOODS.map(w => [w.id, [`slat-${w.id}.jpg`]]));
 const PHOTO_FILTER = {};
