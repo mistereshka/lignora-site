@@ -15,6 +15,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/woods.css">
 </head>
 <body class="has-mobile-bar">
 
@@ -58,7 +59,7 @@ FOOT = """
   <div class="container">
     <div class="cols">
       <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="%%BRAND%%" width="158" height="26"></div><p>Деревянные жалюзи и шторы по вашим размерам.</p></div>
-      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html#others">Рулонные шторы</a><a href="catalog.html#others">Плиссе</a><a href="catalog.html#others">Вертикальные</a></div>
+      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html#others">Алюминиевые и ПВХ</a><a href="catalog.html#others">Тканевые и рулонные</a><a href="catalog.html#others">Римские шторы</a></div>
       <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
     </div>
@@ -67,6 +68,7 @@ FOOT = """
 </footer>
 
 <div class="mobile-bar{mclass}">{mobile}</div>
+<script src="assets/woods.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Деревянные жалюзи на заказ — каталог | Lignora</title>
-<meta name="description" content="Каталог деревянных жалюзи: ламели 25, 35 и 50 мм, шесть оттенков дерева.">
+<title>Каталог жалюзи и штор | Lignora</title>
+<meta name="description" content="Деревянные жалюзи из павловнии и липы, алюминиевые, тканевые, римские и рулонные шторы по вашим размерам.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/woods.css">
 </head>
 <body class="has-mobile-bar">
 
@@ -48,30 +49,17 @@
   <div class="page-head">
     <div class="crumbs"><a href="index.html">Главная</a> / Деревянные жалюзи</div>
     <h1 style="font-size:clamp(34px,4vw,52px)">Деревянные жалюзи</h1>
-    <p class="lead">Натуральное дерево, ламели 25, 35 и 50 мм, шесть оттенков. Цены за окно 100×150 см.</p>
+    <p class="lead">Натуральное дерево: павловния и липа, 55 оттенков. Ламели 25, 35 и 50 мм. Цены за окно 100×150 см.</p>
   </div>
 
   <div class="tabs" data-tabs>
-    <button class="chip active" data-tab="all">Все</button><button class="chip" data-tab="slat:25">Ламель 25 мм</button><button class="chip" data-tab="slat:35">Ламель 35 мм</button><button class="chip" data-tab="slat:50">Ламель 50 мм</button><button class="chip" data-tab="tape:1">С тесьмой</button>
+    <button class="chip active" data-tab="all">Все</button><button class="chip" data-tab="mat:linden">Липа</button><button class="chip" data-tab="mat:paulownia">Павловния</button><button class="chip" data-tab="tone:light">Светлые</button><button class="chip" data-tab="tone:mid">Средние</button><button class="chip" data-tab="tone:dark">Тёмные</button><button class="chip" data-tab="tone:grey">Серые и чёрные</button><button class="chip" data-tab="tone:color">Цветные</button>
   </div>
 
   <div class="catalog">
     <aside class="filters">
-      <div class="filter"><h4>Цвет</h4>
-        <label><input type="checkbox" data-f="color" value="natural"><span class="swatch sw-natural"></span>Натуральный</label>
-        <label><input type="checkbox" data-f="color" value="oak"><span class="swatch sw-oak"></span>Светлый дуб</label>
-        <label><input type="checkbox" data-f="color" value="honey"><span class="swatch sw-honey"></span>Мёд</label>
-        <label><input type="checkbox" data-f="color" value="walnut"><span class="swatch sw-walnut"></span>Орех</label>
-        <label><input type="checkbox" data-f="color" value="white"><span class="swatch sw-white"></span>Белёный</label>
-        <label><input type="checkbox" data-f="color" value="graphite"><span class="swatch sw-graphite"></span>Графит</label>
-      </div>
-      <div class="filter"><h4>Ширина ламели</h4>
-        <label><input type="checkbox" data-f="slat" value="25">25 мм</label><label><input type="checkbox" data-f="slat" value="35">35 мм</label><label><input type="checkbox" data-f="slat" value="50">50 мм</label>
-      </div>
-      <div class="filter"><h4>Лестница</h4>
-        <label><input type="checkbox" data-f="tape" value="0">Шнур</label><label><input type="checkbox" data-f="tape" value="1">Декоративная тесьма</label>
-      </div>
-            <div class="filter"><h4>Цена за окно</h4>
+      <div class="filter"><h4>Материал</h4><label><input type="checkbox" data-f="mat" value="linden">Липа</label><label><input type="checkbox" data-f="mat" value="paulownia">Павловния</label></div><div class="filter"><h4>Отделка</h4><label><input type="checkbox" data-f="g" value="lm">Липа, матовая</label><label><input type="checkbox" data-f="g" value="ls">Липа, шлифованная</label><label><input type="checkbox" data-f="g" value="pm">Павловния, матовая</label><label><input type="checkbox" data-f="g" value="pt">Павловния, с текстурой</label></div><div class="filter"><h4>Оттенок</h4><label><input type="checkbox" data-f="tone" value="light">Светлые</label><label><input type="checkbox" data-f="tone" value="mid">Средние</label><label><input type="checkbox" data-f="tone" value="dark">Тёмные</label><label><input type="checkbox" data-f="tone" value="grey">Серые и чёрные</label><label><input type="checkbox" data-f="tone" value="color">Цветные</label></div>
+      <div class="filter"><h4>Цена за окно</h4>
         <div class="calc-row" style="margin:0"><input class="input" data-price="min" type="number" placeholder="от" style="height:44px"><input class="input" data-price="max" type="number" placeholder="до" style="height:44px"></div>
       </div>
     </aside>
@@ -84,18 +72,61 @@
       </div>
       <div class="empty" data-empty hidden>Ничего не нашлось. <button class="link" data-reset>Сбросить фильтры</button></div>
       <div class="grid grid-3" data-products>
-        <a href="product.html" class="card" data-color="natural" data-slat="50" data-tape="1" data-price="9300"><div class="blinds wood-natural slat-50"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-natural"></span></div><h3>Натуральный, тесьма</h3><div class="meta">Ламель 50 мм</div><div class="price">от 9 300 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="natural" data-slat="50" data-tape="0" data-price="8100"><div class="blinds wood-natural slat-50"></div><div class="swatches"><span class="swatch sw-natural"></span></div><h3>Натуральный</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 100 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="oak" data-slat="50" data-tape="0" data-price="8100"><div class="blinds wood-oak slat-50"></div><div class="swatches"><span class="swatch sw-oak"></span></div><h3>Светлый дуб</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 100 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="oak" data-slat="35" data-tape="1" data-price="8300"><div class="blinds wood-oak slat-35"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-oak"></span></div><h3>Светлый дуб, тесьма</h3><div class="meta">Ламель 35 мм</div><div class="price">от 8 300 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="honey" data-slat="50" data-tape="0" data-price="8100"><div class="blinds wood-honey slat-50"></div><div class="swatches"><span class="swatch sw-honey"></span></div><h3>Мёд</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 100 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="walnut" data-slat="50" data-tape="1" data-price="9700"><div class="blinds wood-walnut slat-50"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-walnut"></span></div><h3>Орех, тесьма</h3><div class="meta">Ламель 50 мм</div><div class="price">от 9 700 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="walnut" data-slat="35" data-tape="0" data-price="7600"><div class="blinds wood-walnut slat-35"></div><div class="swatches"><span class="swatch sw-walnut"></span></div><h3>Орех</h3><div class="meta">Ламель 35 мм</div><div class="price">от 7 600 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="white" data-slat="35" data-tape="0" data-price="7900"><div class="blinds wood-white slat-35"></div><div class="swatches"><span class="swatch sw-white"></span></div><h3>Белёный</h3><div class="meta">Ламель 35 мм</div><div class="price">от 7 900 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="white" data-slat="25" data-tape="0" data-price="6900"><div class="blinds wood-white slat-25"></div><div class="swatches"><span class="swatch sw-white"></span></div><h3>Белёный мини</h3><div class="meta">Ламель 25 мм</div><div class="price">от 6 900 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="graphite" data-slat="50" data-tape="0" data-price="8900"><div class="blinds wood-graphite slat-50"></div><div class="swatches"><span class="swatch sw-graphite"></span></div><h3>Графит</h3><div class="meta">Ламель 50 мм</div><div class="price">от 8 900 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="graphite" data-slat="50" data-tape="1" data-price="10100"><div class="blinds wood-graphite slat-50"><span class="tape l"></span><span class="tape r"></span></div><div class="swatches"><span class="swatch sw-graphite"></span></div><h3>Графит, тесьма</h3><div class="meta">Ламель 50 мм</div><div class="price">от 10 100 ₽ <small>/ окно</small></div></a>
-        <a href="product.html" class="card" data-color="natural" data-slat="25" data-tape="0" data-price="6300"><div class="blinds wood-natural slat-25"></div><div class="swatches"><span class="swatch sw-natural"></span></div><h3>Натуральный мини</h3><div class="meta">Ламель 25 мм</div><div class="price">от 6 300 ₽ <small>/ окно</small></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="light" data-price="0"><div class="blinds wood-d1001 slat-50"></div><div class="swatches"><span class="swatch sw-d1001"></span></div><h3>Натуральный</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="mid" data-price="0"><div class="blinds wood-d1002 slat-50"></div><div class="swatches"><span class="swatch sw-d1002"></span></div><h3>Сосна</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="mid" data-price="0"><div class="blinds wood-d1003 slat-50"></div><div class="swatches"><span class="swatch sw-d1003"></span></div><h3>Тик</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="mid" data-price="0"><div class="blinds wood-d1004 slat-50"></div><div class="swatches"><span class="swatch sw-d1004"></span></div><h3>Золотой дуб</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="mid" data-price="0"><div class="blinds wood-d1005 slat-50"></div><div class="swatches"><span class="swatch sw-d1005"></span></div><h3>Тёплая вишня</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="dark" data-price="0"><div class="blinds wood-q1006 slat-50"></div><div class="swatches"><span class="swatch sw-q1006"></span></div><h3>Орех</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="dark" data-price="0"><div class="blinds wood-d1007 slat-50"></div><div class="swatches"><span class="swatch sw-d1007"></span></div><h3>Красно-коричневый</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="dark" data-price="0"><div class="blinds wood-d1008 slat-50"></div><div class="swatches"><span class="swatch sw-d1008"></span></div><h3>Орех глубокий</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="color" data-price="0"><div class="blinds wood-d1009 slat-50"></div><div class="swatches"><span class="swatch sw-d1009"></span></div><h3>Зелёный</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d1011 slat-50"></div><div class="swatches"><span class="swatch sw-d1011"></span></div><h3>Средне-серый</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d1012 slat-50"></div><div class="swatches"><span class="swatch sw-d1012"></span></div><h3>Тёмно-серый</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d1013 slat-50"></div><div class="swatches"><span class="swatch sw-d1013"></span></div><h3>Матовый чёрный</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d1014 slat-50"></div><div class="swatches"><span class="swatch sw-d1014"></span></div><h3>Бежево-серый</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d1015 slat-50"></div><div class="swatches"><span class="swatch sw-d1015"></span></div><h3>Светло-серый</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d1016 slat-50"></div><div class="swatches"><span class="swatch sw-d1016"></span></div><h3>Тёмно-серый с текстурой</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="light" data-price="0"><div class="blinds wood-d1017 slat-50"></div><div class="swatches"><span class="swatch sw-d1017"></span></div><h3>Клён</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="dark" data-price="0"><div class="blinds wood-d1018 slat-50"></div><div class="swatches"><span class="swatch sw-d1018"></span></div><h3>Красное дерево</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="light" data-price="0"><div class="blinds wood-d2011 slat-50"></div><div class="swatches"><span class="swatch sw-d2011"></span></div><h3>Кремовый</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="mid" data-price="0"><div class="blinds wood-d2013 slat-50"></div><div class="swatches"><span class="swatch sw-d2013"></span></div><h3>Жёлтый тик</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="mid" data-price="0"><div class="blinds wood-d2014 slat-50"></div><div class="swatches"><span class="swatch sw-d2014"></span></div><h3>Бальзамик</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="dark" data-price="0"><div class="blinds wood-d2015 slat-50"></div><div class="swatches"><span class="swatch sw-d2015"></span></div><h3>Орех «Линкольн»</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="dark" data-price="0"><div class="blinds wood-d2016 slat-50"></div><div class="swatches"><span class="swatch sw-d2016"></span></div><h3>Тёмный орех</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="grey" data-price="0"><div class="blinds wood-d2017 slat-50"></div><div class="swatches"><span class="swatch sw-d2017"></span></div><h3>Глубокий чёрный</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="lm" data-tone="color" data-price="0"><div class="blinds wood-d01 slat-50"></div><div class="swatches"><span class="swatch sw-d01"></span></div><h3>Синий</h3><div class="meta">Липа, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="light" data-price="0"><div class="blinds wood-dl1001 slat-50"></div><div class="swatches"><span class="swatch sw-dl1001"></span></div><h3>Белый</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="grey" data-price="0"><div class="blinds wood-dl1002 slat-50"></div><div class="swatches"><span class="swatch sw-dl1002"></span></div><h3>Молочно-серый</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="light" data-price="0"><div class="blinds wood-dl1003 slat-50"></div><div class="swatches"><span class="swatch sw-dl1003"></span></div><h3>Светлое дерево</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="dark" data-price="0"><div class="blinds wood-dl1004 slat-50"></div><div class="swatches"><span class="swatch sw-dl1004"></span></div><h3>Орех шлифованный</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="mid" data-price="0"><div class="blinds wood-dl1005 slat-50"></div><div class="swatches"><span class="swatch sw-dl1005"></span></div><h3>Тёплый орех</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="grey" data-price="0"><div class="blinds wood-dl1006 slat-50"></div><div class="swatches"><span class="swatch sw-dl1006"></span></div><h3>Серый</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="linden" data-g="ls" data-tone="grey" data-price="0"><div class="blinds wood-dl1007 slat-50"></div><div class="swatches"><span class="swatch sw-dl1007"></span></div><h3>Чёрный</h3><div class="meta">Липа, шлифованная</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="light" data-price="0"><div class="blinds wood-t3011 slat-50"></div><div class="swatches"><span class="swatch sw-t3011"></span></div><h3>Молочно-белый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="light" data-price="0"><div class="blinds wood-t3012 slat-50"></div><div class="swatches"><span class="swatch sw-t3012"></span></div><h3>Светло-бежевый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="grey" data-price="0"><div class="blinds wood-t3013 slat-50"></div><div class="swatches"><span class="swatch sw-t3013"></span></div><h3>Винтажный серый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="grey" data-price="0"><div class="blinds wood-t3014 slat-50"></div><div class="swatches"><span class="swatch sw-t3014"></span></div><h3>Матовый чёрный</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="mid" data-price="0"><div class="blinds wood-t5011 slat-50"></div><div class="swatches"><span class="swatch sw-t5011"></span></div><h3>Тик «Осло»</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="grey" data-price="0"><div class="blinds wood-t5012 slat-50"></div><div class="swatches"><span class="swatch sw-t5012"></span></div><h3>Дымчатое дерево</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="dark" data-price="0"><div class="blinds wood-t5013 slat-50"></div><div class="swatches"><span class="swatch sw-t5013"></span></div><h3>Вишня</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="dark" data-price="0"><div class="blinds wood-t5014 slat-50"></div><div class="swatches"><span class="swatch sw-t5014"></span></div><h3>Орехово-коричневый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="dark" data-price="0"><div class="blinds wood-t5015 slat-50"></div><div class="swatches"><span class="swatch sw-t5015"></span></div><h3>Красновато-коричневый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="color" data-price="0"><div class="blinds wood-t5016 slat-50"></div><div class="swatches"><span class="swatch sw-t5016"></span></div><h3>Винтажный зелёный</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="light" data-price="0"><div class="blinds wood-t5031 slat-50"></div><div class="swatches"><span class="swatch sw-t5031"></span></div><h3>Берёза</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="mid" data-price="0"><div class="blinds wood-t5032 slat-50"></div><div class="swatches"><span class="swatch sw-t5032"></span></div><h3>Красный вяз</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="dark" data-price="0"><div class="blinds wood-t5033 slat-50"></div><div class="swatches"><span class="swatch sw-t5033"></span></div><h3>Тёмный орех матовый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="grey" data-price="0"><div class="blinds wood-t5012b slat-50"></div><div class="swatches"><span class="swatch sw-t5012b"></span></div><h3>Дымчато-чёрный</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="light" data-price="0"><div class="blinds wood-t5062 slat-50"></div><div class="swatches"><span class="swatch sw-t5062"></span></div><h3>Жёлтый бамбук</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="mid" data-price="0"><div class="blinds wood-t5066 slat-50"></div><div class="swatches"><span class="swatch sw-t5066"></span></div><h3>Древесная текстура</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="light" data-price="0"><div class="blinds wood-t5302 slat-50"></div><div class="swatches"><span class="swatch sw-t5302"></span></div><h3>Тополь</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="dark" data-price="0"><div class="blinds wood-t5313 slat-50"></div><div class="swatches"><span class="swatch sw-t5313"></span></div><h3>Винтажный красно-коричневый</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pm" data-tone="mid" data-price="0"><div class="blinds wood-t8024 slat-50"></div><div class="swatches"><span class="swatch sw-t8024"></span></div><h3>Красный бамбук</h3><div class="meta">Павловния, матовая</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pt" data-tone="mid" data-price="0"><div class="blinds wood-t1011 slat-50"></div><div class="swatches"><span class="swatch sw-t1011"></span></div><h3>Жёлтая груша</h3><div class="meta">Павловния, с текстурой</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pt" data-tone="dark" data-price="0"><div class="blinds wood-t1012 slat-50"></div><div class="swatches"><span class="swatch sw-t1012"></span></div><h3>Тёмный орех</h3><div class="meta">Павловния, с текстурой</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pt" data-tone="dark" data-price="0"><div class="blinds wood-t1013 slat-50"></div><div class="swatches"><span class="swatch sw-t1013"></span></div><h3>Палисандр</h3><div class="meta">Павловния, с текстурой</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pt" data-tone="dark" data-price="0"><div class="blinds wood-t1014 slat-50"></div><div class="swatches"><span class="swatch sw-t1014"></span></div><h3>Красно-коричневый</h3><div class="meta">Павловния, с текстурой</div><div class="price"></div></a>
+        <a href="product.html" class="card" data-mat="paulownia" data-g="pt" data-tone="dark" data-price="0"><div class="blinds wood-t1015 slat-50"></div><div class="swatches"><span class="swatch sw-t1015"></span></div><h3>Чёрный орех</h3><div class="meta">Павловния, с текстурой</div><div class="price"></div></a>
       </div>
     </div>
   </div>
@@ -104,11 +135,33 @@
 <section class="section" id="others" style="padding-bottom:0">
   <div class="container">
     <div class="section-head reveal"><div><span class="eyebrow">Ещё у нас</span><h2>Другие изделия</h2><p class="muted">Посчитаем по вашим размерам: оставьте телефон, и менеджер перезвонит.</p></div></div>
+    <h3 class="others-h">Алюминиевые и ПВХ</h3><p class="muted others-sub">Не боятся влаги: для кухни, ванной, балкона и офиса</p>
     <div class="others">
-      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img" data-photo="other-roller.jpg" data-alt="Рулонные шторы"></div><b>Рулонные шторы</b><span>Мини, кассетные, блэкаут</span></a>
-      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img" data-photo="detail-3.jpg" data-alt="День-ночь"></div><b>День-ночь</b><span>Зебра с регулировкой света</span></a>
-      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img" data-photo="other-pleated.jpg" data-alt="Плиссе"></div><b>Плиссе</b><span>Для любых форм окон</span></a>
-      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img" data-photo="other-vertical.jpg" data-alt="Вертикальные"></div><b>Вертикальные</b><span>Для больших проёмов</span></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-d1015 slat-25 no-photo" aria-hidden="true"></div><b>Алюминиевые жалюзи, Z-профиль</b><span>Плотное закрытие, влагостойкие</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-dl1001 slat-25 no-photo" aria-hidden="true"></div><b>Алюминиевые жалюзи без сверления</b><span>C-профиль, крепление на створку, цепочка</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-d1011 slat-25 no-photo" aria-hidden="true"></div><b>Алюминиевые жалюзи, L-профиль</b><span>Ламели заходят друг на друга, не видно с улицы</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-d1014 slat-25 no-photo" aria-hidden="true"></div><b>Алюминиевые жалюзи «4 в 1»</b><span>Изогнутая ламель, управление цепочкой</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-t3011 slat-25 no-photo" aria-hidden="true"></div><b>ПВХ-жалюзи</b><span>Не боятся воды и жира, легко моются</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-dl1002 slat-25 no-photo" aria-hidden="true"></div><b>ПВХ-жалюзи, L-профиль</b><span>Можно с электроприводом</span><em class="other-cta">Рассчитать по размерам →</em></a>
+    </div>
+    <h3 class="others-h">Тканевые</h3><p class="muted others-sub">Мягкий рассеянный свет и уют</p>
+    <div class="others">
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-t3012 slat-25 no-photo" aria-hidden="true"></div><b>Тканевые горизонтальные жалюзи</b><span>Ламели из ткани, не мнутся</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img" data-photo="detail-3.jpg" data-alt="Зебра (день-ночь)"></div><b>Зебра (день-ночь)</b><span>Полосы ткани и вуали, свет регулируется</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-d2011 slat-25 no-photo" aria-hidden="true"></div><b>Шангри-ла</b><span>Мягкие ламели между двумя слоями вуали</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img" data-photo="other-roller.jpg" data-alt="Рулонные шторы из хлопка и льна"></div><b>Рулонные шторы из хлопка и льна</b><span>Блэкаут, ручное, электро- и умное управление</span><em class="other-cta">Рассчитать по размерам →</em></a>
+    </div>
+    <h3 class="others-h">Римские шторы</h3><p class="muted others-sub">Складываются мягкими складками</p>
+    <div class="others">
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-t3013 slat-25 no-photo" aria-hidden="true"></div><b>Римские шторы из металлизированной ткани</b><span>Современный вид, полное затемнение</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-t3012 slat-25 no-photo" aria-hidden="true"></div><b>Двойные римские шторы</b><span>Плотная ткань и вуаль в одной шторе</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-t5011 slat-25 no-photo" aria-hidden="true"></div><b>Римские шторы блэкаут с узором</b><span>Плотная ткань, для спальни и детской</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-d1001 slat-25 no-photo" aria-hidden="true"></div><b>Льняные римские шторы</b><span>Натуральный лён, мягкий свет</span><em class="other-cta">Рассчитать по размерам →</em></a>
+    </div>
+    <h3 class="others-h">Натуральные материалы</h3><p class="muted others-sub">Природная фактура для эко-интерьера</p>
+    <div class="others">
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-t5062 slat-25 no-photo" aria-hidden="true"></div><b>Рулонные шторы из рами</b><span>Плетение из волокон рами, тёплый свет</span><em class="other-cta">Рассчитать по размерам →</em></a>
+      <a href="#" data-modal="consult" class="other reveal"><div class="blinds other-img wood-dl1003 slat-25 no-photo" aria-hidden="true"></div><b>Бамбуковые шторы</b><span>Тонкие бамбуковые планки</span><em class="other-cta">Рассчитать по размерам →</em></a>
     </div>
   </div>
 </section>
@@ -117,7 +170,7 @@
   <div class="container">
     <div class="cols">
       <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="Lignora" width="158" height="26"></div><p>Деревянные жалюзи и шторы по вашим размерам.</p></div>
-      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html#others">Рулонные шторы</a><a href="catalog.html#others">Плиссе</a><a href="catalog.html#others">Вертикальные</a></div>
+      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html#others">Алюминиевые и ПВХ</a><a href="catalog.html#others">Тканевые и рулонные</a><a href="catalog.html#others">Римские шторы</a></div>
       <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
     </div>
@@ -126,6 +179,7 @@
 </footer>
 
 <div class="mobile-bar"><a href="tel:+70000000000" class="mb-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Позвонить</span></a><a href="#" class="mb-item" data-wa><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><span>WhatsApp</span></a><a href="#" class="mb-item" data-tg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span>Telegram</span></a><a href="measure.html" class="mb-item mb-accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg><span>Замер</span></a></div>
+<script src="assets/woods.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

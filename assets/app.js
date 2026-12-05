@@ -1,7 +1,7 @@
 // Примерные ставки. Заменить на прайс поставщика.
 const RATES = {
   slat: { 25: 4700, 35: 5300, 50: 6000 },          // ₽ за м²
-  color: { natural: 0, oak: 0, honey: 0, walnut: 0.05, white: 0.1, graphite: 0.1 },
+  color: {},                                       // наценка за цвет, доля. У поставщика все цвета по одной цене
   ladder: { cord: 0, tape: 0.15 },                 // тесьма +15%
   control: { cord: 0, wand: 600, motor: 12300, alice: 18800 },    // ₽ за изделие
   minArea: 0.6,                                    // м², меньше считаем как 0,6
@@ -13,7 +13,10 @@ const RATES = {
 const BRAND = 'Lignora'; // рабочее название, меняется здесь и в build (layout.py)
 const CONTACT = { phone: '+70000000000', wa: '70000000000', tg: 'lamel_shop' };
 
-const COLOR_NAMES = { natural: 'Натуральный', oak: 'Светлый дуб', honey: 'Мёд', walnut: 'Орех', white: 'Белёный', graphite: 'Графит' };
+// Цвета дерева: список в assets/woods.js (собирается из build/woods.py)
+const COLOR_NAMES = Object.fromEntries(WOODS.map(w => [w.id, w.name]));
+const WOOD_INFO = Object.fromEntries(WOODS.map(w => [w.id, `${w.mat}, ${w.fin}`]));
+const normColor = c => WOOD_LEGACY[c] || (COLOR_NAMES[c] ? c : WOOD_DEFAULT);
 const SLAT_NAMES = { 25: '25 мм', 35: '35 мм', 50: '50 мм' };
 const CONTROL_NAMES = { cord: 'шнур', wand: 'трость', motor: 'электропривод', alice: 'электропривод + Алиса' };
 const MOUNT_NAMES = { opening: 'в проём', sash: 'на створку', wall: 'на стену', ceiling: 'на потолок' };
@@ -35,7 +38,7 @@ function toast(text) {
   t._h = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-function getCart() { return (store('cart') || []).filter(i => i && i.w && i.h); }
+function getCart() { return (store('cart') || []).filter(i => i && i.w && i.h).map(i => ({ ...i, color: normColor(i.color) })); }
 function updateCartCount() {
   const n = getCart().reduce((s, i) => s + (i.qty || 1), 0);
   document.querySelectorAll('.cart-count').forEach(el => { el.textContent = n; el.style.display = n ? 'flex' : 'none'; });
@@ -50,7 +53,7 @@ function unitPrice(o) {
   return { area, base, extras, control, one: base + extras + control };
 }
 function describe(o) {
-  return `${o.w}×${o.h} см, ${COLOR_NAMES[o.color]}, ламель ${SLAT_NAMES[o.slat]}, ${o.ladder === 'tape' ? 'тесьма' : 'шнур'}, управление: ${CONTROL_NAMES[o.control] || 'шнур'}`;
+  return `${o.w}×${o.h} см, ${COLOR_NAMES[o.color]} (${WOOD_INFO[o.color]}), ламель ${SLAT_NAMES[o.slat]}, ${o.ladder === 'tape' ? 'тесьма' : 'шнур'}, управление: ${CONTROL_NAMES[o.control] || 'шнур'}`;
 }
 function productUrl(o) {
   const q = new URLSearchParams({ color: o.color, slat: o.slat, ladder: o.ladder });
@@ -70,7 +73,7 @@ function initContacts() {
 function readParams() {
   const p = new URLSearchParams(location.search);
   const o = {};
-  if (COLOR_NAMES[p.get('color')]) o.color = p.get('color');
+  if (p.get('color')) o.color = normColor(p.get('color'));
   if (SLAT_NAMES[p.get('slat')]) o.slat = p.get('slat');
   if (['cord', 'tape'].includes(p.get('ladder'))) o.ladder = p.get('ladder');
   if (CONTROL_NAMES[p.get('control')]) o.control = p.get('control');
@@ -95,7 +98,7 @@ function setProductTitle(st) {
   const name = `Деревянные жалюзи «${COLOR_NAMES[st.color]}»`;
   t.textContent = name;
   const c = document.querySelector('[data-crumb]');
-  if (c) c.textContent = `${COLOR_NAMES[st.color]}, ${st.ladder === 'tape' ? 'тесьма' : 'шнур'}, ${SLAT_NAMES[st.slat]}`;
+  if (c) c.textContent = `${COLOR_NAMES[st.color]}, ${WOOD_INFO[st.color]}, ${st.ladder === 'tape' ? 'тесьма' : 'шнур'}, ${SLAT_NAMES[st.slat]}`;
   const box = document.getElementById('calc-box');
   if (box) box.dataset.name = name;
   document.title = `${name} — цена по размерам | ${BRAND}`;
@@ -103,7 +106,7 @@ function setProductTitle(st) {
 
 function initCalc(root) {
   if (document.querySelector('[data-title]')) applyParams(root);
-  const state = { slat: '50', color: 'natural', ladder: 'cord', control: 'cord', side: 'left', install: false, mount: 'opening' };
+  const state = { slat: '50', color: WOOD_DEFAULT, ladder: 'cord', control: 'cord', side: 'left', install: false, mount: 'opening' };
   const w = root.querySelector('[name=width]');
   const h = root.querySelector('[name=height]');
   const qty = root.querySelector('[name=qty]');
@@ -151,7 +154,7 @@ function initCalc(root) {
     });
     document.querySelectorAll('[data-thumb=color]').forEach(t => { t.className = t.className.replace(/wood-\w+/g, '').trim() + ` wood-${state.color}`; photoForColor(t, state.color, 0); });
     const nameEl = root.querySelector('[data-color-name]');
-    if (nameEl) nameEl.textContent = COLOR_NAMES[state.color];
+    if (nameEl) nameEl.textContent = `${COLOR_NAMES[state.color]} · ${WOOD_INFO[state.color]}`;
     if (root.id === 'calc-box') setProductTitle(state);
     const sumEls = [...root.querySelectorAll('[data-sum]'), ...document.querySelectorAll('[data-sum-mirror]')];
     const bd = root.querySelector('[data-breakdown]');
@@ -203,7 +206,7 @@ function initCalc(root) {
 function initCards() {
   document.querySelectorAll('a.card[href^="product.html"]').forEach(card => {
     const b = card.querySelector('.blinds'); if (!b) return;
-    const color = (b.className.match(/wood-(\w+)/) || [])[1] || 'natural';
+    const color = normColor((b.className.match(/wood-(\w+)/) || [])[1]);
     const slat = (b.className.match(/slat-(\d+)/) || [])[1] || '50';
     const ladder = b.querySelector('.tape') ? 'tape' : 'cord';
     const o = { color, slat, ladder, control: 'cord', ...RATES.ref };
@@ -212,17 +215,16 @@ function initCards() {
     if (card.dataset.price) card.dataset.price = price;
     const pr = card.querySelector('.price');
     if (pr) pr.innerHTML = `от ${fmt(price)} <small>/ окно 100×150</small>`;
+    const h = card.querySelector('h3'); if (h) h.textContent = COLOR_NAMES[color] + (ladder === 'tape' ? ', тесьма' : '');
+    const m = card.querySelector('.meta'); if (m) m.textContent = WOOD_INFO[color][0].toUpperCase() + WOOD_INFO[color].slice(1);
   });
 }
 
 
 /* ===== Фото ===== */
 const IMG = 'assets/img/';
-// Один чистый снимок ламелей на каждый цвет (assets/img/slat-*.jpg)
-const PHOTOS = {
-  natural: ['slat-natural.jpg'], oak: ['slat-oak.jpg'], honey: ['slat-honey.jpg'],
-  walnut: ['slat-walnut.jpg'], white: ['slat-white.jpg'], graphite: ['slat-graphite.jpg']
-};
+// Один снимок ламелей на каждый цвет (assets/img/slat-<id>.jpg)
+const PHOTOS = Object.fromEntries(WOODS.map(w => [w.id, [`slat-${w.id}.jpg`]]));
 const PHOTO_FILTER = {};
 const colorOf = el => (el.className.match(/wood-(\w+)/) || [])[1];
 function setPhoto(el, file, filter, alt) {
@@ -239,14 +241,16 @@ function setPhoto(el, file, filter, alt) {
   el.classList.add('has-photo');
 }
 function photoForColor(el, color, n) {
-  const list = PHOTOS[color] || PHOTOS.natural;
+  color = normColor(color);
+  const list = PHOTOS[color];
   setPhoto(el, list[(n || 0) % list.length], PHOTO_FILTER[color], 'Деревянные жалюзи, ' + (COLOR_NAMES[color] || '').toLowerCase());
 }
 function initPhotos() {
   const seen = {};
   document.querySelectorAll('.blinds').forEach(el => {
     if (el.dataset.photo) return setPhoto(el, el.dataset.photo, '', el.dataset.alt);
-    const c = colorOf(el) || 'natural';
+    if (el.classList.contains('no-photo')) return;
+    const c = normColor(colorOf(el));
     if (el.dataset.thumb === 'color' || el.hasAttribute('data-preview')) return photoForColor(el, c, 0);
     seen[c] = (seen[c] || 0) + 1;
     photoForColor(el, c, seen[c] - 1);

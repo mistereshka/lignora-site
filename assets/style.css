@@ -687,3 +687,15 @@ h1, h2 { overflow-wrap: break-word; }
 .measure-fig { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 24px; color: var(--ink); }
 .measure-fig svg { width: 100%; max-width: 360px; display: block; margin: 0 auto 12px; }
 .measure-fig figcaption { font-size: 15px; text-align: center; }
+
+/* Цвета дерева по группам */
+.wood-groups { display: grid; gap: 14px; }
+.wg-title { font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.color-pick.small { gap: 8px; }
+.color-pick.small .color-dot { width: 32px; height: 32px; }
+/* Другие изделия */
+.others-h { margin: 40px 0 4px; }
+.others-sub { margin: 0 0 18px; font-size: 15px; }
+.other-cta { font-style: normal; font-size: 14px; font-weight: 600; color: var(--wood); margin-top: 4px; }
+.other .other-cta { padding: 0 20px; margin-top: auto; }
+.others-h:first-of-type { margin-top: 8px; }
