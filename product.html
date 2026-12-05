@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=0f4c2551">
+<link rel="stylesheet" href="assets/style.css?v=d006439b">
 <link rel="stylesheet" href="assets/woods.css?v=7dc6b191">
 </head>
 <body class="has-mobile-bar">
@@ -46,7 +46,7 @@
 
 <div class="container">
   <div class="page-head" style="padding-bottom:0">
-    <div class="crumbs"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span data-crumb>Натуральный, шнур, 50 мм</span></div>
+    <div class="crumbs"><a href="catalog.html" class="crumbs-back">← Каталог</a><span class="crumbs-full"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span data-crumb>Натуральный, шнур, 50 мм</span></span></div>
   </div>
 
   <div class="product">
@@ -59,7 +59,7 @@
       </div>
     </div>
 
-    <div>
+    <div class="product-info">
       <h1 data-title>Деревянные жалюзи «Натуральный»</h1>
       <p class="sub">Натуральное дерево · изготовление 5 рабочих дней · гарантия 2 года</p>
 
@@ -70,9 +70,8 @@
         </div>
         <p style="font-size:14px;margin:-8px 0 20px"><a href="measure.html" class="text-link">Как правильно измерить окно →</a></p>
 
-        <div class="field" style="margin-bottom:20px"><label>Ширина ламели</label>
-          <div class="chips" data-opt="slat"><button class="chip active" data-val="50">50 мм</button></div>
-        </div>
+        <p class="spec-line">Ламель 50 мм · лестница: тесьма 25 мм</p>
+        <div hidden><div class="chips" data-opt="slat"><button class="chip active" data-val="50">50 мм</button></div><div class="chips" data-opt="ladder"><button class="chip active" data-val="tape">Тесьма 25 мм</button></div></div>
         <div class="field" style="margin-bottom:20px"><label>Цвет: <span class="hint" data-color-name>Натуральный</span></label>
 <div class="wood-groups" data-opt="color">
 <div class="blinds color-follow wood-d1001 slat-50" data-thumb="color" data-alt="Выбранный цвет" aria-hidden="true"><span class="cf-name" data-color-follow-name></span></div>
@@ -82,9 +81,6 @@
 <div class="wood-group"><div class="wg-title">Павловния, с текстурой</div><div class="color-pick small"><button class="color-dot sw-t1011" data-val="t1011" title="Груша" aria-label="Груша, павловния с текстурой"></button><button class="color-dot sw-t1012" data-val="t1012" title="Тёмный орех" aria-label="Тёмный орех, павловния с текстурой"></button><button class="color-dot sw-t1013" data-val="t1013" title="Палисандр" aria-label="Палисандр, павловния с текстурой"></button><button class="color-dot sw-t1014" data-val="t1014" title="Красно-коричневый" aria-label="Красно-коричневый, павловния с текстурой"></button><button class="color-dot sw-t1015" data-val="t1015" title="Чёрный орех" aria-label="Чёрный орех, павловния с текстурой"></button></div></div>
 </div>
 </div>
-        <div class="field" style="margin-bottom:20px"><label>Лестница</label>
-          <div class="chips" data-opt="ladder"><button class="chip active" data-val="tape">Тесьма 25 мм</button></div>
-        </div>
         <div class="field" style="margin-bottom:20px"><label>Управление</label>
           <div class="chips" data-opt="control"><button class="chip active" data-val="cord">Шнур</button><button class="chip" data-val="wand">Трость</button><button class="chip" data-val="motor">Электропривод</button><button class="chip" data-val="alice">Электропривод + Алиса</button></div>
         </div>
@@ -171,6 +167,6 @@
 
 <div class="mobile-bar mobile-bar-calc"><div class="mb-sum"><span>Итого</span><b data-sum-mirror>—</b></div><button class="btn btn-primary" data-add-mirror>В корзину</button></div>
 <script src="assets/woods.js?v=3c224821"></script>
-<script src="assets/app.js?v=3944d3f1"></script>
+<script src="assets/app.js?v=4aa563e4"></script>
 </body>
 </html>
