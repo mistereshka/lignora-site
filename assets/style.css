@@ -591,7 +591,7 @@ h1, h2 { overflow-wrap: break-word; }
 .hero .shade { background: linear-gradient(90deg, rgba(28,22,16,.82) 0%, rgba(28,22,16,.55) 42%, rgba(28,22,16,.08) 78%); }
 @media (max-width: 720px) { .hero .shade { background: linear-gradient(0deg, rgba(28,22,16,.88) 0%, rgba(28,22,16,.55) 60%, rgba(28,22,16,.25) 100%); } }
 .other { padding: 0 0 20px; overflow: hidden; }
-.other .other-img { aspect-ratio: 16 / 10; border-radius: 0; margin-bottom: 14px; }
+.other .other-img { aspect-ratio: 4 / 5; border-radius: 0; margin-bottom: 14px; }
 .other b, .other span { padding: 0 20px; }
 .work .blinds { border-radius: 10px; }
 @media (max-width: 720px) { .hero .blinds > img.photo { object-position: 6% 40%; } }
@@ -704,5 +704,4 @@ h1, h2 { overflow-wrap: break-word; }
 .other .other-price small { font-weight: 500; color: var(--ink-2); }
 .calc-kind { margin-top: 24px; }
 [data-kind-pane][hidden] { display: none; }
-.blinds.other-main { aspect-ratio: 4 / 5; }
 .blinds.other-main img.photo { object-fit: cover; }
