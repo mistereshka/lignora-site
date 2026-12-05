@@ -20,6 +20,7 @@ const normColor = c => WOOD_LEGACY[c] || (COLOR_NAMES[c] ? c : WOOD_DEFAULT);
 const SLAT_NAMES = { 25: '25 мм', 35: '35 мм', 50: '50 мм' };  // 25 и 35 только для старых ссылок
 const CONTROL_NAMES = { cord: 'шнур', wand: 'трость', motor: 'электропривод', alice: 'электропривод + Алиса' };
 const MOUNT_NAMES = { opening: 'в проём', sash: 'на створку', wall: 'на стену', ceiling: 'на потолок' };
+const woodActive = () => { const p = document.querySelector('[data-kind-pane=wood]'); return !p || !p.hidden; };
 const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
 
 function store(key, val) {
@@ -112,7 +113,7 @@ function initCalc(root) {
   const qty = root.querySelector('[name=qty]');
   const mount = root.querySelector('[name=mount]');
   const preview = document.querySelectorAll('[data-preview]');
-  const addBtns = [...root.querySelectorAll('[data-add]'), ...document.querySelectorAll('[data-add-mirror]')];
+  const addBtns = [...root.querySelectorAll('[data-add]'), ...(woodActive() ? document.querySelectorAll('[data-add-mirror]') : [])];
 
   root.querySelectorAll('[data-opt]').forEach(group => {
     const act = group.querySelector('.active');
@@ -156,7 +157,8 @@ function initCalc(root) {
     const nameEl = root.querySelector('[data-color-name]');
     if (nameEl) nameEl.textContent = `${COLOR_NAMES[state.color]} · ${WOOD_INFO[state.color]}`;
     if (root.id === 'calc-box') setProductTitle(state);
-    const sumEls = [...root.querySelectorAll('[data-sum]'), ...document.querySelectorAll('[data-sum-mirror]')];
+    const sumEls = [...root.querySelectorAll('[data-sum]'), ...(woodActive() ? document.querySelectorAll('[data-sum-mirror]') : [])];
+    if (woodActive()) document.querySelectorAll('[data-add-mirror]').forEach(b => (b.disabled = false));
     const bd = root.querySelector('[data-breakdown]');
 
     if (wv === null || hv === null || q === null) {
@@ -188,7 +190,7 @@ function initCalc(root) {
   root._summary = () => root._last ? `${describe(root._last)}, ${root._last.qty} шт. · ${fmt(root._last.total)}` : '';
 
   root.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => add()));
-  document.querySelectorAll('[data-add-mirror]').forEach(btn => btn.addEventListener('click', () => add()));
+  document.querySelectorAll('[data-add-mirror]').forEach(btn => btn.addEventListener('click', () => { if (woodActive()) add(); }));
   function add() {
     render();
     if (!root._last) return toast('Проверьте размеры');
@@ -258,6 +260,8 @@ function initOther() {
   const show = k => {
     tabs.forEach(t => t.classList.toggle('active', t.dataset.kind === k));
     panes.forEach(p => (p.hidden = p.dataset.kindPane !== k));
+    const wi = document.querySelector(`[data-kind-pane=${k}] [name=width]`);
+    if (wi) wi.dispatchEvent(new Event('input', { bubbles: true }));
   };
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.kind)));
   if (!root) return;
@@ -298,12 +302,14 @@ function initOther() {
   function render() {
     const wv = num(w, RATES.limits.w), hv = num(h, RATES.limits.h), q = num(qty, RATES.limits.qty);
     const sum = root.querySelector('[data-other-sum]'), bd = root.querySelector('[data-other-breakdown]'), add = root.querySelector('[data-other-add]');
-    if (wv === null || hv === null || q === null) { last = null; sum.textContent = '—'; bd.innerHTML = ''; add.disabled = true; return; }
-    add.disabled = false;
+    const mine = !woodActive();
+    const mirrors = mine ? document.querySelectorAll('[data-sum-mirror]') : [], mAdd = mine ? document.querySelectorAll('[data-add-mirror]') : [];
+    if (wv === null || hv === null || q === null) { last = null; sum.textContent = '—'; bd.innerHTML = ''; add.disabled = true; mirrors.forEach(m => (m.textContent = '—')); mAdd.forEach(b => (b.disabled = true)); return; }
+    add.disabled = false; mAdd.forEach(b => (b.disabled = false));
     const o = { pid: st.pid, w: wv, h: hv, colorName: st.color, control: st.control };
     const u = otherPrice(o);
     const small = (wv / 100) * (hv / 100) < RATES.minArea;
-    sum.textContent = fmt(u.one * q);
+    sum.textContent = fmt(u.one * q); mirrors.forEach(m => (m.textContent = fmt(u.one * q)));
     bd.innerHTML = `<div><span>Изделие ${wv}×${hv} см${small ? ' <em>(считаем от 0,6 м²)</em>' : `, ${u.area.toFixed(2).replace('.', ',')} м²`}</span><span>${fmt(u.base)}</span></div>
       ${u.control ? `<div><span>Управление</span><span>${fmt(u.control)}</span></div>` : ''}
       ${q > 1 ? `<div><span>Цена за штуку</span><span>${fmt(u.one)} × ${q}</span></div>` : ''}`;
@@ -311,10 +317,12 @@ function initOther() {
     root.querySelector('[data-other-wa]').href = waLink(`Здравствуйте. Мой расчёт на сайте: ${otherDescribe(o)}, ${q} шт. Итого ${fmt(last.total)}.`);
   }
   [w, h, qty].forEach(i => i.addEventListener('input', render));
-  root.querySelector('[data-other-add]').addEventListener('click', () => {
+  const addOther = () => {
     render(); if (!last) return toast('Проверьте размеры');
     const cart = getCart(); cart.push(last); store('cart', cart); updateCartCount(); toast('Добавлено в корзину');
-  });
+  };
+  root.querySelector('[data-other-add]').addEventListener('click', addOther);
+  document.querySelectorAll('[data-add-mirror]').forEach(b => b.addEventListener('click', () => { if (!woodActive()) addOther(); }));
   setup();
 }
 
