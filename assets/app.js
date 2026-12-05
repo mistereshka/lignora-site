@@ -1,8 +1,8 @@
 // Примерные ставки. Заменить на прайс поставщика.
 const RATES = {
-  slat: { 25: 4700, 35: 5300, 50: 6000 },          // ₽ за м²
+  slat: { 50: 6000 },                              // ₽ за м². У поставщика ламель 50 мм
   color: {},                                       // наценка за цвет, доля. У поставщика все цвета по одной цене
-  ladder: { cord: 0, tape: 0.15 },                 // тесьма +15%
+  ladder: { cord: 0, tape: 0 },                    // тесьма 25 мм входит в цену
   control: { cord: 0, wand: 600, motor: 12300, alice: 18800 },    // ₽ за изделие
   minArea: 0.6,                                    // м², меньше считаем как 0,6
   install: 0,                                       // ₽ за изделие
@@ -17,7 +17,7 @@ const CONTACT = { phone: '+70000000000', wa: '70000000000', tg: 'lamel_shop' };
 const COLOR_NAMES = Object.fromEntries(WOODS.map(w => [w.id, w.name]));
 const WOOD_INFO = Object.fromEntries(WOODS.map(w => [w.id, `${w.mat}, ${w.fin}`]));
 const normColor = c => WOOD_LEGACY[c] || (COLOR_NAMES[c] ? c : WOOD_DEFAULT);
-const SLAT_NAMES = { 25: '25 мм', 35: '35 мм', 50: '50 мм' };
+const SLAT_NAMES = { 25: '25 мм', 35: '35 мм', 50: '50 мм' };  // 25 и 35 только для старых ссылок
 const CONTROL_NAMES = { cord: 'шнур', wand: 'трость', motor: 'электропривод', alice: 'электропривод + Алиса' };
 const MOUNT_NAMES = { opening: 'в проём', sash: 'на створку', wall: 'на стену', ceiling: 'на потолок' };
 const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
@@ -74,7 +74,7 @@ function readParams() {
   const p = new URLSearchParams(location.search);
   const o = {};
   if (p.get('color')) o.color = normColor(p.get('color'));
-  if (SLAT_NAMES[p.get('slat')]) o.slat = p.get('slat');
+  if (RATES.slat[p.get('slat')]) o.slat = p.get('slat');
   if (['cord', 'tape'].includes(p.get('ladder'))) o.ladder = p.get('ladder');
   if (CONTROL_NAMES[p.get('control')]) o.control = p.get('control');
   const w = parseInt(p.get('w')), h = parseInt(p.get('h'));
@@ -106,7 +106,7 @@ function setProductTitle(st) {
 
 function initCalc(root) {
   if (document.querySelector('[data-title]')) applyParams(root);
-  const state = { slat: '50', color: WOOD_DEFAULT, ladder: 'cord', control: 'cord', side: 'left', install: false, mount: 'opening' };
+  const state = { slat: '50', color: WOOD_DEFAULT, ladder: 'tape', control: 'cord', side: 'left', install: false, mount: 'opening' };
   const w = root.querySelector('[name=width]');
   const h = root.querySelector('[name=height]');
   const qty = root.querySelector('[name=qty]');
@@ -208,14 +208,14 @@ function initCards() {
     const b = card.querySelector('.blinds'); if (!b) return;
     const color = normColor((b.className.match(/wood-(\w+)/) || [])[1]);
     const slat = (b.className.match(/slat-(\d+)/) || [])[1] || '50';
-    const ladder = b.querySelector('.tape') ? 'tape' : 'cord';
+    const ladder = 'tape';
     const o = { color, slat, ladder, control: 'cord', ...RATES.ref };
     const price = Math.round(unitPrice(o).one);
     card.href = productUrl({ color, slat, ladder });
     if (card.dataset.price) card.dataset.price = price;
     const pr = card.querySelector('.price');
     if (pr) pr.innerHTML = `от ${fmt(price)} <small>/ окно 100×150</small>`;
-    const h = card.querySelector('h3'); if (h) h.textContent = COLOR_NAMES[color] + (ladder === 'tape' ? ', тесьма' : '');
+    const h = card.querySelector('h3'); if (h) h.textContent = COLOR_NAMES[color];
     const m = card.querySelector('.meta'); if (m) m.textContent = WOOD_INFO[color][0].toUpperCase() + WOOD_INFO[color].slice(1);
   });
 }
