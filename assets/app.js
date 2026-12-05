@@ -38,7 +38,7 @@ function toast(text) {
   t._h = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-function getCart() { return (store('cart') || []).filter(i => i && i.w && i.h).map(i => ({ ...i, color: normColor(i.color) })); }
+function getCart() { return (store('cart') || []).filter(i => i && i.w && i.h).map(i => i.pid ? i : ({ ...i, color: normColor(i.color) })); }
 function updateCartCount() {
   const n = getCart().reduce((s, i) => s + (i.qty || 1), 0);
   document.querySelectorAll('.cart-count').forEach(el => { el.textContent = n; el.style.display = n ? 'flex' : 'none'; });
@@ -220,6 +220,97 @@ function initCards() {
   });
 }
 
+
+/* ===== Другие изделия (assets/woods.js: OTHERS) ===== */
+const OTHER_BY_ID = Object.fromEntries(OTHERS.map(p => [p.id, p]));
+const OTHER_CONTROL = { cord: 'ручное', motor: 'электропривод', alice: 'электропривод + Алиса' };
+function otherPrice(o) {
+  const p = OTHER_BY_ID[o.pid];
+  const area = Math.max((o.w / 100) * (o.h / 100), RATES.minArea);
+  const base = area * p.rate;
+  const control = RATES.control[o.control] || 0;
+  return { area, base, control, one: base + control };
+}
+function otherDescribe(o) {
+  const p = OTHER_BY_ID[o.pid];
+  return `${p.name}, ${o.w}×${o.h} см${o.colorName ? ', цвет: ' + o.colorName : ''}, управление: ${OTHER_CONTROL[o.control] || 'ручное'}`;
+}
+function otherImg(p, cls) {
+  return p.photo ? `<div class="blinds ${cls}" data-photo="${p.photo}" data-alt="${p.name}"></div>` : `<div class="blinds ${cls} wood-${p.wood} slat-25"></div>`;
+}
+function otherCartLine(i, n) {
+  const p = OTHER_BY_ID[i.pid] || { name: i.name };
+  return `
+      <div class="cart-item">
+        <a href="calculator.html?p=${i.pid}" class="blinds ${p.photo ? '' : 'wood-' + p.wood + ' slat-25'}" ${p.photo ? `data-photo="${p.photo}"` : ''} aria-label="Открыть расчёт"></a>
+        <div><h3>${p.name}</h3>
+          <div class="opts">${i.w}×${i.h} см${i.colorName ? ' · ' + i.colorName : ''} · управление: ${OTHER_CONTROL[i.control] || 'ручное'}</div>
+          <div class="qty" role="group" aria-label="Количество">
+            <button type="button" data-q="-1" data-i="${n}" aria-label="Меньше" ${i.qty <= 1 ? 'disabled' : ''}>−</button><span>${i.qty} шт.</span><button type="button" data-q="1" data-i="${n}" aria-label="Больше">+</button>
+          </div></div>
+        <div class="right"><div class="sum">${fmt(i.one * i.qty)}</div><div class="per">${fmt(i.one)} / шт.</div><button type="button" class="link remove" data-remove="${n}">Удалить</button></div>
+      </div>`;
+}
+function initOther() {
+  const root = document.querySelector('[data-other-calc]');
+  const tabs = document.querySelectorAll('[data-kind]');
+  const panes = document.querySelectorAll('[data-kind-pane]');
+  const show = k => {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.kind === k));
+    panes.forEach(p => (p.hidden = p.dataset.kindPane !== k));
+  };
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.kind)));
+  if (!root) return;
+  const sel = root.querySelector('[name=product]'), w = root.querySelector('[name=width]'), h = root.querySelector('[name=height]'), qty = root.querySelector('[name=qty]');
+  const colorsEl = root.querySelector('[data-other-colors]'), ctrlEl = root.querySelector('[data-other-control]');
+  const preview = document.querySelector('[data-other-preview]');
+  const st = { color: '', control: 'cord' };
+  const pid = new URLSearchParams(location.search).get('p');
+  if (pid && OTHER_BY_ID[pid]) { sel.value = pid; show('other'); }
+  const chips = (el, items, cur, key) => {
+    el.innerHTML = items.map(([v, t]) => `<button type="button" class="chip${v === cur ? ' active' : ''}" data-val="${v}">${t}</button>`).join('');
+    el.onclick = e => { const b = e.target.closest('[data-val]'); if (!b) return; st[key] = b.dataset.val; el.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b)); render(); };
+  };
+  function setup() {
+    const p = OTHER_BY_ID[sel.value];
+    st.color = p.colors[0] || '';
+    if (!p.motor) st.control = 'cord';
+    chips(colorsEl, p.colors.map(c => [c, c]), st.color, 'color');
+    root.querySelector('[data-other-colors-wrap]').hidden = !p.colors.length;
+    const ctr = [['cord', 'Ручное']].concat(p.motor ? [['motor', 'Электропривод'], ['alice', 'Электропривод + Алиса']] : []);
+    chips(ctrlEl, ctr, st.control, 'control');
+    root.querySelector('[data-other-rate]').textContent = `${fmt(p.rate)} за м²` + (p.colors.length ? '' : ' · цвет подберём вместе с вами в мессенджере');
+    preview.className = 'blinds main other-main' + (p.photo ? '' : ` wood-${p.wood} slat-25`);
+    preview.querySelectorAll('img.photo').forEach(i => i.remove()); preview.classList.remove('has-photo', 'loaded');
+    if (p.photo) { setPhoto(preview, p.photo, '', p.name); preview.classList.add('has-photo'); }
+    history.replaceState(null, '', `calculator.html?p=${p.id}`);
+    render();
+  }
+  const num = (el, [min, max]) => { const v = +el.value; const ok = Number.isInteger(v) && v >= min && v <= max; el.classList.toggle('error', !ok); el.nextElementSibling && (el.nextElementSibling.textContent = ok ? '' : `От ${min} до ${max}`); return ok ? v : null; };
+  let last = null;
+  function render() {
+    const wv = num(w, RATES.limits.w), hv = num(h, RATES.limits.h), q = num(qty, RATES.limits.qty);
+    const sum = root.querySelector('[data-other-sum]'), bd = root.querySelector('[data-other-breakdown]'), add = root.querySelector('[data-other-add]');
+    if (wv === null || hv === null || q === null) { last = null; sum.textContent = '—'; bd.innerHTML = ''; add.disabled = true; return; }
+    add.disabled = false;
+    const o = { pid: sel.value, w: wv, h: hv, colorName: st.color, control: st.control };
+    const u = otherPrice(o);
+    const small = (wv / 100) * (hv / 100) < RATES.minArea;
+    sum.textContent = fmt(u.one * q);
+    bd.innerHTML = `<div><span>Изделие ${wv}×${hv} см${small ? ' <em>(считаем от 0,6 м²)</em>' : `, ${u.area.toFixed(2).replace('.', ',')} м²`}</span><span>${fmt(u.base)}</span></div>
+      ${u.control ? `<div><span>Управление</span><span>${fmt(u.control)}</span></div>` : ''}
+      ${q > 1 ? `<div><span>Цена за штуку</span><span>${fmt(u.one)} × ${q}</span></div>` : ''}`;
+    last = { ...o, name: OTHER_BY_ID[o.pid].name, qty: q, one: u.one, total: u.one * q };
+    root.querySelector('[data-other-wa]').href = waLink(`Здравствуйте. Мой расчёт на сайте: ${otherDescribe(o)}, ${q} шт. Итого ${fmt(last.total)}.`);
+  }
+  sel.addEventListener('change', setup);
+  [w, h, qty].forEach(i => i.addEventListener('input', render));
+  root.querySelector('[data-other-add]').addEventListener('click', () => {
+    render(); if (!last) return toast('Проверьте размеры');
+    const cart = getCart(); cart.push(last); store('cart', cart); updateCartCount(); toast('Добавлено в корзину');
+  });
+  setup();
+}
 
 /* ===== Фото ===== */
 const IMG = 'assets/img/';
@@ -427,6 +518,7 @@ function initCart() {
     const withInstall = dl === 'install';
     list.innerHTML = cart.map((i, n) => {
       const line = i.one * i.qty + (withInstall && i.install ? RATES.install * i.qty : 0);
+      if (i.pid) return otherCartLine(i, n);
       return `
       <div class="cart-item">
         <a href="${productUrl(i)}" class="blinds wood-${i.color} slat-${i.slat}" aria-label="Открыть товар">${i.ladder === 'tape' ? '<span class="tape l"></span><span class="tape r"></span>' : ''}</a>
@@ -438,7 +530,8 @@ function initCart() {
         <div class="right"><div class="sum">${fmt(line)}</div><div class="per">${fmt(i.one)} / шт.</div><button type="button" class="link remove" data-remove="${n}">Удалить</button></div>
       </div>`;
     }).join('');
-    list.querySelectorAll('.blinds').forEach(b => photoForColor(b, colorOf(b), 0));
+    list.querySelectorAll('.blinds:not([data-photo])').forEach(b => photoForColor(b, colorOf(b), 0));
+    list.querySelectorAll('.blinds[data-photo]').forEach(b => setPhoto(b, b.dataset.photo));
     const goods = cart.reduce((s, i) => s + i.one * i.qty, 0);
     const inst = withInstall ? cart.reduce((s, i) => s + (i.install ? RATES.install * i.qty : 0), 0) : 0;
     const total = goods + inst;
@@ -517,6 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCards();
   initPhotos();
   document.querySelectorAll('[data-calc]').forEach(initCalc);
+  initOther();
   updateCartCount();
   setMinDates(document);
 

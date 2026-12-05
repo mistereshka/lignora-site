@@ -2,14 +2,45 @@ CALCULATOR = """<div class="container">
   <div class="page-head">
     <div class="crumbs"><a href="index.html">Главная</a> / Калькулятор</div>
     <h1 style="font-size:clamp(34px,4vw,52px)">Калькулятор цены</h1>
-    <p class="lead">Введите размеры окна и выберите параметры. Цена на экране и есть итог, без звонка менеджеру.</p>
+    <p class="lead">Выберите изделие, введите размеры окна и параметры. Цена на экране и есть итог, без звонка менеджеру.</p>
+    <div class="chips calc-kind" role="tablist"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>
   </div>
-  <div class="product" style="padding-top:0">
+  <div class="product" style="padding-top:0" data-kind-pane="wood">
     <div class="gallery">
       <div class="blinds main wood-natural slat-50" data-preview><span class="tape l"></span><span class="tape r"></span><span class="label">Пример цвета</span></div>
-      <p class="muted" style="font-size:15px;margin-top:16px">Пока в калькуляторе деревянные жалюзи. Рулонные шторы, плиссе и вертикальные жалюзи посчитает менеджер.</p>
     </div>
     <div>{calc}</div>
+  </div>
+  <div class="product" style="padding-top:0" data-kind-pane="other" hidden>
+    <div class="gallery">
+      <div class="blinds main other-main" data-other-preview></div>
+      <p class="muted" style="font-size:15px;margin-top:16px">Цена за м² примерная. Перед оплатой подтвердим её в мессенджере.</p>
+    </div>
+    <div>
+      <div class="calc" data-other-calc>
+        <div class="field" style="margin-bottom:20px"><label>Изделие</label>
+          <select class="select" name="product">{other_options}</select>
+          <div class="hint" data-other-rate style="margin-top:8px"></div>
+        </div>
+        <div class="calc-row">
+          <div class="field"><label>Ширина, см</label><input class="input" name="width" type="number" inputmode="numeric" value="100"><div class="err"></div></div>
+          <div class="field"><label>Высота, см</label><input class="input" name="height" type="number" inputmode="numeric" value="100"><div class="err"></div></div>
+        </div>
+        <div class="field" style="margin-bottom:20px" data-other-colors-wrap><label>Цвет</label>
+          <div class="chips" data-other-colors></div>
+        </div>
+        <div class="field" style="margin-bottom:20px"><label>Управление</label>
+          <div class="chips" data-other-control></div>
+        </div>
+        <div class="field" style="margin-bottom:8px"><label>Количество, шт.</label><input class="input" name="qty" type="number" inputmode="numeric" value="1" style="max-width:120px"><div class="err"></div></div>
+        <div class="breakdown" data-other-breakdown></div>
+        <div class="calc-total">
+          <div><div class="muted" style="font-size:14px">Итого</div><div class="sum" data-other-sum>—</div><div class="note">Изготовление 5 рабочих дней</div></div>
+          <button class="btn btn-primary" data-other-add>В корзину</button>
+        </div>
+        <div class="alt-actions"><a href="#" class="text-link" data-other-wa target="_blank" rel="noopener">Расчёт в WhatsApp</a></div>
+      </div>
+    </div>
   </div>
 </div>
 """

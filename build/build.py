@@ -24,6 +24,10 @@ css = ['/* Собирается из build/woods.py */']
 for g, i, c, n, h, t in WOODS:
     css.append(f'.wood-{i}{{--slat:{h};--slat-light:{_shade(h, 1.18)}}}.sw-{i}{{background:{h}}}')
 open(OUT + 'assets/woods.css', 'w', encoding='utf-8').write('\n'.join(css) + '\n')
+others_js = [dict(id=i, name=n, group=gt, photo=ph, wood=wd, rate=r, motor=mo, colors=cl)
+             for gt, _s, items in OTHERS for i, n, _d, ph, wd, r, mo, cl in items]
+with open(OUT + 'assets/woods.js', 'a', encoding='utf-8') as f:
+    f.write(f'const OTHERS = {json.dumps(others_js, ensure_ascii=False)};\n')
 
 ORDER = ['lm', 'ls', 'pm', 'pt']
 def color_picker():
@@ -63,17 +67,23 @@ def catalog_body(src):
                          f'<div class="blinds wood-{i} slat-50"></div><div class="swatches"><span class="swatch sw-{i}"></span></div>'
                          f'<h3>{nm}</h3><div class="meta">{m}, {f}</div><div class="price"></div></a>')
     others = ['<section class="section" id="others" style="padding-bottom:0">\n  <div class="container">',
-              '    <div class="section-head reveal"><div><span class="eyebrow">Ещё у нас</span><h2>Другие изделия</h2><p class="muted">Посчитаем по вашим размерам: оставьте телефон, и менеджер перезвонит.</p></div></div>']
+              '    <div class="section-head reveal"><div><span class="eyebrow">Ещё у нас</span><h2>Другие изделия</h2><p class="muted">Цена за 1 м². Точную сумму по вашим размерам покажет калькулятор.</p></div></div>']
     for title, sub, items in OTHERS:
         others.append(f'    <h3 class="others-h">{title}</h3><p class="muted others-sub">{sub}</p>\n    <div class="others">')
-        for name, desc, photo, wood in items:
+        for oid, name, desc, photo, wood, rate, motor, colors in items:
             img = (f'<div class="blinds other-img" data-photo="{photo}" data-alt="{name}"></div>' if photo
                    else f'<div class="blinds other-img wood-{wood} slat-25 no-photo" aria-hidden="true"></div>')
-            others.append(f'      <a href="#" data-modal="consult" class="other reveal">{img}<b>{name}</b><span>{desc}</span><em class="other-cta">Рассчитать по размерам →</em></a>')
+            others.append(f'      <a href="calculator.html?p={oid}" class="other reveal">{img}<b>{name}</b><span>{desc}</span><span class="other-price">от {format(rate, ",").replace(",", "\u00a0")} ₽ <small>/ м²</small></span><em class="other-cta">Рассчитать по размерам →</em></a>')
         others.append('    </div>')
     others.append('  </div>\n</section>')
     return (src.replace('%%NCOLORS%%', str(n)).replace('%%TABS%%', tabs).replace('%%FILTERS%%', filters)
                .replace('%%CARDS%%', '\n'.join(cards)).replace('%%OTHERS%%', '\n'.join(others)))
+
+def other_options():
+    out = []
+    for title, _s, items in OTHERS:
+        out.append(f'<optgroup label="{title}">' + ''.join(f'<option value="{i[0]}">{i[1]}</option>' for i in items) + '</optgroup>')
+    return ''.join(out)
 
 idx = rd('index.body.html')
 idx = idx.replace('<a href="#lead" class="btn btn-light">Вызвать замерщика</a>', '<a href="#" class="btn btn-light" data-modal="measure">Вызвать замерщика</a>')
@@ -107,7 +117,7 @@ pages = {
   'catalog.html': page(catalog_body(rd('catalog.body.html')), 'Каталог жалюзи и штор | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые, тканевые, римские и рулонные шторы по вашим размерам.', 'catalog'),
   'product.html': page(prod, 'Деревянные жалюзи «Натуральный» — цена по размерам | Ламель', 'Рассчитайте точную цену деревянных жалюзи по вашим размерам.', 'catalog',
                        mobile=MOBILE_CALC),
-  'calculator.html': page(fix_colors(CALCULATOR).replace('{calc}', calc), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
+  'calculator.html': page(fix_colors(CALCULATOR).replace('{calc}', calc).replace('{other_options}', other_options()), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
                        mobile=MOBILE_CALC),
   'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа деревянных жалюзи.'),
   'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки изготовления, доставка, установка, способы оплаты и гарантия.', 'delivery'),

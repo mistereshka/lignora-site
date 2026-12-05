@@ -699,3 +699,10 @@ h1, h2 { overflow-wrap: break-word; }
 .other-cta { font-style: normal; font-size: 14px; font-weight: 600; color: var(--wood); margin-top: 4px; }
 .other .other-cta { padding: 0 20px; margin-top: auto; }
 .others-h:first-of-type { margin-top: 8px; }
+/* Другие изделия: цена в карточке и калькулятор */
+.other .other-price { color: var(--ink); font-weight: 700; font-size: 16px; margin-top: 4px; }
+.other .other-price small { font-weight: 500; color: var(--ink-2); }
+.calc-kind { margin-top: 24px; }
+[data-kind-pane][hidden] { display: none; }
+.blinds.other-main { aspect-ratio: 4 / 5; }
+.blinds.other-main img.photo { object-fit: cover; }
