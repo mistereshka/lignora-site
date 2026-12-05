@@ -11,6 +11,9 @@ const RATES = {
 // Контакты: заменить на настоящие
 const BRAND = 'Lignora'; // рабочее название, меняется здесь и в build (layout.py)
 const CONTACT = { phone: '+70000000000', wa: '70000000000', tg: 'lamel_shop' };
+// Куда уходят заказы и заявки: адрес Cloudflare Worker (worker/telegram-worker.js), он пересылает их в Telegram.
+// Пока пусто, вместо отправки покупателю открывается WhatsApp с готовым текстом заказа.
+const ORDER_ENDPOINT = '';
 
 // Цвета дерева: список в assets/woods.js (собирается из build/woods.py)
 const COLOR_NAMES = Object.fromEntries(WOODS.map(w => [w.id, w.name]));
@@ -61,6 +64,35 @@ function productUrl(o) {
   if (o.w) { q.set('w', o.w); q.set('h', o.h); }
   return 'product.html?' + q.toString();
 }
+
+/* ===== Отправка заказов и заявок ===== */
+function leadText(kind, f) {
+  const lines = [kind];
+  if (f.name) lines.push('Имя: ' + f.name);
+  if (f.phone) lines.push('Телефон: ' + f.phone);
+  if (f.email) lines.push('Почта: ' + f.email);
+  (f.extra || []).forEach(l => l && lines.push(l));
+  return lines.join('\n');
+}
+// { ok: true }, если заявка ушла. Без адреса открывает WhatsApp с тем же текстом (ok: false).
+// При ошибке сети ничего не открывает: вызывающий показывает ссылку url на WhatsApp.
+async function sendLead(kind, f, waWin) {
+  const text = leadText(kind, f);
+  if (ORDER_ENDPOINT) {
+    try {
+      const r = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind, text, page: location.pathname, hp: f.hp || '' }) });
+      if (r.ok) return { ok: true };
+    } catch (e) { /* ниже запасной путь */ }
+  }
+  const url = waLink('Здравствуйте. ' + text);
+  if (!ORDER_ENDPOINT) { if (waWin && !waWin.closed) waWin.location = url; else window.open(url, '_blank', 'noopener'); }
+  return { ok: false, url };
+}
+const waFallback = url => `Не получилось отправить заявку. <a href="${url}" target="_blank" rel="noopener" class="text-link">Отправьте её в WhatsApp</a>, текст уже готов.`;
+// Окно для WhatsApp открываем сразу по клику, иначе браузер его заблокирует
+const preopenWa = () => ORDER_ENDPOINT ? null : window.open('about:blank', '_blank');
+const formVal = (form, n) => ((form.querySelector(`[name=${n}]`) || {}).value || '').trim();
 
 /* Ссылки на мессенджеры */
 function waLink(text) { return `https://wa.me/${CONTACT.wa}` + (text ? `?text=${encodeURIComponent(text)}` : ''); }
@@ -476,11 +508,19 @@ function openModal(kind, summary) {
       <button class="btn btn-primary btn-block">${m.btn}</button>
     </form></div>`;
   setMinDates(el);
-  el.querySelector('form').addEventListener('submit', e => {
+  el.querySelector('form').addEventListener('submit', async e => {
     e.preventDefault();
-    if (!validateForm(e.target)) return;
+    const f = e.target;
+    if (!validateForm(f)) return;
+    const w = preopenWa();
+    const btn = f.querySelector('button'); btn.disabled = true;
+    const res = await sendLead(m.title, { name: formVal(f, 'name'), phone: formVal(f, 'phone'),
+      extra: [formVal(f, 'windows') && 'Окон: ' + formVal(f, 'windows'), summary && 'Расчёт: ' + summary] }, w);
     el.querySelector('.modal-box').innerHTML = `<button type="button" class="modal-close" aria-label="Закрыть">×</button>
-      <div class="thanks" style="padding:16px 0"><div class="ico">✓</div><h3>Заявка принята</h3><p>Перезвоним в течение 15 минут в рабочее время.</p></div>`;
+      <div class="thanks" style="padding:16px 0">` + (res.ok
+        ? `<div class="ico">✓</div><h3>Заявка принята</h3><p>Перезвоним в течение 15 минут в рабочее время.</p></div>`
+        : ORDER_ENDPOINT ? `<h3>Заявка не ушла</h3><p>${waFallback(res.url)}</p></div>`
+        : `<div class="ico">✓</div><h3>Осталось отправить</h3><p>Мы открыли WhatsApp с текстом заявки. Нажмите там «Отправить».</p></div>`);
   });
   el.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -621,17 +661,32 @@ function initCart() {
     }
   });
   form.addEventListener('change', e => { if (e.target.name === 'dl' || e.target.name === 'pay') render(); });
-  form.addEventListener('submit', e => {
+  const DL_NAMES = { courier: 'курьером по городу', russia: 'по России', pickup: 'самовывоз' };
+  const PAY_NAMES = { card: 'картой или СБП по ссылке', pre: 'предоплата 50%', invoice: 'счёт для организации' };
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const err = document.querySelector('[data-form-error]');
-    if (!getCart().length) { err.textContent = 'Корзина пуста. Добавьте изделие, чтобы оформить заказ.'; return; }
+    const cart = getCart().map(norm);
+    if (!cart.length) { err.textContent = 'Корзина пуста. Добавьте изделие, чтобы оформить заказ.'; return; }
     if (!validateForm(form)) return;
     err.textContent = '';
+    const w = preopenWa();
+    const btn = form.querySelector('.summary .btn-primary'); btn.disabled = true;
     const num = 'Л-' + String(Date.now()).slice(-6);
+    const total = cart.reduce((s, i) => s + i.one * i.qty, 0);
+    const dl = val('dl') || 'courier', pay = val('pay') || 'card';
+    const items = cart.map((i, n) => `${n + 1}) ` + (i.pid ? otherDescribe(i) : `${i.name || 'Деревянные жалюзи'}: ${describe(i)}${i.mount ? ', крепление ' + (MOUNT_NAMES[i.mount] || '') : ''}${i.side ? ', сторона управления: ' + (i.side === 'right' ? 'справа' : 'слева') : ''}`) + ` — ${i.qty} шт. × ${fmt(i.one)}`);
+    const res = await sendLead(`Заказ ${num}`, { name: formVal(form, 'name'), phone: formVal(form, 'phone'), email: formVal(form, 'email'),
+      extra: [...items, `Итого: ${fmt(total)}`, 'Получение: ' + DL_NAMES[dl] + (dl !== 'pickup' && formVal(form, 'address') ? ', ' + formVal(form, 'address') : ''),
+        'Оплата: ' + PAY_NAMES[pay] + (pay === 'invoice' ? `, ${formVal(form, 'company')}, ИНН ${formVal(form, 'inn')}` : ''),
+        formVal(form, 'comment') && 'Комментарий: ' + formVal(form, 'comment')] }, w);
+    btn.disabled = false;
+    const sent = res.ok;
+    if (!sent && ORDER_ENDPOINT) { err.innerHTML = waFallback(res.url); return; }
     store('cart', []);
     updateCartCount();
-    document.querySelector('[data-cart-page]').innerHTML = `<div class="thanks"><div class="ico">✓</div><h1 style="font-size:44px;margin-bottom:12px">Спасибо за заказ</h1>
-      <p class="lead" style="margin:0 auto 12px">Номер заказа <b>${num}</b>. Менеджер позвонит в течение 15 минут, чтобы подтвердить детали.</p>
+    document.querySelector('[data-cart-page]').innerHTML = `<div class="thanks"><div class="ico">✓</div><h1 style="font-size:44px;margin-bottom:12px">${sent ? 'Спасибо за заказ' : 'Осталось отправить'}</h1>
+      <p class="lead" style="margin:0 auto 12px">${sent ? `Номер заказа <b>${num}</b>. Менеджер позвонит в течение 15 минут, чтобы подтвердить детали.` : `Мы открыли WhatsApp с текстом заказа <b>${num}</b>. Нажмите там «Отправить», и менеджер подтвердит детали.`}</p>
       <p class="muted" style="margin-bottom:32px">Изготовление 5 рабочих дней после подтверждения.</p><a href="index.html" class="btn btn-outline">На главную</a></div>`;
     window.scrollTo(0, 0);
   });
@@ -694,11 +749,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('form[data-lead]').forEach(f => {
     f.noValidate = true;
-    f.addEventListener('submit', e => {
+    f.addEventListener('submit', async e => {
       e.preventDefault();
       if (!validateForm(f)) return;
-      toast('Спасибо. Перезвоним в течение 15 минут.');
-      f.reset();
+      const w = preopenWa();
+      const res = await sendLead('Консультация', { name: formVal(f, 'name'), phone: formVal(f, 'phone') }, w);
+      if (res.ok) { toast('Спасибо. Перезвоним в течение 15 минут.'); f.reset(); }
+      else if (!ORDER_ENDPOINT) toast('Открыли WhatsApp с заявкой. Нажмите там «Отправить».');
+      else window.open(res.url, '_blank', 'noopener');
     });
   });
 
