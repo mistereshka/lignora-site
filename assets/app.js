@@ -5,7 +5,6 @@ const RATES = {
   ladder: { cord: 0, tape: 0 },                    // тесьма 25 мм входит в цену
   control: { cord: 0, wand: 600, motor: 12300, alice: 18800 },    // ₽ за изделие
   minArea: 0.6,                                    // м², меньше считаем как 0,6
-  install: 0,                                       // ₽ за изделие
   limits: { w: [30, 240], h: [40, 300], qty: [1, 50] },
   ref: { w: 100, h: 100 }                          // размер для «цены от» в карточках
 };
@@ -45,7 +44,7 @@ function updateCartCount() {
   document.querySelectorAll('.cart-count').forEach(el => { el.textContent = n; el.style.display = n ? 'flex' : 'none'; });
 }
 
-/* Цена одного изделия без монтажа */
+/* Цена одного изделия */
 function unitPrice(o) {
   const area = Math.max((o.w / 100) * (o.h / 100), RATES.minArea);
   const base = area * RATES.slat[o.slat];
@@ -107,7 +106,7 @@ function setProductTitle(st) {
 
 function initCalc(root) {
   if (document.querySelector('[data-title]')) applyParams(root);
-  const state = { slat: '50', color: WOOD_DEFAULT, ladder: 'tape', control: 'cord', side: 'left', install: false, mount: 'opening' };
+  const state = { slat: '50', color: WOOD_DEFAULT, ladder: 'tape', control: 'cord', side: 'left', mount: 'opening' };
   const w = root.querySelector('[name=width]');
   const h = root.querySelector('[name=height]');
   const qty = root.querySelector('[name=qty]');
@@ -128,8 +127,6 @@ function initCalc(root) {
       render();
     });
   });
-  const inst = root.querySelector('[name=install]');
-  if (inst) { state.install = inst.checked; inst.addEventListener('change', () => { state.install = inst.checked; render(); }); }
   if (mount) { state.mount = mount.value; mount.addEventListener('change', () => { state.mount = mount.value; render(); }); }
   [w, h, qty].forEach(el => el && el.addEventListener('input', render));
 
@@ -153,6 +150,7 @@ function initCalc(root) {
       p.querySelectorAll('.tape').forEach(t => (t.style.display = state.ladder === 'tape' ? '' : 'none'));
       photoForColor(p, state.color, 0);
     });
+    syncThumbs(state.color);
     document.querySelectorAll('[data-thumb=color]').forEach(t => { t.className = t.className.replace(/wood-\w+/g, '').trim() + ` wood-${state.color}`; photoForColor(t, state.color, 0); });
     const nameEl = root.querySelector('[data-color-name]');
     if (nameEl) nameEl.textContent = `${COLOR_NAMES[state.color]} · ${WOOD_INFO[state.color]}`;
@@ -172,8 +170,7 @@ function initCalc(root) {
     addBtns.forEach(b => (b.disabled = false));
     const o = { w: wv, h: hv, slat: state.slat, color: state.color, ladder: state.ladder, control: state.control };
     const u = unitPrice(o);
-    const install = state.install ? RATES.install * q : 0;
-    const total = u.one * q + install;
+    const total = u.one * q;
     sumEls.forEach(el => (el.textContent = fmt(total)));
     if (bd) {
       const small = (wv / 100) * (hv / 100) < RATES.minArea;
@@ -181,10 +178,9 @@ function initCalc(root) {
         <div><span>Изделие ${wv}×${hv} см${small ? ' <em>(считаем от 0,6 м²)</em>' : `, ${u.area.toFixed(2).replace('.', ',')} м²`}</span><span>${fmt(u.base)}</span></div>
         ${u.extras ? `<div><span>Цвет и тесьма</span><span>${fmt(u.extras)}</span></div>` : ''}
         ${u.control ? `<div><span>Управление</span><span>${fmt(u.control)}</span></div>` : ''}
-        ${q > 1 ? `<div><span>Цена за штуку</span><span>${fmt(u.one)} × ${q}</span></div>` : ''}
-        ${install ? `<div><span>Монтаж</span><span>${fmt(install)}</span></div>` : ''}`;
+        ${q > 1 ? `<div><span>Цена за штуку</span><span>${fmt(u.one)} × ${q}</span></div>` : ''}`;
     }
-    root._last = { ...o, side: state.side, mount: state.mount, qty: q, install: !!state.install, one: u.one, total };
+    root._last = { ...o, side: state.side, mount: state.mount, qty: q, one: u.one, total };
     root.querySelectorAll('[data-wa-calc]').forEach(a => (a.href = waLink(`Здравствуйте. Мой расчёт на сайте: деревянные жалюзи ${describe(o)}, ${q} шт. Итого ${fmt(total)}.`)));
     document.querySelectorAll('[data-detail]').forEach(a => (a.href = productUrl(o)));
   }
@@ -203,6 +199,18 @@ function initCalc(root) {
   }
   root.querySelectorAll('[data-oneclick]').forEach(btn => btn.addEventListener('click', () => openModal('oneclick', root._summary())));
   render();
+}
+
+/* Фото «на объекте» показываем только у того цвета, который на них снят */
+function syncThumbs(color) {
+  const box = document.querySelector('.thumbs'); if (!box) return;
+  let shown = 0;
+  box.querySelectorAll('.blinds').forEach(t => {
+    const off = !!t.dataset.for && t.dataset.for !== color;
+    t.hidden = off; if (!off) shown++;
+    if (off && t.classList.contains('active')) { t.classList.remove('active'); const c = box.querySelector('[data-thumb=color]'); if (c) c.classList.add('active'); }
+  });
+  box.hidden = shown < 2;
 }
 
 /* Карточки товаров: ссылка с параметрами и цена по формуле калькулятора */
@@ -559,7 +567,7 @@ function initCart() {
   // старые позиции без цены за штуку
   const norm = i => {
     i.qty = Math.min(RATES.limits.qty[1], Math.max(1, parseInt(i.qty) || 1));
-    if (!i.one) i.one = (i.total - (i.install ? RATES.install * i.qty : 0)) / i.qty;
+    if (!i.one) i.one = i.total / i.qty;
     return i;
   };
 
@@ -569,15 +577,14 @@ function initCart() {
     const emptyEl = document.querySelector('[data-cart-empty]');
     form.hidden = !cart.length; emptyEl.hidden = !!cart.length;
     const dl = val('dl') || 'courier', pay = val('pay') || 'card';
-    const withInstall = dl === 'install';
     list.innerHTML = cart.map((i, n) => {
-      const line = i.one * i.qty + (withInstall && i.install ? RATES.install * i.qty : 0);
+      const line = i.one * i.qty;
       if (i.pid) return otherCartLine(i, n);
       return `
       <div class="cart-item">
         <a href="${productUrl(i)}" class="blinds wood-${i.color} slat-${i.slat}" aria-label="Открыть товар">${i.ladder === 'tape' ? '<span class="tape l"></span><span class="tape r"></span>' : ''}</a>
         <div><h3>${i.name || 'Деревянные жалюзи'}${(i.name || '').includes(COLOR_NAMES[i.color]) ? '' : ' · ' + COLOR_NAMES[i.color]}</h3>
-          <div class="opts">${i.w}×${i.h} см · ламель ${SLAT_NAMES[i.slat]} · ${i.ladder === 'tape' ? 'тесьма' : 'шнур'} · управление: ${CONTROL_NAMES[i.control] || 'шнур'}${i.side ? (i.side === 'right' ? ', справа' : ', слева') : ''}${i.mount ? ' · крепление ' + (MOUNT_NAMES[i.mount] || '') : ''}</div>
+          <div class="opts">${WOOD_INFO[i.color] ? WOOD_INFO[i.color][0].toUpperCase() + WOOD_INFO[i.color].slice(1) + ' · ' : ''}${i.w}×${i.h} см · ламель ${SLAT_NAMES[i.slat]} · ${i.ladder === 'tape' ? 'тесьма' : 'шнур'} · управление: ${CONTROL_NAMES[i.control] || 'шнур'}${i.side ? (i.side === 'right' ? ', справа' : ', слева') : ''}${i.mount ? ' · крепление ' + (MOUNT_NAMES[i.mount] || '') : ''}</div>
           <div class="qty" role="group" aria-label="Количество">
             <button type="button" data-q="-1" data-i="${n}" aria-label="Меньше" ${i.qty <= 1 ? 'disabled' : ''}>−</button><span>${i.qty} шт.</span><button type="button" data-q="1" data-i="${n}" aria-label="Больше">+</button>
           </div></div>
@@ -587,13 +594,10 @@ function initCart() {
     list.querySelectorAll('.blinds:not([data-photo])').forEach(b => photoForColor(b, colorOf(b), 0));
     list.querySelectorAll('.blinds[data-photo]').forEach(b => setPhoto(b, b.dataset.photo));
     const goods = cart.reduce((s, i) => s + i.one * i.qty, 0);
-    const inst = withInstall ? cart.reduce((s, i) => s + (i.install ? RATES.install * i.qty : 0), 0) : 0;
-    const total = goods + inst;
+    const total = goods;
     const qty = cart.reduce((s, i) => s + i.qty, 0);
     document.querySelector('[data-sum-items]').textContent = `${qty} шт.`;
     document.querySelector('[data-sum-goods]').textContent = fmt(goods);
-    document.querySelector('[data-sum-install]').textContent = fmt(inst);
-    document.querySelector('[data-row-install]').hidden = !inst;
     document.querySelector('[data-row-ship]').hidden = !(dl === 'courier' || dl === 'russia');
     document.querySelector('[data-sum-total]').textContent = fmt(total);
     document.querySelector('[data-row-pre]').hidden = pay !== 'pre';
@@ -682,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const cls = t.className.match(/wood-\w+|slat-\d+/g) || [];
       main.className = main.className.replace(/wood-\w+|slat-\d+/g, '').replace(/\s+/g, ' ').trim() + ' ' + cls.join(' ');
       const ti = t.querySelector('img.photo');
-      if (ti) setPhoto(main, ti.getAttribute('src').replace(IMG, ''), ti.style.filter, ti.alt);
+      if (ti) setPhoto(main, ti.getAttribute('src').replace(IMG, '').replace(IMG_V, ''), ti.style.filter, ti.alt);
     };
     t.addEventListener('click', pick);
     t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });

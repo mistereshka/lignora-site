@@ -99,12 +99,6 @@ idx = (idx[:_ci] + '<div class="reveal">\n      <div class="chips calc-kind" rol
 _ce = idx.index('</section>', idx.index('id="calc"'))
 _cc = idx.rindex('</div>', 0, _ce)  # closes container
 idx = idx[:_cc] + '</div></div>\n  ' + idx[_cc:]
-idx = idx.replace('<a href="#lead" class="btn btn-light">Вызвать замерщика</a>', '<a href="#" class="btn btn-light" data-modal="measure">Вызвать замерщика</a>')
-calc_end = idx.index('</section>', idx.index('id="calc"')) + len('</section>')
-# Таблица «Сколько стоит под ключ» временно скрыта. Чтобы вернуть, поставьте True.
-SHOW_PRICE_TABLE = False
-if SHOW_PRICE_TABLE and 'id="prices"' not in idx:
-    idx = idx[:calc_end] + '\n' + PRICE_TABLE + idx[calc_end:]
 idx = idx.replace('<a href="#" class="btn btn-outline">Все работы</a>', '')
 
 prod = rd('product.body.html')
@@ -127,13 +121,13 @@ prod = prod.replace('''        <div class="product-actions">
 
 pages = {
   'index.html': page(idx, 'Ламель — деревянные жалюзи по вашим размерам', 'Деревянные жалюзи на заказ по вашим размерам. Точная цена онлайн, изготовление 5 дней, доставка.'),
-  'catalog.html': page(catalog_body(rd('catalog.body.html')), 'Каталог жалюзи и штор | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые, тканевые, римские и рулонные шторы по вашим размерам.', 'catalog'),
+  'catalog.html': page(catalog_body(rd('catalog.body.html')), 'Каталог жалюзи и штор | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые и ПВХ-жалюзи, тканевые, римские, рулонные и бамбуковые шторы по вашим размерам.', 'catalog'),
   'product.html': page(prod, 'Деревянные жалюзи «Натуральный» — цена по размерам | Ламель', 'Рассчитайте точную цену деревянных жалюзи по вашим размерам.', 'catalog',
                        mobile=MOBILE_CALC),
-  'calculator.html': page(fix_colors(CALCULATOR).replace('{other_calc}', OTHER_CALC).replace('{calc}', calc), 'Калькулятор цены деревянных жалюзи | Ламель', 'Точная цена деревянных жалюзи по вашим размерам за минуту.', 'calculator',
+  'calculator.html': page(fix_colors(CALCULATOR).replace('{other_calc}', OTHER_CALC).replace('{calc}', calc), 'Калькулятор цены жалюзи и штор | Ламель', 'Точная цена деревянных жалюзи и штор по вашим размерам за минуту.', 'calculator',
                        mobile=MOBILE_CALC),
-  'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа деревянных жалюзи.'),
-  'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки изготовления, доставка, установка, способы оплаты и гарантия.', 'delivery'),
+  'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа жалюзи.'),
+  'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки изготовления, доставка, способы оплаты и гарантия.', 'delivery'),
   'contacts.html': page(CONTACTS, 'Контакты | Ламель', 'Телефон, мессенджеры, адрес шоурума и реквизиты.', 'contacts'),
   'cart.html': page(CART, 'Корзина | Ламель', 'Оформление заказа.'),
   'privacy.html': page(LEGAL.format(title='Политика конфиденциальности', body=PRIVACY_BODY), 'Политика конфиденциальности | Ламель', 'Политика обработки персональных данных.'),

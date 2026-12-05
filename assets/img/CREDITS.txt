@@ -11,7 +11,5 @@ detail-2.jpg        | https://www.pexels.com/photo/close-up-of-brown-mesh-blinds
 detail-3.jpg        | https://www.pexels.com/photo/abstract-light-patterns-on-wooden-surface-36040204/                       | Joerg Hartmann
 home-window.jpg     | https://www.pexels.com/photo/window-near-a-table-11163174/                                             | Yusuf P
 other-roller.jpg    | https://www.pexels.com/photo/wooden-dining-table-with-chairs-in-spacious-elegant-living-room-7534552/  | Max Vakhtbovych
-other-pleated.jpg   | https://www.pexels.com/photo/warm-sunlight-casting-shadows-on-window-blinds-35649562/                  | Steppe Walker
-other-vertical.jpg  | https://www.pexels.com/photo/urban-view-through-modern-blinds-in-washington-dc-36486514/               | Brent Singleton
 
 slat-*.jpg          | перекрашенный снимок own-walnut-detail.jpg (фото заказчика)                                          | —

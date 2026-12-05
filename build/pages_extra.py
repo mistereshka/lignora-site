@@ -30,7 +30,7 @@ CALCULATOR = """<div class="container">
   <div class="page-head">
     <div class="crumbs"><a href="index.html">Главная</a> / Калькулятор</div>
     <h1 style="font-size:clamp(34px,4vw,52px)">Калькулятор цены</h1>
-    <p class="lead">Выберите изделие, введите размеры окна и параметры. Цена на экране и есть итог, без звонка менеджеру.</p>
+    <p class="lead">Выберите изделие, введите размеры окна и параметры. Цена изделия на экране окончательная, без звонка менеджеру. Доставка считается отдельно.</p>
     <div class="chips calc-kind" role="tablist"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>
   </div>
   <div class="product" style="padding-top:0" data-kind-pane="wood">
@@ -42,7 +42,7 @@ CALCULATOR = """<div class="container">
   <div class="product" style="padding-top:0" data-kind-pane="other" hidden>
     <div class="gallery">
       <div class="blinds main other-main" data-other-preview></div>
-      <p class="muted" style="font-size:15px;margin-top:16px">Цена за м² примерная. Перед оплатой подтвердим её в мессенджере.</p>
+      <p class="muted" style="font-size:15px;margin-top:16px">Цвет и размеры проверим в мессенджере перед оплатой.</p>
     </div>
     <div>
 {other_calc}
@@ -91,6 +91,11 @@ MEASURE = """<div class="container">
         <div><span>1</span><p>Измерьте ширину проёма и добавьте по 5–10 см с каждой стороны.</p></div>
         <div><span>2</span><p>Высоту меряйте от места крепления над окном (обычно 5–10 см выше проёма) до нужной длины: до подоконника или ниже.</p></div>
       </div>
+      <h3 style="margin:36px 0 16px">4. Если жалюзи на потолок</h3>
+      <div class="howto">
+        <div><span>1</span><p>Ширину считайте как для стены: ширина проёма плюс 5–10 см с каждой стороны. Если окно в нише от стены до стены, измерьте нишу в трёх местах и вычтите 1 см.</p></div>
+        <div><span>2</span><p>Высоту меряйте от потолка до подоконника или до нужной длины.</p></div>
+      </div>
       <h3 style="margin:36px 0 16px">Чтобы не ошибиться</h3>
       <div class="howto">
         <div><span>✓</span><p>Не округляйте: 97,5 см лучше записать как есть.</p></div>
@@ -113,7 +118,7 @@ DELIVERY = """<div class="container">
   <div class="page-head">
     <div class="crumbs"><a href="index.html">Главная</a> / Доставка и оплата</div>
     <h1 style="font-size:clamp(34px,4vw,52px)">Доставка и оплата</h1>
-    <p class="lead">Все условия в одном месте. Цифры ниже пока примерные и будут заменены на ваши.</p>
+    <p class="lead">Все условия в одном месте.</p>
   </div>
   <div class="info-grid">
     <div class="info-card"><h3>Изготовление</h3><span class="big">5 дней</span><p>Рабочих дней после подтверждения заказа и предоплаты.</p></div>
@@ -133,7 +138,7 @@ DELIVERY = """<div class="container">
       <div>
         <h2>Оплата</h2>
         <table class="specs">
-          <tr><td>Онлайн</td><td>Карта Мир, Visa, Mastercard, СБП, SberPay</td></tr>
+          <tr><td>Картой или СБП</td><td>По ссылке от менеджера после подтверждения заказа. Мир, Visa, Mastercard, SberPay</td></tr>
           <tr><td>Предоплата</td><td>50% при заказе, остаток при получении</td></tr>
           <tr><td>Для организаций</td><td>Счёт по реквизитам</td></tr>
           <tr><td>Чек</td><td>Электронный чек на почту или телефон</td></tr>
@@ -157,7 +162,7 @@ CONTACTS = """<div class="container">
     <div>
       <table class="specs">
         <tr><td>Телефон</td><td><a href="tel:+70000000000"><b>+7 (000) 000-00-00</b></a></td></tr>
-        <tr><td>Мессенджеры</td><td><a href="#">WhatsApp</a> · <a href="#">Telegram</a> · <a href="#">MAX</a></td></tr>
+        <tr><td>Мессенджеры</td><td><a href="#" data-wa>WhatsApp</a> · <a href="#" data-tg>Telegram</a></td></tr>
         <tr><td>Почта</td><td>hello@example.ru</td></tr>
         <tr><td>Шоурум</td><td>Город, улица, дом (уточнить)</td></tr>
         <tr><td>Часы работы</td><td>Пн–Вс 9:00–21:00</td></tr>
@@ -200,7 +205,7 @@ CART = """<div class="container" data-cart-page>
       </div>
       <h3 class="form-h">Оплата</h3>
       <div class="radio-list">
-        <label class="radio"><input type="radio" name="pay" value="card" checked><div><b>Картой или СБП онлайн</b><span>Мир, Visa, Mastercard, SberPay</span></div></label>
+        <label class="radio"><input type="radio" name="pay" value="card" checked><div><b>Картой или СБП</b><span>Менеджер пришлёт ссылку на оплату после подтверждения заказа. Мир, Visa, Mastercard, SberPay</span></div></label>
         <label class="radio"><input type="radio" name="pay" value="pre"><div><b>Предоплата 50%</b><span>Остаток при получении</span></div></label>
         <label class="radio"><input type="radio" name="pay" value="invoice"><div><b>Счёт для организации</b><span>Пришлём счёт на почту</span></div></label>
       </div>
@@ -214,7 +219,6 @@ CART = """<div class="container" data-cart-page>
       <h3>Ваш заказ</h3>
       <div class="row"><span>Изделий</span><span data-sum-items>0</span></div>
       <div class="row"><span>Жалюзи</span><span data-sum-goods>0 ₽</span></div>
-      <div class="row" data-row-install><span>Монтаж</span><span data-sum-install>0 ₽</span></div>
       <div class="row" data-row-ship hidden><span>Доставка</span><span>по тарифу</span></div>
       <div class="row total"><span>Итого</span><span data-sum-total>0 ₽</span></div>
       <div class="row muted" data-row-pre hidden><span>Сейчас к оплате 50%</span><span data-sum-pre>0 ₽</span></div>
@@ -235,22 +239,6 @@ NOTFOUND = """<div class="container notfound">
 </div>
 """
 
-PRICE_TABLE = """
-<section class="section section-alt" id="prices" style="padding-top:0;background:var(--bg)">
-  <div class="container">
-    <div class="section-head reveal"><div><span class="eyebrow">Типовые цены</span><h2>Сколько стоит под ключ</h2><p class="muted">Ламель 50 мм, натуральный цвет. Цена изделия без доставки.</p></div></div>
-    <div class="table-scroll reveal">
-      <table class="ptable">
-        <tr><th>Окно</th><th>Размер</th><th>Только изделие</th><th>Под ключ</th></tr>
-        <tr><td>Окно на кухню</td><td>80×120 см</td><td class="num">5 184 ₽</td><td class="num">5 784 ₽</td></tr>
-        <tr><td>Двустворчатое окно</td><td>130×140 см</td><td class="num">9 828 ₽</td><td class="num">10 428 ₽</td></tr>
-        <tr><td>Трёхстворчатое окно</td><td>180×140 см</td><td class="num">13 608 ₽</td><td class="num">14 208 ₽</td></tr>
-        <tr><td>Балконная дверь</td><td>70×220 см</td><td class="num">8 316 ₽</td><td class="num">8 916 ₽</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-"""
 
 LEGAL = """<div class="container">
   <div class="page-head">
