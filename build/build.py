@@ -54,9 +54,8 @@ def catalog_body(src):
     n = len(WOODS)
     tabs = '<button class="chip active" data-tab="all">Все</button>' + ''.join(
         f'<button class="chip" data-tab="cat:{k}">{v}</button>' for k, v in CAT_SHORT.items())
-    filters = '<div class="filter"><h4>Вид изделия</h4>' + ''.join(
-        f'<label><input type="checkbox" data-f="cat" value="{k}">{v}</label>' for k, v in CAT_SHORT.items()) + '</div>'
-    filters += '<div class="filter wood-only"><h4>Дерево: материал</h4>' + ''.join(
+    # «Вид изделия» не дублируем: его выбирают вкладками над каталогом
+    filters = '<div class="filter wood-only"><h4>Дерево: материал</h4>' + ''.join(
         f'<label><input type="checkbox" data-f="mat" value="{MAT_ID[m]}">{m}</label>' for m in ['Липа', 'Павловния']) + '</div>'
     filters += '<div class="filter wood-only"><h4>Дерево: отделка</h4>' + ''.join(
         f'<label><input type="checkbox" data-f="g" value="{g}">{GMAP[g][0]}, {GMAP[g][1]}</label>' for g in ORDER) + '</div>'
@@ -105,12 +104,6 @@ prod = rd('product.body.html')
 prod = prod.replace('<a href="#" class="btn btn-outline wa">Отправить расчёт в WhatsApp</a>', '<button class="btn btn-outline" data-oneclick>Купить в 1 клик</button>\n          <a href="#" class="btn btn-ghost wa" data-wa-calc target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a>')
 prod = prod.replace('<div class="calc" data-calc>', '<div class="calc" data-calc id="calc-box" data-name="Деревянные жалюзи">', 1)
 
-s = prod.index('<div class="calc" data-calc')
-e = prod.index('<div class="perks">')
-calc = prod[s:e].rstrip()
-calc = calc.replace(' id="calc-box" data-name="Деревянные жалюзи"', ' id="calc-box" data-name="Деревянные жалюзи"')
-calc = calc.replace('<button class="chip" data-val="cord">Шнур</button><button class="chip active" data-val="tape">', '<button class="chip active" data-val="cord">Шнур</button><button class="chip" data-val="tape">')
-
 prod = prod.replace('''        <div class="product-actions">
           <button class="btn btn-outline" data-oneclick>Купить в 1 клик</button>
           <a href="#" class="btn btn-ghost wa" data-wa-calc target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a>
@@ -118,6 +111,14 @@ prod = prod.replace('''        <div class="product-actions">
           <button type="button" class="text-link" data-oneclick>Купить в 1 клик</button>
           <a href="#" class="text-link" data-wa-calc target="_blank" rel="noopener">Расчёт в WhatsApp</a>
         </div>''')
+
+s = prod.index('<div class="calc" data-calc')
+e = prod.index('<div class="perks">')
+calc = prod[s:e].rstrip()
+calc = calc.replace(' id="calc-box" data-name="Деревянные жалюзи"', ' id="calc-box" data-name="Деревянные жалюзи"')
+calc = calc.replace('<button class="chip" data-val="cord">Шнур</button><button class="chip active" data-val="tape">', '<button class="chip active" data-val="cord">Шнур</button><button class="chip" data-val="tape">')
+
+
 
 pages = {
   'index.html': page(idx, 'Ламель — деревянные жалюзи по вашим размерам', 'Деревянные жалюзи на заказ по вашим размерам. Точная цена онлайн, изготовление 5 дней, доставка.'),

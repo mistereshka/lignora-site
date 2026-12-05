@@ -518,6 +518,20 @@ function initCatalog() {
   const count = document.querySelector('[data-count]');
   const empty = document.querySelector('[data-empty]');
   let tab = 'all';
+  const CAT_TITLES = { wood: 'Деревянные жалюзи', alu: 'Алюминиевые жалюзи', pvc: 'ПВХ-жалюзи', fabric: 'Тканевые жалюзи', roman: 'Римские шторы', roller: 'Рулонные шторы', bamboo: 'Бамбуковые шторы' };
+  const WOOD_PREVIEW = 7;
+  // Телефон и планшет: фильтры выезжают панелью снизу
+  const panel = document.querySelector('.filters');
+  let fcount = null;
+  if (panel) {
+    panel.insertAdjacentHTML('afterbegin', '<div class="filters-head"><b>Фильтры</b><button type="button" class="filters-close" aria-label="Закрыть">×</button></div>');
+    panel.insertAdjacentHTML('beforeend', '<div class="filters-foot"><button type="button" class="link" data-reset>Сбросить</button><button type="button" class="btn btn-primary" data-filters-done>Показать</button></div>');
+    fcount = panel.querySelector('[data-filters-done]');
+    const close = () => { panel.classList.remove('open'); document.body.classList.remove('filters-open'); };
+    panel.querySelector('.filters-close').addEventListener('click', close);
+    fcount.addEventListener('click', close);
+    panel.addEventListener('click', e => { if (e.target === panel) close(); });
+  }
   const word = n => n % 10 === 1 && n % 100 !== 11 ? 'модель' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'модели' : 'моделей');
 
   function apply() {
@@ -535,9 +549,46 @@ function initCatalog() {
     const mode = sort.selectedIndex;
     const sorted = [...cards].sort((a, b) => mode === 1 ? a.dataset.price - b.dataset.price : mode === 2 ? b.dataset.price - a.dataset.price : cards.indexOf(a) - cards.indexOf(b));
     sorted.forEach(c => grid.appendChild(c));
+    // Вкладка «Все» без фильтров: разделы по видам, у дерева только первые оттенки
+    grid.querySelectorAll('.cat-head, .cat-more').forEach(x => x.remove());
+    const grouped = tab === 'all' && !Object.keys(sel).length && !pmin.value && !pmax.value && mode === 0;
+    grid.classList.toggle('grouped', grouped);
+    if (grouped) {
+      const seen = {};
+      cards.forEach(c => {
+        const k = c.dataset.cat;
+        const n = (seen[k] = (seen[k] || 0) + 1);
+        const total = cards.filter(x => x.dataset.cat === k).length;
+        if (n === 1) {
+          const h = document.createElement('div');
+          h.className = 'cat-head';
+          h.innerHTML = `<h2>${CAT_TITLES[k] || k}</h2>` + (k === 'wood' && total > WOOD_PREVIEW ? `<button type="button" class="text-link" data-goto="${k}">Все ${total} оттенков →</button>` : `<span class="muted">${total} ${word(total)}</span>`);
+          grid.insertBefore(h, c);
+        }
+        if (k === 'wood' && n > WOOD_PREVIEW) c.hidden = true;
+        if (k === 'wood' && n === total && total > WOOD_PREVIEW) {
+          const m = document.createElement('button');
+          m.type = 'button'; m.className = 'cat-more'; m.dataset.goto = 'wood';
+          m.innerHTML = `<b>+${total - WOOD_PREVIEW}</b><span>оттенков дерева</span><em>Показать все →</em>`;
+          grid.insertBefore(m, c.nextSibling);
+        }
+      });
+    }
     count.textContent = `${shown} ${word(shown)}`;
+    if (fcount) fcount.textContent = `Показать ${shown} ${word(shown)}`;
     empty.hidden = shown > 0;
   }
+  const setTab = t => {
+    tab = t;
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+    apply();
+    const tabsEl = document.querySelector('[data-tabs]');
+    if (tabsEl) window.scrollTo({ top: tabsEl.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  };
+  grid.addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]'); if (!g) return;
+    e.preventDefault(); setTab('cat:' + g.dataset.goto);
+  });
   inputs.forEach(i => i.addEventListener('change', apply));
   [pmin, pmax].forEach(i => i.addEventListener('input', apply));
   sort.addEventListener('change', apply);
@@ -673,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setMinDates(document);
 
   const ft = document.querySelector('.filter-toggle');
-  if (ft) ft.addEventListener('click', () => document.querySelector('.filters').classList.toggle('open'));
+  if (ft) ft.addEventListener('click', () => { const f = document.querySelector('.filters'); const o = f.classList.toggle('open'); document.body.classList.toggle('filters-open', o); });
 
   // миниатюры меняют главное фото
   const main = document.querySelector('.gallery .main');
