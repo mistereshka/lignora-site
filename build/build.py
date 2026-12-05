@@ -127,7 +127,11 @@ pages = {
   'offer.html': page(LEGAL.format(title='Публичная оферта', body=OFFER_BODY), 'Публичная оферта | Ламель', 'Условия заказа.'),
   '404.html': page(NOTFOUND, 'Страница не найдена | Ламель', 'Страница не найдена.'),
 }
+import hashlib
+VER = {a: hashlib.md5(open(OUT + a, 'rb').read()).hexdigest()[:8] for a in ('assets/style.css', 'assets/woods.css', 'assets/woods.js', 'assets/app.js')}
 for name, html in pages.items():
     html = fix_colors(html)
+    for a, v in VER.items():
+        html = html.replace(f'"{a}"', f'"{a}?v={v}"')
     open(OUT + name, 'w', encoding='utf-8').write(html)
 print('built', len(pages))
