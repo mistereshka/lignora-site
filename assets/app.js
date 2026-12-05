@@ -292,9 +292,14 @@ function initOther() {
     const ctr = [['cord', 'Ручное']].concat(p.motor ? [['motor', 'Электропривод'], ['alice', 'Электропривод + Алиса']] : []);
     chips(ctrlEl, ctr, st.control, v => { st.control = v; render(); });
     root.querySelector('[data-other-rate]').textContent = `${p.name} · ${fmt(p.rate)} за м²`;
-    preview.className = 'blinds main other-main' + (p.photo ? '' : ` wood-${p.wood} slat-25`);
-    preview.querySelectorAll('img.photo').forEach(i => i.remove()); preview.classList.remove('has-photo', 'loaded');
-    if (p.photo) { setPhoto(preview, p.photo, '', p.name); preview.classList.add('has-photo'); }
+    if (p.photo) {
+      preview.className = preview.className.replace(/\s*(wood-\S+|slat-\d+)/g, '');
+      setPhoto(preview, p.photo, '', p.name);
+    } else {
+      preview.querySelectorAll('img.photo').forEach(i => i.remove());
+      preview.classList.remove('has-photo', 'loaded');
+      preview.className = preview.className.replace(/\s*(wood-\S+|slat-\d+)/g, '') + ` wood-${p.wood} slat-25`;
+    }
     if (/calculator\.html$/.test(location.pathname) && !document.querySelector('[data-kind-pane=other]').hidden) history.replaceState(null, '', `calculator.html?p=${p.id}`);
     render();
   }
@@ -329,7 +334,7 @@ function initOther() {
 
 /* ===== Фото ===== */
 const IMG = 'assets/img/';
-const IMG_V = '?v=hq1'; // поменять при замене фото, чтобы браузер не брал старые из кэша
+const IMG_V = '?v=hq2'; // поменять при замене фото, чтобы браузер не брал старые из кэша
 // Один снимок ламелей на каждый цвет (assets/img/slat-<id>.jpg)
 const PHOTOS = Object.fromEntries(WOODS.map(w => [w.id, [`slat-${w.id}.jpg`]]));
 const PHOTO_FILTER = {};

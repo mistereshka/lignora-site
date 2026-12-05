@@ -716,3 +716,6 @@ h1, h2 { overflow-wrap: break-word; }
 }
 /* Карточки других изделий в общем каталоге */
 .card .card-tag { font-size: 13px; color: var(--ink-2); min-height: 18px; display: flex; align-items: center; }
+/* Главная: левый блок с фото начинается вровень с калькулятором и едет вместе с ним */
+#calc .calc-wrap { align-items: start; }
+@media (min-width: 981px) { #calc .calc-wrap > :first-child { position: sticky; top: 104px; } }
