@@ -851,3 +851,8 @@ h1, h2, h3 { text-wrap: balance; }
   .cat-head h2 { font-size: 22px; }
   .cat-head .text-link, .cat-head .muted { font-size: 13px; white-space: nowrap; }
 }
+
+/* Фото без анимаций: ни полосок-заглушки, ни проявления, ни «шторки» при смене */
+.blinds.has-photo { background: var(--bg-2); }
+.blinds.has-photo::before { display: none; }
+.blinds > img.photo, .blinds.loaded > img.photo { opacity: 1; transition: transform .6s ease; }
