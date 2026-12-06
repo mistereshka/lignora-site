@@ -393,8 +393,8 @@ function setPhoto(el, file, filter, alt) {
   el.classList.add('has-photo');
   if (cur && cur.dataset.url === url) { cur.style.filter = filter || ''; cur.alt = label; return; }
   // Смена фото: новое «опускается» сверху, как жалюзи, поверх старого
-  // Анимация смены фото убрана: новое фото просто встаёт на место старого
-  if (false) {
+  // Смена фото при выборе цвета (калькулятор, товар): «шторка». При первой загрузке анимации нет
+  if (cur && el.classList.contains('loaded') && !REDUCE_MOTION) {
     const nx = newPhotoImg(el); nx.loading = 'eager';
     nx.className = 'photo swap'; nx.dataset.url = url; nx.style.filter = filter || ''; nx.alt = label;
     nx.addEventListener('error', () => nx.remove());
