@@ -16,3 +16,8 @@ python build/build.py
 - Название магазина: `BRAND` в `build/layout.py` и в `assets/app.js`.
 - Логотип: `assets/logo.svg` (шапка) и `assets/logo-light.svg` (подвал).
 - Цены и калькулятор: объект `RATES` в начале `assets/app.js`.
+
+## Заказы в Telegram
+Формы (корзина, «Купить в 1 клик», звонок, консультация) отправляют заявку на адрес `ORDER_ENDPOINT` в `assets/app.js`.
+Это Cloudflare Worker из `worker/telegram-worker.js`: он хранит токен бота и пересылает заявку в Telegram. Настройка описана в начале файла.
+Пока `ORDER_ENDPOINT` пустой, покупателю открывается WhatsApp с готовым текстом заказа.
