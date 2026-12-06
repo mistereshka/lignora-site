@@ -8,7 +8,8 @@ rd = lambda n: fix_colors(open(SRC + n, encoding='utf-8').read())
 
 # ===== Цвета дерева (build/woods.py) =====
 import json, re as _re
-from woods import WOODS, GROUPS, DEFAULT, LEGACY, TONES, OTHERS, SHORT
+from woods import WOODS, GROUPS, DEFAULT, LEGACY, TONES, OTHERS as ALL_OTHERS, SHORT, SHOW_OTHERS
+OTHERS = ALL_OTHERS if SHOW_OTHERS else []
 GMAP = {g: (m, f) for g, m, f in GROUPS}
 MAT_ID = {'Павловния': 'paulownia', 'Липа': 'linden'}
 def _shade(hexc, k):
@@ -80,6 +81,11 @@ def catalog_body(src):
             cards.append(f'        <a href="calculator.html?p={oid}" class="card card-other" data-cat="{cat}" data-price="{rate}">{img}'
                          f'<div class="swatches card-tag">{" · ".join(tags) or "по вашим размерам"}</div>'
                          f'<h3>{name}</h3><div class="meta">{desc}</div><div class="price">от {price} ₽ <small>/ м²</small></div></a>')
+    if not OTHERS:
+        src = (src.replace('<div class="tabs" data-tabs>', '<div class="tabs" data-tabs hidden>')
+                  .replace('Каталог жалюзи и штор', 'Каталог деревянных жалюзи')
+                  .replace('алюминиевые, ПВХ, тканевые, римские, рулонные и бамбуковые шторы. ', ''))
+        tabs = ''
     return (src.replace('%%NCOLORS%%', str(n)).replace('%%TABS%%', tabs).replace('%%FILTERS%%', filters)
                .replace('%%CARDS%%', '\n'.join(cards)))
 
@@ -90,14 +96,16 @@ def other_options():
     return ''.join(out)
 
 idx = rd('index.body.html')
-idx = _re.sub(r'<div class="blinds (wood-\w+) slat-50" data-preview style="aspect-ratio:4/3">',
-              r'<div class="blinds other-main" data-other-preview data-kind-pane="other" hidden style="aspect-ratio:4/3"></div>\n      <div class="blinds \1 slat-50" data-preview data-kind-pane="wood" style="aspect-ratio:4/3">', idx, count=1)
-_ci = idx.index('<div class="calc reveal" data-calc>')
-idx = (idx[:_ci] + '<div class="reveal">\n      <div class="chips calc-kind" role="tablist" style="margin:0 0 16px"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>\n      <div data-kind-pane="other" hidden>' + OTHER_CALC + '</div>\n      <div data-kind-pane="wood">'
-       + idx[_ci:].replace('<div class="calc reveal" data-calc>', '<div class="calc" data-calc>', 1))
-_ce = idx.index('</section>', idx.index('id="calc"'))
-_cc = idx.rindex('</div>', 0, _ce)  # closes container
-idx = idx[:_cc] + '</div></div>\n  ' + idx[_cc:]
+if OTHERS:
+    idx = _re.sub(r'<div class="blinds (wood-\w+) slat-50" data-preview style="aspect-ratio:4/3">',
+                  r'<div class="blinds other-main" data-other-preview data-kind-pane="other" hidden style="aspect-ratio:4/3"></div>\n      <div class="blinds \1 slat-50" data-preview data-kind-pane="wood" style="aspect-ratio:4/3">', idx, count=1)
+    _ci = idx.index('<div class="calc reveal" data-calc>')
+    idx = (idx[:_ci] + '<div class="reveal">\n      <div class="chips calc-kind" role="tablist" style="margin:0 0 16px"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>\n      <div data-kind-pane="other" hidden>' + OTHER_CALC + '</div>\n      <div data-kind-pane="wood">'
+           + idx[_ci:].replace('<div class="calc reveal" data-calc>', '<div class="calc" data-calc>', 1))
+    _ce = idx.index('</section>', idx.index('id="calc"'))
+    _cc = idx.rindex('</div>', 0, _ce)  # closes container
+    idx = idx[:_cc] + '</div></div>\n  ' + idx[_cc:]
+
 idx = idx.replace('<a href="#" class="btn btn-outline">Все работы</a>', '')
 
 prod = rd('product.body.html')
@@ -120,12 +128,20 @@ calc = calc.replace('<button class="chip" data-val="cord">Шнур</button><butt
 
 
 
+if OTHERS:
+    CALC_PAGE = CALCULATOR.replace('{other_calc}', OTHER_CALC)
+else:
+    CALC_PAGE = _re.sub(r'\n    <div class="chips calc-kind".*?</div>', '', CALCULATOR, count=1)
+    CALC_PAGE = CALC_PAGE[:CALC_PAGE.index('  <div class="product" style="padding-top:0" data-kind-pane="other"')] + '</div>\n'
+    CALC_PAGE = CALC_PAGE.replace('Выберите изделие, введите', 'Введите')
+T_KIND = 'жалюзи и штор' if OTHERS else 'деревянных жалюзи'
+
 pages = {
   'index.html': page(idx, 'Ламель — деревянные жалюзи по вашим размерам', 'Деревянные жалюзи на заказ по вашим размерам. Точная цена онлайн, доставка по России.'),
-  'catalog.html': page(catalog_body(rd('catalog.body.html')), 'Каталог жалюзи и штор | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые и ПВХ-жалюзи, тканевые, римские, рулонные и бамбуковые шторы по вашим размерам.', 'catalog'),
+  'catalog.html': page(catalog_body(rd('catalog.body.html')), f'Каталог {T_KIND} | Ламель', 'Деревянные жалюзи из павловнии и липы, алюминиевые и ПВХ-жалюзи, тканевые, римские, рулонные и бамбуковые шторы по вашим размерам.' if OTHERS else f'Деревянные жалюзи из павловнии и липы по вашим размерам, {len(WOODS)} оттенков.', 'catalog'),
   'product.html': page(prod, 'Деревянные жалюзи «Натуральный» — цена по размерам | Ламель', 'Рассчитайте точную цену деревянных жалюзи по вашим размерам.', 'catalog',
                        mobile=MOBILE_CALC),
-  'calculator.html': page(fix_colors(CALCULATOR).replace('{other_calc}', OTHER_CALC).replace('{calc}', calc), 'Калькулятор цены жалюзи и штор | Ламель', 'Точная цена деревянных жалюзи и штор по вашим размерам за минуту.', 'calculator',
+  'calculator.html': page(fix_colors(CALC_PAGE).replace('{calc}', calc), f'Калькулятор цены {T_KIND} | Ламель', 'Точная цена деревянных жалюзи' + (' и штор' if OTHERS else '') + ' по вашим размерам за минуту.', 'calculator',
                        mobile=MOBILE_CALC),
   'measure.html': page(MEASURE, 'Как измерить окно для жалюзи | Ламель', 'Пошаговая инструкция: как самому измерить окно рулеткой для заказа жалюзи.'),
   'delivery.html': page(DELIVERY, 'Доставка и оплата | Ламель', 'Сроки, доставка и способы оплаты.', 'delivery'),
