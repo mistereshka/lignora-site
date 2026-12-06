@@ -34,7 +34,7 @@ CALCULATOR = """<div class="container">
     <div class="chips calc-kind" role="tablist"><button class="chip active" data-kind="wood">Деревянные жалюзи</button><button class="chip" data-kind="other">Другие изделия</button></div>
   </div>
   <div class="product" style="padding-top:0" data-kind-pane="wood">
-    <div class="gallery">
+    <div class="gallery calc-gallery">
       <div class="blinds main wood-natural slat-50" data-preview><span class="tape l"></span><span class="tape r"></span><span class="label">Пример цвета</span></div>
     </div>
     <div>{calc}</div>
@@ -57,12 +57,12 @@ MEASURE = """<div class="container">
     <h1 style="font-size:clamp(34px,4vw,52px)">Как измерить окно для жалюзи</h1>
     <p class="lead">Выезд замерщика не нужен: понадобится только рулетка и 5 минут. Меряйте каждое окно отдельно, в сантиметрах, и записывайте сразу.</p>
   </div>
-  <div class="two-col">
+  <div class="two-col measure-layout">
     <div>
       <h3 style="margin-bottom:16px">1. Выберите, как будут висеть жалюзи</h3>
       <div class="info-grid info-grid-2" style="margin-bottom:36px">
-        <div class="info-card"><h3>В проём</h3><p>Жалюзи внутри оконного проёма. Аккуратно и компактно, подоконник остаётся свободным.</p></div>
-        <div class="info-card"><h3>На стену</h3><p>Над окном, с запасом по бокам. Закрывает окно целиком и визуально делает его больше.</p></div>
+        <div class="info-card"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="10" y="8" width="180" height="114" rx="3" fill="var(--bg-2)"/><rect x="50" y="22" width="100" height="84" fill="var(--white)" stroke="currentColor" stroke-width="2"/><g stroke="var(--wood)" stroke-width="5"><line x1="54" y1="30" x2="146" y2="30"/><line x1="54" y1="42" x2="146" y2="42"/><line x1="54" y1="54" x2="146" y2="54"/><line x1="54" y1="66" x2="146" y2="66"/><line x1="54" y1="78" x2="146" y2="78"/></g><rect x="40" y="106" width="120" height="7" rx="1.5" fill="currentColor" opacity=".25"/></svg><h3>В проём</h3><p>Жалюзи внутри оконного проёма. Аккуратно и компактно, подоконник остаётся свободным.</p></div>
+        <div class="info-card"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="10" y="8" width="180" height="114" rx="3" fill="var(--bg-2)"/><rect x="60" y="30" width="80" height="76" fill="var(--white)" stroke="currentColor" stroke-width="2" opacity=".5"/><g stroke="var(--wood)" stroke-width="5"><line x1="40" y1="20" x2="160" y2="20"/><line x1="40" y1="32" x2="160" y2="32"/><line x1="40" y1="44" x2="160" y2="44"/><line x1="40" y1="56" x2="160" y2="56"/><line x1="40" y1="68" x2="160" y2="68"/><line x1="40" y1="80" x2="160" y2="80"/><line x1="40" y1="92" x2="160" y2="92"/></g><rect x="50" y="106" width="100" height="7" rx="1.5" fill="currentColor" opacity=".25"/></svg><h3>На стену</h3><p>Над окном, с запасом по бокам. Закрывает окно целиком и визуально делает его больше.</p></div>
       </div>
       <figure class="measure-fig">
         <svg viewBox="0 0 320 260" role="img" aria-label="Где мерить ширину и высоту">
