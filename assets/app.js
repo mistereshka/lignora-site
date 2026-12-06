@@ -275,7 +275,7 @@ function otherPrice(o) {
   return { area, base, control, one: base + control };
 }
 function otherDescribe(o) {
-  const p = OTHER_BY_ID[o.pid];
+  const p = OTHER_BY_ID[o.pid] || { name: o.name || 'Изделие' };
   return `${p.name}, ${o.w}×${o.h} см${o.colorName ? ', цвет: ' + o.colorName : ''}, управление: ${OTHER_CONTROL[o.control] || 'ручное'}`;
 }
 function otherImg(p, cls) {
@@ -592,7 +592,7 @@ function initCatalog() {
     sorted.forEach(c => grid.appendChild(c));
     // Вкладка «Все» без фильтров: разделы по видам, у дерева только первые оттенки
     grid.querySelectorAll('.cat-head, .cat-more').forEach(x => x.remove());
-    const grouped = tab === 'all' && !Object.keys(sel).length && !pmin.value && !pmax.value && mode === 0;
+    const grouped = tab === 'all' && new Set(cards.map(c => c.dataset.cat)).size > 1 && !Object.keys(sel).length && !pmin.value && !pmax.value && mode === 0;
     grid.classList.toggle('grouped', grouped);
     if (grouped) {
       const seen = {};

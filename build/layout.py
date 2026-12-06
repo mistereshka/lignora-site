@@ -58,8 +58,8 @@ FOOT = """
 <footer class="footer">
   <div class="container">
     <div class="cols">
-      <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="%%BRAND%%" width="158" height="26"></div><p>Деревянные жалюзи и шторы по вашим размерам.</p></div>
-      <div><h4>Каталог</h4><a href="catalog.html?cat=wood">Деревянные жалюзи</a><a href="catalog.html?cat=alu">Алюминиевые жалюзи</a><a href="catalog.html?cat=pvc">ПВХ-жалюзи</a><a href="catalog.html?cat=fabric">Тканевые жалюзи</a><a href="catalog.html?cat=roman">Римские шторы</a><a href="catalog.html?cat=roller">Рулонные шторы</a><a href="catalog.html?cat=bamboo">Бамбуковые шторы</a></div>
+      <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="%%BRAND%%" width="158" height="26"></div><p>Деревянные жалюзи по вашим размерам.</p></div>
+      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html">Все оттенки</a><a href="calculator.html">Электропривод и Алиса</a></div>
       <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
     </div>
