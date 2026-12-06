@@ -19,7 +19,7 @@ OTHER_CALC = """      <div class="calc" data-other-calc>
         <div class="field" style="margin-bottom:8px"><label>Количество, шт.</label><input class="input" name="qty" type="number" inputmode="numeric" value="1" style="max-width:120px"><div class="err"></div></div>
         <div class="breakdown" data-other-breakdown></div>
         <div class="calc-total">
-          <div><div class="muted" style="font-size:14px">Итого</div><div class="sum" data-other-sum>—</div><div class="note">Изготовление 5 рабочих дней</div></div>
+          <div><div class="muted" style="font-size:14px">Итого</div><div class="sum" data-other-sum>—</div><div class="note">Изготовление и доставка от 30 рабочих дней</div></div>
           <button class="btn btn-primary" data-other-add>В корзину</button>
         </div>
         <div class="alt-actions"><a href="#" class="text-link" data-other-wa target="_blank" rel="noopener">Расчёт в WhatsApp</a></div>
@@ -121,9 +121,9 @@ DELIVERY = """<div class="container">
     <p class="lead">Все условия в одном месте.</p>
   </div>
   <div class="info-grid">
-    <div class="info-card"><h3>Изготовление</h3><span class="big">5 дней</span><p>Рабочих дней после подтверждения заказа и предоплаты.</p></div>
+    <div class="info-card"><h3>Срок</h3><span class="big">от 30 дней</span><p>Рабочих дней на изготовление и доставку после подтверждения заказа и предоплаты.</p></div>
     <div class="info-card"><h3>Установка</h3><span class="big">Сами</span><p>Своей службы монтажа у нас нет. Жалюзи несложно повесить самому или пригласить любого мастера.</p></div>
-    <div class="info-card"><h3>Гарантия</h3><span class="big">2 года</span><p>На изделие. Гарантийный талон в комплекте.</p></div>
+    <div class="info-card"><h3>Проверка размеров</h3><span class="big">Бесплатно</span><p>Пришлите размеры и фото окна в WhatsApp, проверим до заказа.</p></div>
   </div>
   <section class="section" style="padding-bottom:0">
     <div class="two-col">
@@ -250,4 +250,4 @@ LEGAL = """<div class="container">
 </div>
 """
 PRIVACY_BODY = "<h3>Что мы собираем</h3><p>Имя, телефон, адрес и почту, которые вы оставляете в формах на сайте.</p><h3>Зачем</h3><p>Чтобы связаться с вами, изготовить и доставить заказ.</p><h3>Как долго храним</h3><p>Срок хранения и порядок отзыва согласия будут указаны в итоговой редакции.</p>"
-OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам и доставка.</p><h3>Оплата и сроки</h3><p>Условия оплаты, сроки изготовления и гарантия будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"
+OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам и доставка.</p><h3>Оплата и сроки</h3><p>Условия оплаты и сроки будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"

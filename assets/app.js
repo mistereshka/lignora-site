@@ -739,7 +739,7 @@ function initCart() {
     updateCartCount();
     document.querySelector('[data-cart-page]').innerHTML = `<div class="thanks"><div class="ico">✓</div><h1 style="font-size:44px;margin-bottom:12px">${sent ? 'Спасибо за заказ' : 'Осталось отправить'}</h1>
       <p class="lead" style="margin:0 auto 12px">${sent ? `Номер заказа <b>${num}</b>. Менеджер позвонит в течение 15 минут, чтобы подтвердить детали.` : `Мы открыли WhatsApp с текстом заказа <b>${num}</b>. Нажмите там «Отправить», и менеджер подтвердит детали.`}</p>
-      <p class="muted" style="margin-bottom:32px">Изготовление 5 рабочих дней после подтверждения.</p><a href="index.html" class="btn btn-outline">На главную</a></div>`;
+      <p class="muted" style="margin-bottom:32px">Изготовление и доставка от 30 рабочих дней после подтверждения.</p><a href="index.html" class="btn btn-outline">На главную</a></div>`;
     window.scrollTo(0, 0);
   });
   render();
