@@ -224,10 +224,12 @@ function initCalc(root) {
     render();
     if (!root._last) return toast('Проверьте размеры');
     const cart = getCart();
-    cart.push({ ...root._last, name: root.dataset.name || 'Деревянные жалюзи' });
+    const cname = COLOR_NAMES[root._last.color];
+    const name = (root.dataset.name || '').includes(cname) ? root.dataset.name : `Деревянные жалюзи «${cname}»`;
+    cart.push({ ...root._last, name });
     store('cart', cart);
     updateCartCount();
-    toast('Добавлено в корзину');
+    location.href = 'cart.html';
   }
   root.querySelectorAll('[data-oneclick]').forEach(btn => btn.addEventListener('click', () => openModal('oneclick', root._summary())));
   render();
@@ -365,7 +367,7 @@ function initOther() {
   [w, h, qty].forEach(i => i.addEventListener('input', render));
   const addOther = () => {
     render(); if (!last) return toast('Проверьте размеры');
-    const cart = getCart(); cart.push(last); store('cart', cart); updateCartCount(); toast('Добавлено в корзину');
+    const cart = getCart(); cart.push(last); store('cart', cart); updateCartCount(); location.href = 'cart.html';
   };
   root.querySelector('[data-other-add]').addEventListener('click', addOther);
   document.querySelectorAll('[data-add-mirror]').forEach(b => b.addEventListener('click', () => { if (!woodActive()) addOther(); }));
