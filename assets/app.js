@@ -692,8 +692,6 @@ function initCart() {
     document.querySelector('[data-sum-goods]').textContent = fmt(goods);
     document.querySelector('[data-row-ship]').hidden = !(dl === 'courier' || dl === 'russia');
     document.querySelector('[data-sum-total]').textContent = fmt(total);
-    document.querySelector('[data-row-pre]').hidden = pay !== 'pre';
-    document.querySelector('[data-sum-pre]').textContent = fmt(total / 2);
     document.querySelector('[data-company]').hidden = pay !== 'invoice';
     form.querySelectorAll('[data-company] input').forEach(i => (i.required = pay === 'invoice'));
     const addr = form.querySelector('[data-address]');
@@ -714,7 +712,7 @@ function initCart() {
   });
   form.addEventListener('change', e => { if (e.target.name === 'dl' || e.target.name === 'pay') render(); });
   const DL_NAMES = { courier: 'курьером по городу', russia: 'по России', pickup: 'самовывоз' };
-  const PAY_NAMES = { card: 'картой или СБП по ссылке', pre: 'предоплата 50%', invoice: 'счёт для организации' };
+  const PAY_NAMES = { card: 'картой или СБП по ссылке (100% предоплата)', invoice: 'счёт для организации (100% предоплата)' };
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const err = document.querySelector('[data-form-error]');

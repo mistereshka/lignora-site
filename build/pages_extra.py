@@ -121,7 +121,7 @@ DELIVERY = """<div class="container">
     <p class="lead">Все условия в одном месте.</p>
   </div>
   <div class="info-grid">
-    <div class="info-card"><h3>Срок</h3><span class="big">от 30 дней</span><p>Рабочих дней на изготовление и доставку после подтверждения заказа и предоплаты.</p></div>
+    <div class="info-card"><h3>Срок</h3><span class="big">от 30 дней</span><p>Рабочих дней на изготовление и доставку после подтверждения и оплаты заказа.</p></div>
     <div class="info-card"><h3>Установка</h3><span class="big">Сами</span><p>Своей службы монтажа у нас нет. Жалюзи несложно повесить самому или пригласить любого мастера.</p></div>
     <div class="info-card"><h3>Проверка размеров</h3><span class="big">Бесплатно</span><p>Пришлите размеры и фото окна в WhatsApp, проверим до заказа.</p></div>
   </div>
@@ -139,7 +139,7 @@ DELIVERY = """<div class="container">
         <h2>Оплата</h2>
         <table class="specs">
           <tr><td>Картой или СБП</td><td>По ссылке от менеджера после подтверждения заказа. Мир, Visa, Mastercard, SberPay</td></tr>
-          <tr><td>Предоплата</td><td>50% при заказе, остаток при получении</td></tr>
+          <tr><td>Предоплата</td><td>100% при заказе: жалюзи изготавливаются по вашим размерам</td></tr>
           <tr><td>Для организаций</td><td>Счёт по реквизитам</td></tr>
           <tr><td>Чек</td><td>Электронный чек на почту или телефон</td></tr>
         </table>
@@ -206,7 +206,6 @@ CART = """<div class="container" data-cart-page>
       <h3 class="form-h">Оплата</h3>
       <div class="radio-list">
         <label class="radio"><input type="radio" name="pay" value="card" checked><div><b>Картой или СБП</b><span>Менеджер пришлёт ссылку на оплату после подтверждения заказа. Мир, Visa, Mastercard, SberPay</span></div></label>
-        <label class="radio"><input type="radio" name="pay" value="pre"><div><b>Предоплата 50%</b><span>Остаток при получении</span></div></label>
         <label class="radio"><input type="radio" name="pay" value="invoice"><div><b>Счёт для организации</b><span>Пришлём счёт на почту</span></div></label>
       </div>
       <div class="form-grid" data-company hidden style="margin-bottom:16px">
@@ -221,7 +220,7 @@ CART = """<div class="container" data-cart-page>
       <div class="row"><span>Жалюзи</span><span data-sum-goods>0 ₽</span></div>
       <div class="row" data-row-ship hidden><span>Доставка</span><span>по тарифу</span></div>
       <div class="row total"><span>Итого</span><span data-sum-total>0 ₽</span></div>
-      <div class="row muted" data-row-pre hidden><span>Сейчас к оплате 50%</span><span data-sum-pre>0 ₽</span></div>
+      <p class="muted" style="font-size:13px;margin-top:10px;line-height:1.45">Оплата 100% после подтверждения заказа: жалюзи изготавливаются по вашим размерам.</p>
       <label class="consent" style="margin-top:20px"><input type="checkbox" name="offer" required><span>Принимаю условия <a href="offer.html">оферты</a></span></label>
       <label class="consent" style="margin-top:8px"><input type="checkbox" name="pd" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
       <button class="btn btn-primary btn-block" style="margin-top:18px">Оформить заказ</button>
@@ -250,4 +249,4 @@ LEGAL = """<div class="container">
 </div>
 """
 PRIVACY_BODY = "<h3>Что мы собираем</h3><p>Имя, телефон, адрес и почту, которые вы оставляете в формах на сайте.</p><h3>Зачем</h3><p>Чтобы связаться с вами, изготовить и доставить заказ.</p><h3>Как долго храним</h3><p>Срок хранения и порядок отзыва согласия будут указаны в итоговой редакции.</p>"
-OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам и доставка.</p><h3>Оплата и сроки</h3><p>Условия оплаты и сроки будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"
+OFFER_BODY = "<h3>Предмет договора</h3><p>Изготовление жалюзи по индивидуальным размерам и доставка.</p><h3>Оплата и сроки</h3><p>Заказ оплачивается полностью (100% предоплата) после его подтверждения, так как изделие изготавливается по индивидуальным размерам покупателя. Срок изготовления и доставки: от 30 рабочих дней после оплаты. Остальные условия будут указаны в итоговой редакции.</p><h3>Возврат</h3><p>Изделия по индивидуальным размерам возвращаются по особым правилам, которые будут описаны здесь.</p>"
