@@ -1,0 +1,109 @@
+
+<style>
+  .pp-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .pp-example td:last-child { text-align: right; white-space: nowrap; }
+  .pp-example td:first-child { width: auto; }
+  .pp-example .pp-fee { font-weight: 700; color: var(--wood-ink, var(--wood)); }
+  .pp-note { font-size: 14px; color: var(--ink-2); margin-top: 14px; }
+  .pp-form { display: grid; gap: 12px; }
+  .pp-form .form-grid { gap: 12px; }
+  .pp-thanks { text-align: center; padding: 8px 0; }
+  .pp-thanks .ico { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; }
+  .pp-thanks a { color: #fff; }
+  @media (max-width: 980px) { .pp-grid-3 { grid-template-columns: 1fr; } }
+</style>
+
+<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Дизайнерам</div>
+    <span class="eyebrow">Партнёрская программа</span>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Дизайнерам интерьера</h1>
+    <p class="lead">Рекомендуйте клиентам деревянные жалюзи Lignora и получайте <b data-pp-percent>15%</b> с каждого оплаченного заказа. Подходит дизайнерам, архитекторам, декораторам и комплектаторам.</p>
+    <div class="pp-actions">
+      <a href="#apply" class="btn btn-primary">Стать партнёром</a>
+      <a href="catalog.html?cat=wood" class="btn btn-outline">Посмотреть оттенки</a>
+    </div>
+  </div>
+
+  <div class="info-grid pp-grid-3">
+    <div class="info-card"><h3>Ваш процент</h3><span class="big" data-pp-percent>15%</span><p>С суммы каждого заказа клиента, который пришёл по вашей рекомендации.</p></div>
+    <div class="info-card"><h3>Цена для клиента</h3><span class="big"><span data-pp-rate>7&nbsp;000</span>&nbsp;₽/м²</span><p>Одна цена для всех оттенков. Клиент платит столько же, сколько на сайте: ваш процент мы платим из своей части.</p></div>
+    <div class="info-card"><h3>Изготовление</h3><span class="big">от 30 дней</span><p>Делаем точно по размерам окон. Закладывайте этот срок в график проекта.</p></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Как это работает</span><h2>Четыре шага</h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>Заявка</h3><p>Оставьте заявку внизу страницы. Свяжемся, расскажем детали и выдадим ваш код партнёра.</p></div>
+      <div class="step"><h3>Рекомендация</h3><p>Клиент называет ваш код при заказе на сайте или менеджеру. Можно оформить заказ за клиента самому.</p></div>
+      <div class="step"><h3>Заказ</h3><p>Изготавливаем жалюзи по размерам и держим вас в курсе статуса.</p><span class="time">от 30 дней</span></div>
+      <div class="step"><h3>Выплата</h3><p>Перечисляем ваш процент после того, как клиент оплатил и получил заказ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">Пример</span>
+        <h2>Сколько можно заработать</h2>
+        <table class="specs pp-example">
+          <tr><td>Одно окно 120×160 см</td><td><span data-pp-ex="1,120,160,price"></span><br><span class="pp-fee" data-pp-ex="1,120,160,fee"></span></td></tr>
+          <tr><td>Квартира, 4 окна 120×160 см</td><td><span data-pp-ex="4,120,160,price"></span><br><span class="pp-fee" data-pp-ex="4,120,160,fee"></span></td></tr>
+          <tr><td>Дом, 10 окон 150×180 см</td><td><span data-pp-ex="10,150,180,price"></span><br><span class="pp-fee" data-pp-ex="10,150,180,fee"></span></td></tr>
+        </table>
+        <p class="pp-note">Сумма заказа для клиента и ваш процент. Расчёт для управления шнуром, с электроприводом заказ и выплата больше.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Что вы получаете</span>
+        <h2>Удобно вести проект</h2>
+        <table class="specs">
+          <tr><td>Палитра</td><td>55 оттенков липы и павловнии: от белого до ореха и цветных</td></tr>
+          <tr><td>Расчёт по проекту</td><td>Пришлите размеры всех окон, посчитаем одной сметой. Или считайте сами в <a href="calculator.html" class="text-link">калькуляторе</a></td></tr>
+          <tr><td>Связь</td><td>Отвечаем по проекту в WhatsApp и Telegram</td></tr>
+          <tr><td>Учёт</td><td>Сообщаем о каждом заказе по вашему коду и сумме вашего процента</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div></div>
+    <div class="faq">
+      <details><summary>Кто может стать партнёром?</summary><p>Дизайнеры интерьера, архитекторы, декораторы, комплектаторы и студии. Достаточно оставить заявку и показать пару своих проектов.</p></details>
+      <details><summary>Клиент заплатит больше из-за моего процента?</summary><p>Нет. Клиент платит цену с сайта, ваш процент мы выплачиваем из своей части.</p></details>
+      <details><summary>Как я получу деньги?</summary><p>На карту, на счёт самозанятого или ИП. Способ и документы обсудим при подключении.</p></details>
+      <details><summary>Нужно ли мне самому оформлять заказ?</summary><p>Не обязательно. Клиент может заказать сам на сайте и назвать ваш код, а можете оформить заказ за него, если ведёте комплектацию.</p></details>
+      <details><summary>Кто вешает жалюзи?</summary><p>Своей службы монтажа у нас нет. Жалюзи несложно повесить самостоятельно, их установит любой мастер по окнам или ваш подрядчик.</p></details>
+      <details><summary>Как правильно снять размеры?</summary><p>По нашей <a href="measure.html" class="text-link">инструкции по замеру</a>. Если сомневаетесь, пришлите фото окна с размерами, проверим.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply">
+  <div class="container">
+    <div class="cta">
+      <div><h2>Стать партнёром</h2><p>Оставьте контакты. Свяжемся в рабочее время, расскажем условия и выдадим код партнёра.</p></div>
+      <div data-pp-box>
+        <form class="pp-form" data-partner novalidate>
+          <div class="form-grid">
+            <input class="input" name="name" placeholder="Имя" required autocomplete="name">
+            <input class="input" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+            <input class="input" name="email" type="email" placeholder="Почта" autocomplete="email">
+            <input class="input" name="city" placeholder="Город" autocomplete="address-level2">
+            <input class="input full" name="portfolio" placeholder="Сайт, портфолио или соцсети">
+          </div>
+          <label class="consent"><input type="checkbox" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
+          <button class="btn btn-primary btn-block">Отправить заявку</button>
+          <div class="form-error" data-form-error></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+

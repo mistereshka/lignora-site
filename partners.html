@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайнерам интерьера | Lignora</title>
+<meta name="description" content="Партнёрская программа Lignora для дизайнеров интерьера и архитекторов: рекомендуйте деревянные жалюзи клиентам и получайте процент с каждого заказа.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=e666ee21">
+<link rel="stylesheet" href="assets/woods.css?v=7dc6b191">
+</head>
+<body class="has-mobile-bar">
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo" title="Lignora — на главную"><img class="logo-img" src="assets/logo.svg" alt="Lignora" width="146" height="24"></a>
+    <nav class="nav" id="site-nav">
+      <a href="catalog.html">Каталог</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="delivery.html">Доставка и оплата</a>
+      <a href="partners.html" class="active">Дизайнерам</a>
+      <a href="contacts.html">Контакты</a>
+      <div class="nav-extra">
+        <a href="tel:+70000000000" class="nav-phone">+7 (000) 000-00-00</a>
+        <span class="muted">Пн–Вс 9:00–21:00</span>
+        <a href="measure.html" class="btn btn-primary btn-block">Как измерить окно</a>
+      </div>
+    </nav>
+    <div class="header-right">
+      <a href="tel:+70000000000" class="phone">+7 (000) 000-00-00</a>
+      <a href="measure.html" class="btn btn-outline btn-sm header-cta">Как измерить окно</a>
+      <a href="tel:+70000000000" class="icon-btn phone-icon" aria-label="Позвонить">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      </a>
+      <a href="cart.html" class="icon-btn cart-link" aria-label="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="burger" aria-label="Меню" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+
+<style>
+  .pp-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .pp-example td:last-child { text-align: right; white-space: nowrap; }
+  .pp-example td:first-child { width: auto; }
+  .pp-example .pp-fee { font-weight: 700; color: var(--wood-ink, var(--wood)); }
+  .pp-note { font-size: 14px; color: var(--ink-2); margin-top: 14px; }
+  .pp-form { display: grid; gap: 12px; }
+  .pp-form .form-grid { gap: 12px; }
+  .pp-thanks { text-align: center; padding: 8px 0; }
+  .pp-thanks .ico { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; }
+  .pp-thanks a { color: #fff; }
+  @media (max-width: 980px) { .pp-grid-3 { grid-template-columns: 1fr; } }
+</style>
+
+<div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Дизайнерам</div>
+    <span class="eyebrow">Партнёрская программа</span>
+    <h1 style="font-size:clamp(34px,4vw,52px)">Дизайнерам интерьера</h1>
+    <p class="lead">Рекомендуйте клиентам деревянные жалюзи Lignora и получайте <b data-pp-percent>15%</b> с каждого оплаченного заказа. Подходит дизайнерам, архитекторам, декораторам и комплектаторам.</p>
+    <div class="pp-actions">
+      <a href="#apply" class="btn btn-primary">Стать партнёром</a>
+      <a href="catalog.html?cat=wood" class="btn btn-outline">Посмотреть оттенки</a>
+    </div>
+  </div>
+
+  <div class="info-grid pp-grid-3">
+    <div class="info-card"><h3>Ваш процент</h3><span class="big" data-pp-percent>15%</span><p>С суммы каждого заказа клиента, который пришёл по вашей рекомендации.</p></div>
+    <div class="info-card"><h3>Цена для клиента</h3><span class="big"><span data-pp-rate>7&nbsp;000</span>&nbsp;₽/м²</span><p>Одна цена для всех оттенков. Клиент платит столько же, сколько на сайте: ваш процент мы платим из своей части.</p></div>
+    <div class="info-card"><h3>Изготовление</h3><span class="big">от 30 дней</span><p>Делаем точно по размерам окон. Закладывайте этот срок в график проекта.</p></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Как это работает</span><h2>Четыре шага</h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>Заявка</h3><p>Оставьте заявку внизу страницы. Свяжемся, расскажем детали и выдадим ваш код партнёра.</p></div>
+      <div class="step"><h3>Рекомендация</h3><p>Клиент называет ваш код при заказе на сайте или менеджеру. Можно оформить заказ за клиента самому.</p></div>
+      <div class="step"><h3>Заказ</h3><p>Изготавливаем жалюзи по размерам и держим вас в курсе статуса.</p><span class="time">от 30 дней</span></div>
+      <div class="step"><h3>Выплата</h3><p>Перечисляем ваш процент после того, как клиент оплатил и получил заказ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">Пример</span>
+        <h2>Сколько можно заработать</h2>
+        <table class="specs pp-example">
+          <tr><td>Одно окно 120×160 см</td><td><span data-pp-ex="1,120,160,price"></span><br><span class="pp-fee" data-pp-ex="1,120,160,fee"></span></td></tr>
+          <tr><td>Квартира, 4 окна 120×160 см</td><td><span data-pp-ex="4,120,160,price"></span><br><span class="pp-fee" data-pp-ex="4,120,160,fee"></span></td></tr>
+          <tr><td>Дом, 10 окон 150×180 см</td><td><span data-pp-ex="10,150,180,price"></span><br><span class="pp-fee" data-pp-ex="10,150,180,fee"></span></td></tr>
+        </table>
+        <p class="pp-note">Сумма заказа для клиента и ваш процент. Расчёт для управления шнуром, с электроприводом заказ и выплата больше.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Что вы получаете</span>
+        <h2>Удобно вести проект</h2>
+        <table class="specs">
+          <tr><td>Палитра</td><td>55 оттенков липы и павловнии: от белого до ореха и цветных</td></tr>
+          <tr><td>Расчёт по проекту</td><td>Пришлите размеры всех окон, посчитаем одной сметой. Или считайте сами в <a href="calculator.html" class="text-link">калькуляторе</a></td></tr>
+          <tr><td>Связь</td><td>Отвечаем по проекту в WhatsApp и Telegram</td></tr>
+          <tr><td>Учёт</td><td>Сообщаем о каждом заказе по вашему коду и сумме вашего процента</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div></div>
+    <div class="faq">
+      <details><summary>Кто может стать партнёром?</summary><p>Дизайнеры интерьера, архитекторы, декораторы, комплектаторы и студии. Достаточно оставить заявку и показать пару своих проектов.</p></details>
+      <details><summary>Клиент заплатит больше из-за моего процента?</summary><p>Нет. Клиент платит цену с сайта, ваш процент мы выплачиваем из своей части.</p></details>
+      <details><summary>Как я получу деньги?</summary><p>На карту, на счёт самозанятого или ИП. Способ и документы обсудим при подключении.</p></details>
+      <details><summary>Нужно ли мне самому оформлять заказ?</summary><p>Не обязательно. Клиент может заказать сам на сайте и назвать ваш код, а можете оформить заказ за него, если ведёте комплектацию.</p></details>
+      <details><summary>Кто вешает жалюзи?</summary><p>Своей службы монтажа у нас нет. Жалюзи несложно повесить самостоятельно, их установит любой мастер по окнам или ваш подрядчик.</p></details>
+      <details><summary>Как правильно снять размеры?</summary><p>По нашей <a href="measure.html" class="text-link">инструкции по замеру</a>. Если сомневаетесь, пришлите фото окна с размерами, проверим.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply">
+  <div class="container">
+    <div class="cta">
+      <div><h2>Стать партнёром</h2><p>Оставьте контакты. Свяжемся в рабочее время, расскажем условия и выдадим код партнёра.</p></div>
+      <div data-pp-box>
+        <form class="pp-form" data-partner novalidate>
+          <div class="form-grid">
+            <input class="input" name="name" placeholder="Имя" required autocomplete="name">
+            <input class="input" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+            <input class="input" name="email" type="email" placeholder="Почта" autocomplete="email">
+            <input class="input" name="city" placeholder="Город" autocomplete="address-level2">
+            <input class="input full" name="portfolio" placeholder="Сайт, портфолио или соцсети">
+          </div>
+          <label class="consent"><input type="checkbox" required><span>Согласен на обработку <a href="privacy.html">персональных данных</a></span></label>
+          <button class="btn btn-primary btn-block">Отправить заявку</button>
+          <div class="form-error" data-form-error></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="cols">
+      <div><div class="logo"><img class="logo-img" src="assets/logo-light.svg" alt="Lignora" width="158" height="26"></div><p>Деревянные жалюзи по вашим размерам.</p></div>
+      <div><h4>Каталог</h4><a href="catalog.html">Деревянные жалюзи</a><a href="catalog.html">Все оттенки</a><a href="calculator.html">Электропривод и Алиса</a></div>
+      <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="partners.html">Дизайнерам</a><a href="privacy.html">Политика конфиденциальности</a></div>
+      <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
+    </div>
+    <div class="legal"><span>ИП Фамилия И. О. · ИНН 000000000000 · ОГРНИП 000000000000000</span><span><a href="offer.html" style="display:inline">Оферта</a> · <a href="privacy.html" style="display:inline">Политика конфиденциальности</a></span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar"><a href="tel:+70000000000" class="mb-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Позвонить</span></a><a href="#" class="mb-item" data-wa><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><span>WhatsApp</span></a><a href="#" class="mb-item" data-tg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span>Telegram</span></a><a href="measure.html" class="mb-item mb-accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg><span>Как измерить</span></a></div>
+<script src="assets/woods.js?v=7e47c77f"></script>
+<script src="assets/app.js?v=4083e594"></script>
+<script>
+// Партнёрская программа: процент дизайнера меняется здесь
+const PARTNER_PERCENT = 15;
+(function () {
+  const rate = RATES.slat[50];
+  const pct = PARTNER_PERCENT / 100;
+  document.querySelectorAll('[data-pp-percent]').forEach(el => (el.textContent = PARTNER_PERCENT + '%'));
+  document.querySelectorAll('[data-pp-rate]').forEach(el => (el.textContent = rate.toLocaleString('ru-RU')));
+  document.querySelectorAll('[data-pp-ex]').forEach(el => {
+    const [n, w, h, what] = el.dataset.ppEx.split(',');
+    const price = unitPrice({ w: +w, h: +h, slat: 50, color: '', ladder: 'cord', control: 'cord' }).one * +n;
+    el.textContent = what === 'fee' ? 'ваши ' + fmt(price * pct) : fmt(price);
+  });
+  const form = document.querySelector('form[data-partner]');
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validateForm(form)) return;
+    const w = preopenWa();
+    const btn = form.querySelector('button'); btn.disabled = true;
+    const res = await sendLead('Заявка в партнёрскую программу для дизайнеров', {
+      name: formVal(form, 'name'), phone: formVal(form, 'phone'), email: formVal(form, 'email'),
+      extra: [formVal(form, 'city') && 'Город: ' + formVal(form, 'city'), formVal(form, 'portfolio') && 'Портфолио: ' + formVal(form, 'portfolio')] }, w);
+    btn.disabled = false;
+    if (!res.ok && ORDER_ENDPOINT) { form.querySelector('[data-form-error]').innerHTML = waFallback(res.url); return; }
+    document.querySelector('[data-pp-box]').innerHTML = '<div class="pp-thanks"><div class="ico">✓</div>' + (res.ok
+      ? '<h3>Заявка принята</h3><p>Свяжемся с вами в рабочее время.</p>'
+      : '<h3>Осталось отправить</h3><p>Мы открыли WhatsApp с текстом заявки. Нажмите там «Отправить».</p>') + '</div>';
+  });
+})();
+</script>
+</body>
+</html>

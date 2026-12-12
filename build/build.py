@@ -149,6 +149,7 @@ pages = {
   'cart.html': page(CART, 'Корзина | Ламель', 'Оформление заказа.'),
   'privacy.html': page(LEGAL.format(title='Политика конфиденциальности', body=PRIVACY_BODY), 'Политика конфиденциальности | Ламель', 'Политика обработки персональных данных.'),
   'offer.html': page(LEGAL.format(title='Публичная оферта', body=OFFER_BODY), 'Публичная оферта | Ламель', 'Условия заказа.'),
+  'partners.html': page(rd('partners.body.html'), 'Дизайнерам интерьера | Ламель', 'Партнёрская программа Lignora для дизайнеров интерьера и архитекторов: рекомендуйте деревянные жалюзи клиентам и получайте процент с каждого заказа.', 'partners').replace('</body>', open(SRC + 'partners.script.html', encoding='utf-8').read() + '</body>'),
   '404.html': page(NOTFOUND, 'Страница не найдена | Ламель', 'Страница не найдена.'),
 }
 import hashlib

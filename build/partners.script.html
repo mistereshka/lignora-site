@@ -1,0 +1,31 @@
+<script>
+// Партнёрская программа: процент дизайнера меняется здесь
+const PARTNER_PERCENT = 15;
+(function () {
+  const rate = RATES.slat[50];
+  const pct = PARTNER_PERCENT / 100;
+  document.querySelectorAll('[data-pp-percent]').forEach(el => (el.textContent = PARTNER_PERCENT + '%'));
+  document.querySelectorAll('[data-pp-rate]').forEach(el => (el.textContent = rate.toLocaleString('ru-RU')));
+  document.querySelectorAll('[data-pp-ex]').forEach(el => {
+    const [n, w, h, what] = el.dataset.ppEx.split(',');
+    const price = unitPrice({ w: +w, h: +h, slat: 50, color: '', ladder: 'cord', control: 'cord' }).one * +n;
+    el.textContent = what === 'fee' ? 'ваши ' + fmt(price * pct) : fmt(price);
+  });
+  const form = document.querySelector('form[data-partner]');
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validateForm(form)) return;
+    const w = preopenWa();
+    const btn = form.querySelector('button'); btn.disabled = true;
+    const res = await sendLead('Заявка в партнёрскую программу для дизайнеров', {
+      name: formVal(form, 'name'), phone: formVal(form, 'phone'), email: formVal(form, 'email'),
+      extra: [formVal(form, 'city') && 'Город: ' + formVal(form, 'city'), formVal(form, 'portfolio') && 'Портфолио: ' + formVal(form, 'portfolio')] }, w);
+    btn.disabled = false;
+    if (!res.ok && ORDER_ENDPOINT) { form.querySelector('[data-form-error]').innerHTML = waFallback(res.url); return; }
+    document.querySelector('[data-pp-box]').innerHTML = '<div class="pp-thanks"><div class="ico">✓</div>' + (res.ok
+      ? '<h3>Заявка принята</h3><p>Свяжемся с вами в рабочее время.</p>'
+      : '<h3>Осталось отправить</h3><p>Мы открыли WhatsApp с текстом заявки. Нажмите там «Отправить».</p>') + '</div>';
+  });
+})();
+</script>
