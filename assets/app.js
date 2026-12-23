@@ -748,7 +748,7 @@ function initCookie() {
   if (store('cookie-ok')) return;
   const b = document.createElement('div');
   b.className = 'cookie';
-  b.innerHTML = `<p>Используем cookie для корзины. <a href="privacy.html">Подробнее</a></p><button type="button" class="btn btn-outline btn-sm">Ок</button>`;
+  b.innerHTML = `<p>Сайт хранит корзину в вашем браузере. Счётчиков и рекламных cookie нет. <a href="privacy.html">Подробнее</a></p><button type="button" class="btn btn-outline btn-sm">Ок</button>`;
   b.querySelector('button').addEventListener('click', () => { store('cookie-ok', 1); b.remove(); });
   document.body.appendChild(b);
 }
