@@ -2,6 +2,32 @@
 # Картинки логотипа: assets/logo.svg (шапка) и assets/logo-light.svg (подвал).
 BRAND = 'Lignora'
 
+# Реквизиты продавца. Меняются только здесь, потом python build/build.py.
+SELLER_NAME = 'ИП Фамилия И. О.'
+SELLER_INN = '000000000000'
+SELLER_OGRNIP = '000000000000000'
+
+
+def _check_seller():
+    inn, ogrnip = SELLER_INN, SELLER_OGRNIP
+    if set(inn) == {'0'} and set(ogrnip) == {'0'}:
+        print('Внимание: реквизиты ИП ещё не заполнены (build/layout.py)')
+        return
+    if not (inn.isdigit() and len(inn) == 12):
+        raise SystemExit('ИНН ИП: нужно 12 цифр')
+    d = [int(c) for c in inn]
+    k = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]
+    if (sum(a * b for a, b in zip(k[1:], d)) % 11 % 10 != d[10]
+            or sum(a * b for a, b in zip(k, d)) % 11 % 10 != d[11]):
+        raise SystemExit('ИНН: не сходятся контрольные цифры, проверьте опечатку')
+    if not (ogrnip.isdigit() and len(ogrnip) == 15 and ogrnip[0] == '3'):
+        raise SystemExit('ОГРНИП: нужно 15 цифр, первая 3')
+    if int(ogrnip[:14]) % 13 % 10 != int(ogrnip[14]):
+        raise SystemExit('ОГРНИП: не сходится контрольная цифра, проверьте опечатку')
+
+
+_check_seller()
+
 HEAD = """<!doctype html>
 <html lang="ru">
 <head>
@@ -64,7 +90,7 @@ FOOT = """
       <div><h4>Покупателям</h4><a href="calculator.html">Калькулятор</a><a href="measure.html">Как измерить окно</a><a href="delivery.html">Доставка и оплата</a><a href="partners.html">Дизайнерам</a><a href="privacy.html">Политика конфиденциальности</a></div>
       <div><h4>Контакты</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="#" data-wa>WhatsApp</a><a href="#" data-tg>Telegram</a><a href="contacts.html">Адрес шоурума</a><a href="contacts.html">Пн–Вс 9:00–21:00</a></div>
     </div>
-    <div class="legal"><span>ИП Фамилия И. О. · ИНН 000000000000 · ОГРНИП 000000000000000</span><span><a href="offer.html" style="display:inline">Оферта</a> · <a href="privacy.html" style="display:inline">Политика конфиденциальности</a></span></div>
+    <div class="legal"><span>%%SELLER_NAME%% · ИНН %%SELLER_INN%% · ОГРНИП %%SELLER_OGRNIP%%</span><span><a href="offer.html" style="display:inline">Оферта</a> · <a href="privacy.html" style="display:inline">Политика конфиденциальности</a></span></div>
   </div>
 </footer>
 
@@ -90,4 +116,7 @@ def page(body, title, desc, active=None, mobile=MOBILE_DEFAULT):
         f'<a href="{href}"{" class=\"active\"" if key == active else ""}>{label}</a>' for key, href, label in NAV)
     mclass = ' mobile-bar-calc' if mobile == MOBILE_CALC else ''
     html = HEAD.format(title=title, desc=desc, nav=nav) + '\n' + body + FOOT.format(mobile=mobile, mclass=mclass)
-    return html.replace('%%BRAND%%', BRAND)
+    for key, val in (('BRAND', BRAND), ('SELLER_NAME', SELLER_NAME),
+                     ('SELLER_INN', SELLER_INN), ('SELLER_OGRNIP', SELLER_OGRNIP)):
+        html = html.replace(f'%%{key}%%', val)
+    return html

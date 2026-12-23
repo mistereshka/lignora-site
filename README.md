@@ -14,6 +14,7 @@ HTML-страницы собираются из шаблонов в папке `
 python build/build.py
 ```
 - Название магазина: `BRAND` в `build/layout.py` и в `assets/app.js`.
+- Реквизиты ИП: `SELLER_*` в `build/layout.py`, при сборке проверяются контрольные цифры.
 - Логотип: `assets/logo.svg` (шапка) и `assets/logo-light.svg` (подвал).
 - Цены и калькулятор: объект `RATES` в начале `assets/app.js`.
 

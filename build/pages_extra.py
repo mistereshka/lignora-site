@@ -166,7 +166,7 @@ CONTACTS = """<div class="container">
         <tr><td>Почта</td><td>hello@example.ru</td></tr>
         <tr><td>Шоурум</td><td>Город, улица, дом (уточнить)</td></tr>
         <tr><td>Часы работы</td><td>Пн–Вс 9:00–21:00</td></tr>
-        <tr><td>Реквизиты</td><td>ИП Фамилия И. О.<br>ИНН 000000000000<br>ОГРНИП 000000000000000</td></tr>
+        <tr><td>Реквизиты</td><td>%%SELLER_NAME%%<br>ИНН %%SELLER_INN%%<br>ОГРНИП %%SELLER_OGRNIP%%</td></tr>
       </table>
       <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
         <a href="#" class="btn btn-primary" data-modal="callback">Заказать звонок</a>
