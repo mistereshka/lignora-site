@@ -3,9 +3,9 @@
 BRAND = 'Lignora'
 
 # Реквизиты продавца. Меняются только здесь, потом python build/build.py.
-SELLER_NAME = 'ИП Фамилия И. О.'
-SELLER_INN = '000000000000'
-SELLER_OGRNIP = '000000000000000'
+SELLER_NAME = 'ИП Шипина Екатерина Игоревна'
+SELLER_INN = '744844236237'
+SELLER_OGRNIP = '323508100087338'
 
 
 def _check_seller():
