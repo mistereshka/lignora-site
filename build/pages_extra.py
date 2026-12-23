@@ -130,9 +130,9 @@ DELIVERY = """<div class="container">
       <div>
         <h2>Доставка</h2>
         <table class="specs">
-          <tr><td>По городу</td><td>Курьером, стоимость уточнит менеджер</td></tr>
-          <tr><td>По России</td><td>Транспортной компанией или СДЭК</td></tr>
-          <tr><td>Самовывоз</td><td>Из шоурума, адрес уточнить</td></tr>
+          <tr><td>Куда</td><td>По всей России</td></tr>
+          <tr><td>Как</td><td>СДЭК или другой транспортной компанией</td></tr>
+          <tr><td>Стоимость</td><td>По тарифу перевозчика, оплачивается при получении</td></tr>
         </table>
       </div>
       <div>
@@ -148,7 +148,7 @@ DELIVERY = """<div class="container">
   </section>
   <section class="section" style="padding-bottom:0">
     <h2>Возврат и обмен</h2>
-    <p class="lead">Жалюзи делаются по индивидуальным размерам, поэтому возврат проходит по особым правилам. Текст условий нужно согласовать с юристом.</p>
+    <p class="lead">Жалюзи делаются по индивидуальным размерам, поэтому возврат проходит по особым правилам.</p>
   </section>
 </div>
 """
@@ -161,10 +161,10 @@ CONTACTS = """<div class="container">
   <div class="two-col">
     <div>
       <table class="specs">
-        <tr><td>Телефон</td><td><a href="tel:+70000000000"><b>+7 (000) 000-00-00</b></a></td></tr>
+        <tr><td>Телефон</td><td><a href="tel:+79645364738"><b>+7 (964) 536-47-38</b></a></td></tr>
         <tr><td>Мессенджеры</td><td><a href="#" data-wa>WhatsApp</a> · <a href="#" data-tg>Telegram</a></td></tr>
-        <tr><td>Почта</td><td>hello@example.ru</td></tr>
-        <tr><td>Шоурум</td><td>Город, улица, дом (уточнить)</td></tr>
+        <tr><td>Почта</td><td><a href="mailto:alexeyshipin2@gmail.com">alexeyshipin2@gmail.com</a></td></tr>
+        <tr><td>Доставка</td><td>СДЭК по всей России</td></tr>
         <tr><td>Часы работы</td><td>Пн–Вс 9:00–21:00</td></tr>
         <tr><td>Реквизиты</td><td>%%SELLER_NAME%%<br>ИНН %%SELLER_INN%%<br>ОГРНИП %%SELLER_OGRNIP%%</td></tr>
       </table>
@@ -173,7 +173,6 @@ CONTACTS = """<div class="container">
         <a href="measure.html" class="btn btn-outline">Как измерить окно</a>
       </div>
     </div>
-    <div class="map">Здесь будет карта шоурума</div>
   </div>
 </div>
 """
@@ -199,9 +198,7 @@ CART = """<div class="container" data-cart-page>
       </div>
       <h3 class="form-h">Получение</h3>
       <div class="radio-list">
-        <label class="radio"><input type="radio" name="dl" value="courier" checked><div><b>Курьером по городу</b><span>Стоимость уточнит менеджер</span></div></label>
-        <label class="radio"><input type="radio" name="dl" value="russia"><div><b>Доставка по России</b><span>Транспортной компанией или СДЭК. Стоимость по тарифу перевозчика</span></div></label>
-        <label class="radio"><input type="radio" name="dl" value="pickup"><div><b>Самовывоз из шоурума</b><span>Бесплатно</span></div></label>
+        <label class="radio"><input type="radio" name="dl" value="russia" checked><div><b>Доставка по всей России</b><span>СДЭК или другой транспортной компанией. Оплата по тарифу перевозчика при получении</span></div></label>
       </div>
       <h3 class="form-h">Оплата</h3>
       <div class="radio-list">

@@ -10,7 +10,7 @@ const RATES = {
 };
 // Контакты: заменить на настоящие
 const BRAND = 'Lignora'; // рабочее название, меняется здесь и в build (layout.py)
-const CONTACT = { phone: '+70000000000', wa: '70000000000', tg: 'lamel_shop' };
+const CONTACT = { phone: '+79645364738', wa: '79645364738', tg: 'alexey_shipin' }; // tg: ник без @; пусто — ссылки на Telegram скрыты
 // Куда уходят заказы и заявки: адрес Cloudflare Worker (worker/telegram-worker.js), он пересылает их в Telegram.
 // Пока пусто, вместо отправки покупателю открывается WhatsApp с готовым текстом заказа.
 const ORDER_ENDPOINT = '';
@@ -98,7 +98,7 @@ const formVal = (form, n) => ((form.querySelector(`[name=${n}]`) || {}).value ||
 function waLink(text) { return `https://wa.me/${CONTACT.wa}` + (text ? `?text=${encodeURIComponent(text)}` : ''); }
 function initContacts() {
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(); a.target = '_blank'; a.rel = 'noopener'; });
-  document.querySelectorAll('[data-tg]').forEach(a => { a.href = `https://t.me/${CONTACT.tg}`; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-tg]').forEach(a => { if (!CONTACT.tg) { a.remove(); return; } a.href = `https://t.me/${CONTACT.tg}`; a.target = '_blank'; a.rel = 'noopener'; });
 }
 
 /* Параметры товара из ссылки */
@@ -668,7 +668,7 @@ function initCart() {
     store('cart', cart);
     const emptyEl = document.querySelector('[data-cart-empty]');
     form.hidden = !cart.length; emptyEl.hidden = !!cart.length;
-    const dl = val('dl') || 'courier', pay = val('pay') || 'card';
+    const dl = val('dl') || 'russia', pay = val('pay') || 'card';
     list.innerHTML = cart.map((i, n) => {
       const line = i.one * i.qty;
       if (i.pid) return otherCartLine(i, n);
@@ -711,7 +711,7 @@ function initCart() {
     }
   });
   form.addEventListener('change', e => { if (e.target.name === 'dl' || e.target.name === 'pay') render(); });
-  const DL_NAMES = { courier: 'курьером по городу', russia: 'по России', pickup: 'самовывоз' };
+  const DL_NAMES = { russia: 'доставка по России' };
   const PAY_NAMES = { card: 'картой или СБП по ссылке (100% предоплата)', invoice: 'счёт для организации (100% предоплата)' };
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -724,7 +724,7 @@ function initCart() {
     const btn = form.querySelector('.summary .btn-primary'); btn.disabled = true;
     const num = 'Л-' + String(Date.now()).slice(-6);
     const total = cart.reduce((s, i) => s + i.one * i.qty, 0);
-    const dl = val('dl') || 'courier', pay = val('pay') || 'card';
+    const dl = val('dl') || 'russia', pay = val('pay') || 'card';
     const items = cart.map((i, n) => `${n + 1}) ` + (i.pid ? otherDescribe(i) : `${i.name || 'Деревянные жалюзи'}: ${describe(i)}${i.mount ? ', крепление ' + (MOUNT_NAMES[i.mount] || '') : ''}${i.side ? ', сторона управления: ' + (i.side === 'right' ? 'справа' : 'слева') : ''}`) + ` — ${i.qty} шт. × ${fmt(i.one)}`);
     const res = await sendLead(`Заказ ${num}`, { name: formVal(form, 'name'), phone: formVal(form, 'phone'), email: formVal(form, 'email'),
       extra: [...items, `Итого: ${fmt(total)}`, 'Получение: ' + DL_NAMES[dl] + (dl !== 'pickup' && formVal(form, 'address') ? ', ' + formVal(form, 'address') : ''),
